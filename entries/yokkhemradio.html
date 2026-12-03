@@ -48,16 +48,53 @@
             text-shadow: 0 1px 4px rgba(0, 0, 0, 0.95);
         }
 
+        /* กรอบห่อรูปภาพ + เอฟเฟกต์ละมุน */
+        .left-cover-frame {
+            position: relative;
+            width: 100%;
+            height: 135px;
+            margin-top: 10px;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid rgba(186, 230, 253, 0.55);
+            box-shadow: 0 0 16px rgba(56, 189, 248, 0.25), inset 0 0 14px rgba(255, 255, 255, 0.12);
+            animation: softGlowBreath 4.5s ease-in-out infinite alternate;
+        }
+
         /* รูปภาพอยู่ใต้ปุ่มเพลงและตัววิ่ง */
         .left-cover-img {
             width: 100%;
-            height: 135px;
+            height: 100%;
             display: block;
-            border-radius: 8px;
-            border: 1px solid rgba(56, 189, 248, 0.45);
             object-fit: cover;
-            margin-top: 10px;
-            transition: opacity 0.2s ease;
+            filter: saturate(1.08) contrast(0.98) brightness(1.03);
+            opacity: 1;
+            transform: scale(1.02);
+            transition: opacity 0.55s ease, transform 0.8s ease;
+        }
+
+        .left-cover-img.is-fading {
+            opacity: 0.15;
+            transform: scale(1.06);
+        }
+
+        /* ม่านแสงละมุนมุมขอบรูป */
+        .left-cover-frame::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at 25% 20%, rgba(255, 255, 255, 0.18), transparent 55%),
+                        linear-gradient(to top, rgba(2, 6, 23, 0.35), transparent 45%);
+            pointer-events: none;
+        }
+
+        @keyframes softGlowBreath {
+            0% {
+                box-shadow: 0 0 12px rgba(56, 189, 248, 0.22), 0 4px 14px rgba(0, 0, 0, 0.45);
+            }
+            100% {
+                box-shadow: 0 0 22px rgba(186, 230, 253, 0.42), 0 6px 18px rgba(0, 0, 0, 0.55);
+            }
         }
 
         /* ข้อความแนะนำใต้ภาพด้านซ้ายมือ */
@@ -407,7 +444,9 @@
         </div>
 
         <!-- 🖼️ รูปภาพสลับตามเพลงอยู่ใต้ปุ่มเพลง -->
-        <img id="left-cover-img" src="https://xatimg.com/image/4fYggB8mbbn4.png" alt="Request_Radio" class="left-cover-img">
+        <div class="left-cover-frame">
+            <img id="left-cover-img" src="https://xatimg.com/image/J8rJsDsLf4Hr.png" alt="Request_Radio" class="left-cover-img">
+        </div>
 
         <!-- 📝 ข้อความใต้ภาพด้านซ้ายมือ -->
         <div class="left-caption-text">กดเล่นเพลง เลือกฟังเพลงกดปุ่มถัดไป</div>
@@ -505,14 +544,14 @@
             el.addEventListener('touchend', trigger, { passive: true });
         }
 
-        /* 🖼️ 6 ภาพสลับตามเพลง */
+        /* 🖼️ 7 ภาพสลับตามเพลง */
         const coverImages = [
             'https://xatimg.com/image/J8rJsDsLf4Hr.png',
             'https://xatimg.com/image/tlhfCSqQ1SUm.png',
             'https://xatimg.com/image/r2TF93mAi3fU.png',
             'https://xatimg.com/image/J15GksxTXHnd.png',
             'https://xatimg.com/image/5MfI6bFhjtvV.png',
-            'https://xatimg.com/image/CDdRWnsNL6p0.png'
+            'https://xatimg.com/image/9frB63vkDGKO.png',
             'https://xatimg.com/image/rAgthrWOoKqU.png'
         ];
 
@@ -524,7 +563,7 @@
             { title: '🔥สตริงเพลงเพราะ', url: 'https://ia601906.us.archive.org/3/items/radio_202607/1.radio.mp3', cover: coverImages[3] },
             { title: '✨️รวมเพลงฮิตติดกระแส', url: 'https://ia601501.us.archive.org/2/items/thaistation-v.-1/thaistation%20v.1.mp3', cover: coverImages[4] },
             { title: '🎵 เพลงเพราะๆ ฟังสบายๆ ', url: 'https://files.catbox.moe/kaunbh.mp3', cover: coverImages[5] },
-            { title: '✨️เพลงใต้ แนวเพราะ', url: 'https://files.catbox.moe/k4dtxi.mp3', cover: coverImages[0] }
+            { title: '✨️เพลงใต้ แนวเพราะ', url: 'https://files.catbox.moe/k4dtxi.mp3', cover: coverImages[6] }
         ];
 
         let currentIndex = 0;
@@ -549,13 +588,27 @@
 
         document.getElementById('song-count-label').innerText = `${tracks.length} เพลง`;
 
-        // สลับรูปภาพด้านซ้ายตามเพลง
+        // สลับรูปภาพด้านซ้ายตามเพลงแบบเฟดละมุน
+        let coverFadeTimer = null;
         function syncCoverImage(index) {
             const track = tracks[index] || tracks[0];
-            if (leftCoverImg && track && track.cover) {
+            if (!leftCoverImg || !track || !track.cover) return;
+
+            if (leftCoverImg.src === track.cover) {
+                leftCoverImg.alt = track.title;
+                return;
+            }
+
+            if (coverFadeTimer) clearTimeout(coverFadeTimer);
+            leftCoverImg.classList.add('is-fading');
+
+            coverFadeTimer = setTimeout(() => {
                 leftCoverImg.src = track.cover;
                 leftCoverImg.alt = track.title;
-            }
+                requestAnimationFrame(() => {
+                    leftCoverImg.classList.remove('is-fading');
+                });
+            }, 220);
         }
 
         // อัปเดตสถานะทั้ง 2 ฝั่งให้ตรงกัน
