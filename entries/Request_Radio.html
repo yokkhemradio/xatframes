@@ -31,49 +31,32 @@
             pointer-events: none;
         }
 
-        /* 🖼️ กรอบรูปภาพและเครื่องเล่นเพลงด้านซ้ายมือ ขนาดกว้างเท่ากรอบด้านขวามือ (245px) */
+        /* 🖼️ กรอบเครื่องเล่นเพลง + รูปภาพด้านซ้ายมือ (ขยับหลบแถบเมนู xat ที่ left: 55px) */
         .left-media-container {
             position: fixed;
             top: 50%;
-            left: 10px;
+            left: 55px;
             transform: translateY(-50%);
             width: 245px;
-            background: rgba(2, 6, 23, 0.45);
+            background: rgba(2, 6, 23, 0.55);
             border: 1.5px solid rgba(56, 189, 248, 0.85);
             border-radius: 12px;
             padding: 10px 12px;
-            z-index: 2147483645;
+            z-index: 2147483647;
             pointer-events: auto;
             touch-action: manipulation;
             box-shadow: 0 8px 24px rgba(0, 0, 0, 0.65);
             text-shadow: 0 1px 4px rgba(0, 0, 0, 0.95);
         }
 
+        /* รูปภาพอยู่ใต้ปุ่มเพลงและตัววิ่ง */
         .left-cover-img {
             width: 100%;
             display: block;
             border-radius: 8px;
             border: 1px solid rgba(56, 189, 248, 0.45);
             object-fit: cover;
-            margin-bottom: 10px;
-        }
-
-        .left-track-status {
-            font-size: 11px;
-            font-weight: bold;
-            color: #fde047;
-            text-align: center;
-            margin-bottom: 8px;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-        }
-
-        .left-control-panel {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
+            margin-top: 10px;
         }
 
         /* 📌 กล่องเพลง (ตัวเล่นวิทยุ) ด้านบนขวา */
@@ -123,7 +106,7 @@
             text-overflow: ellipsis;
         }
 
-        /* แผงปุ่มควบคุม */
+        /* แผงปุ่มควบคุม 5 ปุ่ม */
         .control-panel {
             display: flex;
             align-items: center;
@@ -193,7 +176,7 @@
             100% { transform: translateX(-100%); }
         }
 
-        /* 📌 กรอบรายชื่อเพลง ใต้กล่องเพลง */
+        /* 📌 กรอบรายชื่อเพลง ใต้กล่องเพลงขวา */
         .playlist-container {
             position: fixed;
             top: 175px;
@@ -374,15 +357,22 @@
 </head>
 <body>
 
-    <!-- 🌌 วิดีโอพื้นหลัง Background (ปิดเสียงสนิท และวนลูบต่อเนื่อง) -->
+    <!-- 🌌 วิดีโอพื้นหลัง Background -->
     <video id="bg-video" class="bg-video" src="https://ia600805.us.archive.org/21/items/hailuo014/hailuo014.mp4" autoplay loop muted playsinline preload="auto"></video>
 
-    <!-- 🖼️ กรอบรูปภาพแทนวิดีโอ + ปุ่มกดเล่นเพลงด้านซ้ายมือ -->
+    <!-- 🎧 กล่องเครื่องเล่นเพลง 5 ปุ่ม + รูปภาพด้านล่าง (ฝั่งซ้ายมือ) -->
     <div class="left-media-container" id="left-media-box">
-        <img src="https://xatimg.com/image/6bkwXuF3xR9l.png" alt="Request_Radio" class="left-cover-img">
-        <div class="left-track-status" id="left-track-status">🎵 สตริงใหม่ล่าสุด • พร้อมเล่น</div>
-        <div class="left-control-panel">
-            <button type="button" class="btn-ctrl btn-play" id="left-btn-play" title="เล่นเพลง (Play)">
+        <div class="player-header">
+            <span>🎧 Request_Radio</span>
+            <span class="live-badge" id="left-status-badge">LOOP</span>
+        </div>
+        <div class="track-title" id="left-current-title">🎵 สตริงใหม่ล่าสุด</div>
+
+        <div class="control-panel">
+            <button type="button" class="btn-ctrl btn-nav" id="left-btn-prev" title="เพลงก่อนหน้า (Prev)">
+                <svg viewBox="0 0 24 24"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg>
+            </button>
+            <button type="button" class="btn-ctrl btn-play" id="left-btn-play" title="เล่น (Play)">
                 <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
             </button>
             <button type="button" class="btn-ctrl btn-pause" id="left-btn-pause" title="พักชั่วคราว (Pause)">
@@ -391,7 +381,18 @@
             <button type="button" class="btn-ctrl btn-stop" id="left-btn-stop" title="หยุดเล่น (Stop)">
                 <svg viewBox="0 0 24 24"><path d="M6 6h12v12H6z"/></svg>
             </button>
+            <button type="button" class="btn-ctrl btn-nav" id="left-btn-next" title="เพลงถัดไป (Next)">
+                <svg viewBox="0 0 24 24"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg>
+            </button>
         </div>
+
+        <!-- ✨ ตัววิ่งชื่อเพลงฝั่งซ้าย -->
+        <div class="marquee-box running" id="left-marquee-box">
+            <div class="marquee-text" id="left-marquee-text">🎶 พร้อมเล่น: สตริงใหม่ล่าสุด • Request_Radio 🎶</div>
+        </div>
+
+        <!-- 🖼️ รูปภาพอยู่ใต้ปุ่มเพลง -->
+        <img src="https://xatimg.com/image/6bkwXuF3xR9l.png" alt="Request_Radio" class="left-cover-img">
     </div>
 
     <!-- 🎧 กล่องเพลง (ตัวเล่นวิทยุ) ด้านบนขวา -->
@@ -420,13 +421,13 @@
             </button>
         </div>
 
-        <!-- ✨ ตัววิ่งชื่อเพลง -->
+        <!-- ✨ ตัววิ่งชื่อเพลงฝั่งขวา -->
         <div class="marquee-box running" id="marquee-box">
             <div class="marquee-text" id="marquee-text">🎶 พร้อมเล่น: สตริงใหม่ล่าสุด • Request_Radio 🎶</div>
         </div>
     </div>
 
-    <!-- 📻 กล่องรายชื่อเพลง ใต้กล่องเพลง -->
+    <!-- 📻 กล่องรายชื่อเพลง ใต้กล่องเพลงขวา -->
     <div class="playlist-container" id="right-playlist">
         <div class="playlist-content">
             <div class="playlist-title">
@@ -454,7 +455,6 @@
     </div>
 
     <audio id="audio-player" preload="none"></audio>
-    <audio id="left-audio-player" src="https://ia600607.us.archive.org/28/items/sting-new/sting%20new.mp3" loop preload="none"></audio>
 
     <script>
         const bgVideo = document.getElementById('bg-video');
@@ -487,47 +487,7 @@
             el.addEventListener('touchend', trigger, { passive: true });
         }
 
-        /* 🎵 ระบบเครื่องเล่นเพลงด้านซ้ายมือ */
-        const leftAudio = document.getElementById('left-audio-player');
-        const leftStatus = document.getElementById('left-track-status');
-
-        function handleLeftPlay() {
-            if (!player.paused) {
-                handlePause();
-            }
-            leftAudio.muted = false;
-            leftAudio.volume = 1;
-            const promise = leftAudio.play();
-            if (promise !== undefined) {
-                promise.then(() => {
-                    leftStatus.innerText = '🎶 กำลังเล่น: สตริงใหม่ล่าสุด';
-                }).catch((err) => {
-                    console.warn('Left audio error:', err);
-                    leftStatus.innerText = '⚠️ โหลดเพลงไม่ได้หรือถูกบล็อก';
-                });
-            }
-        }
-
-        function handleLeftPause() {
-            leftAudio.pause();
-            leftStatus.innerText = '⏸️ พักชั่วคราว: สตริงใหม่ล่าสุด';
-        }
-
-        function handleLeftStop() {
-            leftAudio.pause();
-            leftAudio.currentTime = 0;
-            leftStatus.innerText = '⏹️ หยุดเล่นเพลงแล้ว';
-        }
-
-        leftAudio.addEventListener('error', () => {
-            leftStatus.innerText = '⚠️ ไฟล์เสียงโหลดไม่ได้ (xat/เครือข่าย)';
-        });
-
-        bindAction(document.getElementById('left-btn-play'), handleLeftPlay);
-        bindAction(document.getElementById('left-btn-pause'), handleLeftPause);
-        bindAction(document.getElementById('left-btn-stop'), handleLeftStop);
-
-        /* 📻 ระบบวิทยุด้านขวามือ */
+        /* 📻 ระบบวิทยุที่ใช้ร่วมกันทั้งฝั่งซ้ายและฝั่งขวา */
         const tracks = [
             { title: 'สตริงใหม่ล่าสุด', url: 'https://ia600607.us.archive.org/28/items/sting-new/sting%20new.mp3' },
             { title: 'เพลงฮิต tiktok 2026', url: 'https://files.catbox.moe/f2ngzy.mp3' },
@@ -542,27 +502,59 @@
         let currentIndex = 0;
         let isPaused = false;
         const player = document.getElementById('audio-player');
+
+        // องค์ประกอบฝั่งขวา
         const titleElement = document.getElementById('current-title');
         const statusBadge = document.getElementById('status-badge');
-        const eqBox = document.getElementById('eq-box');
-        const songListEl = document.getElementById('song-list');
         const marqueeBox = document.getElementById('marquee-box');
         const marqueeText = document.getElementById('marquee-text');
 
+        // องค์ประกอบฝั่งซ้าย
+        const leftTitleElement = document.getElementById('left-current-title');
+        const leftStatusBadge = document.getElementById('left-status-badge');
+        const leftMarqueeBox = document.getElementById('left-marquee-box');
+        const leftMarqueeText = document.getElementById('left-marquee-text');
+
+        const eqBox = document.getElementById('eq-box');
+        const songListEl = document.getElementById('song-list');
+
         document.getElementById('song-count-label').innerText = `${tracks.length} เพลง`;
 
-        function setPlayingVisuals(playing) {
-            if (playing) {
-                eqBox.classList.add('playing');
-                marqueeBox.classList.add('running');
-            } else {
-                eqBox.classList.remove('playing');
-                marqueeBox.classList.remove('running');
+        // อัปเดตสถานะทั้ง 2 ฝั่งให้ตรงกัน
+        function updateBothPlayersUI({ title, marquee, badgeText, badgeColor, isPlaying }) {
+            if (title !== undefined) {
+                titleElement.innerText = title;
+                leftTitleElement.innerText = title;
+            }
+            if (marquee !== undefined) {
+                marqueeText.innerText = marquee;
+                leftMarqueeText.innerText = marquee;
+            }
+            if (badgeText !== undefined) {
+                statusBadge.innerText = badgeText;
+                leftStatusBadge.innerText = badgeText;
+            }
+            if (badgeColor !== undefined) {
+                statusBadge.style.background = badgeColor;
+                leftStatusBadge.style.background = badgeColor;
+            }
+            if (isPlaying !== undefined) {
+                if (isPlaying) {
+                    eqBox.classList.add('playing');
+                    marqueeBox.classList.add('running');
+                    leftMarqueeBox.classList.add('running');
+                } else {
+                    eqBox.classList.remove('playing');
+                    marqueeBox.classList.remove('running');
+                    leftMarqueeBox.classList.remove('running');
+                }
             }
         }
 
         function syncMarqueeTitle(track, prefix = 'กำลังเล่น') {
-            marqueeText.innerText = `🎶 ${prefix}: ${track.title} • Request_Radio 🎶`;
+            const text = `🎶 ${prefix}: ${track.title} • Request_Radio 🎶`;
+            marqueeText.innerText = text;
+            leftMarqueeText.innerText = text;
         }
 
         function highlightSong(index, autoScroll = false) {
@@ -618,10 +610,6 @@
         songListEl.addEventListener('touchend', handleSongListTrigger, { passive: true });
 
         function startPlaylist(index = 0) {
-            if (!leftAudio.paused) {
-                handleLeftPause();
-            }
-
             currentIndex = (index + tracks.length) % tracks.length;
             isPaused = false;
 
@@ -631,19 +619,23 @@
             player.src = tracks[currentIndex].url;
             player.load();
 
-            titleElement.innerText = `🎵 ${tracks[currentIndex].title}`;
-            syncMarqueeTitle(tracks[currentIndex], 'กำลังเล่น');
-            statusBadge.innerText = "LOOP";
-            statusBadge.style.background = "#10b981";
+            updateBothPlayersUI({
+                title: `🎵 ${tracks[currentIndex].title}`,
+                marquee: `🎶 กำลังเล่น: ${tracks[currentIndex].title} • Request_Radio 🎶`,
+                badgeText: "LOOP",
+                badgeColor: "#10b981",
+                isPlaying: true
+            });
             highlightSong(currentIndex, true);
-            setPlayingVisuals(true);
 
             const p = player.play();
             if (p !== undefined) {
                 p.catch(() => {
-                    statusBadge.innerText = "ERR/TAP";
-                    statusBadge.style.background = "#ef4444";
-                    setPlayingVisuals(false);
+                    updateBothPlayersUI({
+                        badgeText: "ERR/TAP",
+                        badgeColor: "#ef4444",
+                        isPlaying: false
+                    });
                 });
             }
         }
@@ -657,22 +649,23 @@
         }
 
         function handlePlay() {
-            if (!leftAudio.paused) {
-                handleLeftPause();
-            }
-
             if (isPaused && player.src) {
                 isPaused = false;
                 player.muted = false;
                 player.volume = 1;
-                titleElement.innerText = `🎵 ${tracks[currentIndex].title}`;
-                syncMarqueeTitle(tracks[currentIndex], 'กำลังเล่น');
-                statusBadge.innerText = "LOOP";
-                statusBadge.style.background = "#10b981";
-                setPlayingVisuals(true);
+                updateBothPlayersUI({
+                    title: `🎵 ${tracks[currentIndex].title}`,
+                    marquee: `🎶 กำลังเล่น: ${tracks[currentIndex].title} • Request_Radio 🎶`,
+                    badgeText: "LOOP",
+                    badgeColor: "#10b981",
+                    isPlaying: true
+                });
                 player.play().catch(() => {
-                    statusBadge.innerText = "ERR/TAP";
-                    statusBadge.style.background = "#ef4444";
+                    updateBothPlayersUI({
+                        badgeText: "ERR/TAP",
+                        badgeColor: "#ef4444",
+                        isPlaying: false
+                    });
                 });
             } else {
                 startPlaylist(currentIndex);
@@ -682,11 +675,13 @@
         function handlePause() {
             player.pause();
             isPaused = true;
-            titleElement.innerText = `พัก: ${tracks[currentIndex].title}`;
-            syncMarqueeTitle(tracks[currentIndex], 'พักชั่วคราว');
-            statusBadge.innerText = "PAUSED";
-            statusBadge.style.background = "#f59e0b";
-            setPlayingVisuals(false);
+            updateBothPlayersUI({
+                title: `พัก: ${tracks[currentIndex].title}`,
+                marquee: `🎶 พักชั่วคราว: ${tracks[currentIndex].title} • Request_Radio 🎶`,
+                badgeText: "PAUSED",
+                badgeColor: "#f59e0b",
+                isPlaying: false
+            });
         }
 
         function handleStop() {
@@ -698,19 +693,23 @@
             player.load();
             isPaused = false;
             currentIndex = 0;
-            titleElement.innerText = "หยุดเล่นเพลงแล้ว";
-            marqueeText.innerText = "🎶 หยุดเล่นเพลงแล้ว • Request_Radio 🎶";
-            statusBadge.innerText = "STOPPED";
-            statusBadge.style.background = "#ef4444";
+            updateBothPlayersUI({
+                title: "หยุดเล่นเพลงแล้ว",
+                marquee: "🎶 หยุดเล่นเพลงแล้ว • Request_Radio 🎶",
+                badgeText: "STOPPED",
+                badgeColor: "#ef4444",
+                isPlaying: false
+            });
             highlightSong(0, false);
-            setPlayingVisuals(false);
         }
 
         player.addEventListener('error', () => {
             if (player.getAttribute('src')) {
-                statusBadge.innerText = "LINK ERR";
-                statusBadge.style.background = "#ef4444";
-                setPlayingVisuals(false);
+                updateBothPlayersUI({
+                    badgeText: "LINK ERR",
+                    badgeColor: "#ef4444",
+                    isPlaying: false
+                });
             }
         });
 
@@ -720,11 +719,20 @@
 
         renderSongList();
         syncMarqueeTitle(tracks[0], 'พร้อมเล่น');
+
+        // ผูกปุ่มควบคุมฝั่งขวา
         bindAction(document.getElementById('btn-prev'), handlePrev);
         bindAction(document.getElementById('btn-next'), handleNext);
         bindAction(document.getElementById('btn-play'), handlePlay);
         bindAction(document.getElementById('btn-pause'), handlePause);
         bindAction(document.getElementById('btn-stop'), handleStop);
+
+        // ผูกปุ่มควบคุมฝั่งซ้าย (ใช้ฟังก์ชันเดียวกับฝั่งขวาทั้งหมด)
+        bindAction(document.getElementById('left-btn-prev'), handlePrev);
+        bindAction(document.getElementById('left-btn-next'), handleNext);
+        bindAction(document.getElementById('left-btn-play'), handlePlay);
+        bindAction(document.getElementById('left-btn-pause'), handlePause);
+        bindAction(document.getElementById('left-btn-stop'), handleStop);
 
         function updateClock() {
             const now = new Date();
