@@ -31,15 +31,14 @@
             pointer-events: none;
         }
 
-        /* 🖼️ กรอบเครื่องเล่นเพลง + รูปภาพด้านซ้ายมือ (ขยับหลบแถบเมนู xat ที่ left: 55px) */
+        /* 🖼️ กรอบเครื่องเล่นเพลง + รูปภาพด้านซ้ายมือ (ระดับ top: 15px เท่าด้านขวา และขยับหลบแถบเมนู xat) */
         .left-media-container {
             position: fixed;
-            top: 50%;
+            top: 15px;
             left: 55px;
-            transform: translateY(-50%);
             width: 245px;
-            background: rgba(2, 6, 23, 0.55);
-            border: 1.5px solid rgba(56, 189, 248, 0.85);
+            background: rgba(2, 6, 23, 0.45);
+            border: 1.5px solid rgba(56, 189, 248, 0.75);
             border-radius: 12px;
             padding: 10px 12px;
             z-index: 2147483647;
@@ -52,11 +51,13 @@
         /* รูปภาพอยู่ใต้ปุ่มเพลงและตัววิ่ง */
         .left-cover-img {
             width: 100%;
+            height: 135px;
             display: block;
             border-radius: 8px;
             border: 1px solid rgba(56, 189, 248, 0.45);
             object-fit: cover;
             margin-top: 10px;
+            transition: opacity 0.2s ease;
         }
 
         /* 📌 กล่องเพลง (ตัวเล่นวิทยุ) ด้านบนขวา */
@@ -360,7 +361,7 @@
     <!-- 🌌 วิดีโอพื้นหลัง Background -->
     <video id="bg-video" class="bg-video" src="https://ia600805.us.archive.org/21/items/hailuo014/hailuo014.mp4" autoplay loop muted playsinline preload="auto"></video>
 
-    <!-- 🎧 กล่องเครื่องเล่นเพลง 5 ปุ่ม + รูปภาพด้านล่าง (ฝั่งซ้ายมือ) -->
+    <!-- 🎧 กล่องเครื่องเล่นเพลง 5 ปุ่ม + รูปภาพสลับตามเพลงด้านล่าง (ฝั่งซ้ายมือ) -->
     <div class="left-media-container" id="left-media-box">
         <div class="player-header">
             <span>🎧 Request_Radio</span>
@@ -391,8 +392,8 @@
             <div class="marquee-text" id="left-marquee-text">🎶 พร้อมเล่น: สตริงใหม่ล่าสุด • Request_Radio 🎶</div>
         </div>
 
-        <!-- 🖼️ รูปภาพอยู่ใต้ปุ่มเพลง -->
-        <img src="https://xatimg.com/image/6bkwXuF3xR9l.png" alt="Request_Radio" class="left-cover-img">
+        <!-- 🖼️ รูปภาพสลับตามเพลงอยู่ใต้ปุ่มเพลง -->
+        <img id="left-cover-img" src="https://xatimg.com/image/4fYggB8mbbn4.png" alt="Request_Radio" class="left-cover-img">
     </div>
 
     <!-- 🎧 กล่องเพลง (ตัวเล่นวิทยุ) ด้านบนขวา -->
@@ -487,21 +488,32 @@
             el.addEventListener('touchend', trigger, { passive: true });
         }
 
-        /* 📻 ระบบวิทยุที่ใช้ร่วมกันทั้งฝั่งซ้ายและฝั่งขวา */
+        /* 🖼️ 6 ภาพสลับตามเพลง */
+        const coverImages = [
+            'https://xatimg.com/image/4fYggB8mbbn4.png',
+            'https://xatimg.com/image/NjJe4GJKaM43.png',
+            'https://xatimg.com/image/yNG6oa9M4vFd.png',
+            'https://xatimg.com/image/G3dfeMSZVToj.png',
+            'https://xatimg.com/image/BV3Do6tQbPmg.png',
+            'https://xatimg.com/image/jsbrMNglydMe.png'
+        ];
+
+        /* 📻 ระบบวิทยุที่ใช้ร่วมกันทั้งฝั่งซ้ายและฝั่งขวา + ผูกภาพทุกเพลง */
         const tracks = [
-            { title: 'สตริงใหม่ล่าสุด', url: 'https://ia600607.us.archive.org/28/items/sting-new/sting%20new.mp3' },
-            { title: 'เพลงฮิต tiktok 2026', url: 'https://files.catbox.moe/f2ngzy.mp3' },
-            { title: 'สตริง 1', url: 'https://ia601906.us.archive.org/3/items/radio_202607/1.radio.mp3' },
-            { title: 'สตริง 2 ชม', url: 'https://ia601501.us.archive.org/2/items/thaistation-v.-1/thaistation%20v.1.mp3' },
-            { title: 'เพลงลูกทุ่ง', url: 'https://ia600903.us.archive.org/29/items/luk-thung-music/Luk%20Thung%20music.mp3' },
-            { title: 'เพลงใต้ ชุดใหม่', url: 'https://ia601609.us.archive.org/27/items/plangtai2/plangtai2.mp3' },
-            { title: 'เพลงใต้ แนวเพราะ', url: 'https://files.catbox.moe/k4dtxi.mp3' },
-            { title: 'ปลาทอง เรดิโอ', url: 'https://radio9.plathong.net/7264/;stream.mp3?type=http' }
+            { title: 'สตริงใหม่ล่าสุด', url: 'https://ia600607.us.archive.org/28/items/sting-new/sting%20new.mp3', cover: coverImages[0] },
+            { title: 'เพลงฮิต tiktok 2026', url: 'https://files.catbox.moe/f2ngzy.mp3', cover: coverImages[1] },
+            { title: 'สตริง 1', url: 'https://ia601906.us.archive.org/3/items/radio_202607/1.radio.mp3', cover: coverImages[2] },
+            { title: 'สตริง 2 ชม', url: 'https://ia601501.us.archive.org/2/items/thaistation-v.-1/thaistation%20v.1.mp3', cover: coverImages[3] },
+            { title: 'เพลงลูกทุ่ง', url: 'https://ia600903.us.archive.org/29/items/luk-thung-music/Luk%20Thung%20music.mp3', cover: coverImages[4] },
+            { title: 'เพลงใต้ ชุดใหม่', url: 'https://ia601609.us.archive.org/27/items/plangtai2/plangtai2.mp3', cover: coverImages[5] },
+            { title: 'เพลงใต้ แนวเพราะ', url: 'https://files.catbox.moe/k4dtxi.mp3', cover: coverImages[0] },
+            { title: 'ปลาทอง เรดิโอ', url: 'https://radio9.plathong.net/7264/;stream.mp3?type=http', cover: coverImages[1] }
         ];
 
         let currentIndex = 0;
         let isPaused = false;
         const player = document.getElementById('audio-player');
+        const leftCoverImg = document.getElementById('left-cover-img');
 
         // องค์ประกอบฝั่งขวา
         const titleElement = document.getElementById('current-title');
@@ -519,6 +531,15 @@
         const songListEl = document.getElementById('song-list');
 
         document.getElementById('song-count-label').innerText = `${tracks.length} เพลง`;
+
+        // สลับรูปภาพด้านซ้ายตามเพลง
+        function syncCoverImage(index) {
+            const track = tracks[index] || tracks[0];
+            if (leftCoverImg && track && track.cover) {
+                leftCoverImg.src = track.cover;
+                leftCoverImg.alt = track.title;
+            }
+        }
 
         // อัปเดตสถานะทั้ง 2 ฝั่งให้ตรงกัน
         function updateBothPlayersUI({ title, marquee, badgeText, badgeColor, isPlaying }) {
@@ -613,6 +634,8 @@
             currentIndex = (index + tracks.length) % tracks.length;
             isPaused = false;
 
+            syncCoverImage(currentIndex);
+
             player.pause();
             player.muted = false;
             player.volume = 1;
@@ -649,6 +672,7 @@
         }
 
         function handlePlay() {
+            syncCoverImage(currentIndex);
             if (isPaused && player.src) {
                 isPaused = false;
                 player.muted = false;
@@ -693,6 +717,7 @@
             player.load();
             isPaused = false;
             currentIndex = 0;
+            syncCoverImage(0);
             updateBothPlayersUI({
                 title: "หยุดเล่นเพลงแล้ว",
                 marquee: "🎶 หยุดเล่นเพลงแล้ว • Request_Radio 🎶",
@@ -718,6 +743,7 @@
         });
 
         renderSongList();
+        syncCoverImage(0);
         syncMarqueeTitle(tracks[0], 'พร้อมเล่น');
 
         // ผูกปุ่มควบคุมฝั่งขวา
@@ -751,3 +777,4 @@
     </script>
 </body>
 </html>
+```[cite: 1, 4]
