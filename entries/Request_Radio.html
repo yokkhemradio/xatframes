@@ -328,7 +328,7 @@
             color: #7dd3fc;
         }
 
-        /* 🖼️ กรอบปุ่ม 5 ปุ่มด้านบน + รูปภาพด้านล่าง + ข้อความใต้ภาพ ด้านขวา (ระดับความสูงเท่าฝั่งซ้าย) */
+        /* 🖼️ กรอบฝั่งขวา: ปุ่ม 5 ปุ่มอยู่ด้านบน -> รูปภาพอยู่ใต้ปุ่ม -> ข้อความอยู่ใต้ภาพ */
         .right-media-container {
             position: fixed;
             top: 15px;
@@ -349,15 +349,15 @@
             margin-bottom: 9px;
         }
 
-        /* รูปภาพอยู่ด้านล่าง มองเห็นชัดเจน */
+        /* รูปภาพอยู่ใต้ปุ่ม */
         .right-cover-img {
             width: 100%;
-            height: 132px;
+            height: 124px;
             display: block;
             border-radius: 8px;
             border: 1px solid rgba(56, 189, 248, 0.45);
             object-fit: cover;
-            margin-bottom: 8px;
+            margin-bottom: 7px;
             transition: opacity 0.2s ease;
         }
 
@@ -450,7 +450,7 @@
         </div>
     </div>
 
-    <!-- 🖼️ ปุ่มควบคุม 5 ปุ่มด้านบน + รูปภาพด้านล่าง + ข้อความใต้ภาพ ด้านขวา -->
+    <!-- 🖼️ กรอบฝั่งขวา: ปุ่ม 5 ปุ่มอยู่ด้านบน -> รูปภาพอยู่ใต้ปุ่ม -> ข้อความอยู่ใต้ภาพ -->
     <div class="right-media-container" id="right-media-box">
         <div class="control-panel">
             <button type="button" class="btn-ctrl btn-nav" id="right-btn-prev" title="เพลงก่อนหน้า (Prev)">
@@ -753,4 +753,4 @@
     </script>
 </body>
 </html>
-```[cite: 1, 4]
+```[cite: 1, 5]
