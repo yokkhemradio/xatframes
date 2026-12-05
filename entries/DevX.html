@@ -31,7 +31,7 @@
             pointer-events: none;
         }
 
-        /* Left Top: Thai Music Player */
+        /* Left Top: Thai Music Player + Snooker Radio Controls */
         .left-media-container {
             position: fixed;
             top: 15px;
@@ -48,14 +48,46 @@
             text-shadow: 0 1px 4px rgba(0, 0, 0, 0.95);
         }
 
+        .snooker-radio-bar {
+            margin-top: 8px;
+            padding-top: 7px;
+            border-top: 1px solid rgba(56, 189, 248, 0.35);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 4px;
+        }
+
+        .btn-game-bar {
+            flex: 1;
+            height: 24px;
+            border-radius: 6px;
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            font-size: 9px;
+            font-weight: 800;
+            color: #fff;
+            cursor: pointer;
+            pointer-events: auto;
+            touch-action: manipulation;
+            user-select: none;
+            transition: transform 0.12s;
+        }
+
+        .btn-game-bar:hover { transform: scale(1.04); }
+        .btn-game-bar:active { transform: scale(0.95); }
+
+        .btn-game-start { background: #0284c7; }
+        .btn-game-aim   { background: #334155; flex: 0 0 28px; font-size: 10px; }
+        .btn-game-shoot { background: #10b981; flex: 1.25; }
+
         /* Left Bottom: Vertical 22-Ball Snooker */
         .snooker-container {
             position: fixed;
-            top: 175px;
+            top: 202px;
             left: 55px;
             width: 245px;
-            height: calc(100vh - 188px);
-            min-height: 280px;
+            height: calc(100vh - 215px);
+            min-height: 260px;
             background: rgba(2, 6, 23, 0.52);
             border: 1.5px solid rgba(56, 189, 248, 0.85);
             border-radius: 12px;
@@ -118,7 +150,7 @@
 
         .snooker-canvas-wrap {
             flex: 1;
-            min-height: 180px;
+            min-height: 170px;
             width: 100%;
             position: relative;
             z-index: 6;
@@ -453,7 +485,7 @@
     <!-- Background Video -->
     <video id="bg-video" class="bg-video" src="https://ia601403.us.archive.org/13/items/hailuo1/hailuo1.mp4" autoplay loop muted playsinline preload="auto"></video>
 
-    <!-- Left Top: Thai Music Player (No Image) -->
+    <!-- Left Top: Thai Music Player + Snooker Radio Buttons -->
     <div class="left-media-container" id="left-media-box">
         <div class="player-header">
             <span>xat.com/DevX • Thai</span>
@@ -482,6 +514,14 @@
         <div class="marquee-box running" id="left-marquee-box">
             <div class="marquee-text" id="left-marquee-text">Ready: Thai Hit Mix Vol.1 • xat.com/DevX</div>
         </div>
+
+        <!-- Snooker Controls on Radio Bar -->
+        <div class="snooker-radio-bar">
+            <button type="button" class="btn-game-bar btn-game-start" id="radio-btn-start-game" title="Start / Reset 22-Ball Snooker">START</button>
+            <button type="button" class="btn-game-bar btn-game-aim" id="radio-btn-aim-left" title="Aim Left">◀</button>
+            <button type="button" class="btn-game-bar btn-game-aim" id="radio-btn-aim-right" title="Aim Right">▶</button>
+            <button type="button" class="btn-game-bar btn-game-shoot" id="radio-btn-shoot" title="Shoot Cue Ball">SHOOT</button>
+        </div>
     </div>
 
     <!-- Left Bottom: Vertical 22-Ball Snooker -->
@@ -497,7 +537,7 @@
         <div class="snooker-canvas-wrap">
             <canvas id="snooker-canvas"></canvas>
         </div>
-        <div class="snooker-footer-note">Move/Drag to aim, Click/Release to shoot</div>
+        <div class="snooker-footer-note">Use START, ◀ ▶ &amp; SHOOT above</div>
     </div>
 
     <!-- Right Top Player: International Music -->
@@ -581,7 +621,7 @@
             let lastFired = 0;
             const trigger = (e) => {
                 const now = Date.now();
-                if (now - lastFired < 350) return;
+                if (now - lastFired < 220) return;
                 lastFired = now;
                 if (e) e.stopPropagation();
                 fn();
@@ -916,7 +956,7 @@
         bindAction(document.getElementById('left-btn-stop'), () => stopCurrent('thai'));
 
         /* =========================================================
-           VERTICAL 22-BALL SNOOKER ENGINE (1 Cue + 15 Red + 6 Color)
+           VERTICAL 22-BALL SNOOKER ENGINE (Button-Driven on Radio Bar)
            ========================================================= */
         const sCanvas = document.getElementById('snooker-canvas');
         const sCtx = sCanvas.getContext('2d');
@@ -924,20 +964,24 @@
         const ballsEl = document.getElementById('snooker-balls');
         const resetSnookerBtn = document.getElementById('btn-snooker-reset');
 
+        const radioStartBtn = document.getElementById('radio-btn-start-game');
+        const radioAimLeftBtn = document.getElementById('radio-btn-aim-left');
+        const radioAimRightBtn = document.getElementById('radio-btn-aim-right');
+        const radioShootBtn = document.getElementById('radio-btn-shoot');
+
         let sWidth = 220;
-        let sHeight = 320;
+        let sHeight = 300;
         let snookerScore = 0;
         let balls = [];
         let pockets = [];
-        let aimPoint = { x: 110, y: 120 };
-        let hasAimed = false;
+        let aimAngle = -Math.PI / 2; // Pointing up toward red balls
 
         function resizeSnooker() {
             const wrap = sCanvas.parentElement;
             if (!wrap) return;
             const rect = wrap.getBoundingClientRect();
             const w = Math.max(160, Math.floor(rect.width));
-            const h = Math.max(180, Math.floor(rect.height));
+            const h = Math.max(170, Math.floor(rect.height));
             const dpr = window.devicePixelRatio || 1;
             sCanvas.width = w * dpr;
             sCanvas.height = h * dpr;
@@ -945,9 +989,6 @@
             sWidth = w;
             sHeight = h;
             setupPockets();
-            if (!hasAimed) {
-                aimPoint = { x: sWidth / 2, y: sHeight * 0.25 };
-            }
         }
 
         function setupPockets() {
@@ -963,7 +1004,7 @@
         }
 
         function create22Balls() {
-            const r = Math.max(4.5, Math.min(sWidth / 28, sHeight / 56));
+            const r = Math.max(4.5, Math.min(sWidth / 28, sHeight / 54));
             const cx = sWidth / 2;
             const newBalls = [];
 
@@ -1026,9 +1067,9 @@
             ballsEl.innerText = `BALLS: ${remaining}`;
         }
 
-        function resetSnookerGame() {
+        function startNewSnookerGame() {
             snookerScore = 0;
-            hasAimed = false;
+            aimAngle = -Math.PI / 2 + ((Math.random() - 0.5) * 0.18);
             resizeSnooker();
             create22Balls();
         }
@@ -1037,60 +1078,24 @@
             return balls.some(b => !b.pocketed && (Math.hypot(b.vx, b.vy) > 0.08));
         }
 
-        function getCanvasCoordsFromClient(clientX, clientY) {
-            const rect = sCanvas.getBoundingClientRect();
-            return {
-                x: Math.max(0, Math.min(sWidth, clientX - rect.left)),
-                y: Math.max(0, Math.min(sHeight, clientY - rect.top))
-            };
+        function adjustAim(deltaAngle) {
+            if (areBallsMoving()) return;
+            aimAngle += deltaAngle;
         }
 
-        function shootToward(pt) {
+        function shootFromButton() {
             const cue = balls[0];
             if (!cue || cue.pocketed || areBallsMoving()) return;
-            const dx = pt.x - cue.x;
-            const dy = pt.y - cue.y;
-            const dist = Math.hypot(dx, dy);
-            const power = dist > 6 ? Math.max(5.5, Math.min(dist * 0.14, 14)) : 9.5;
-            cue.vx = (dx / (dist || 1)) * power;
-            cue.vy = (dy / (dist || 1)) * power;
+            const power = 10.5;
+            cue.vx = Math.cos(aimAngle) * power;
+            cue.vy = Math.sin(aimAngle) * power;
         }
 
-        function handleCanvasMove(e) {
-            const cue = balls[0];
-            if (!cue || cue.pocketed || areBallsMoving()) return;
-            const clientX = e.touches && e.touches[0] ? e.touches[0].clientX : e.clientX;
-            const clientY = e.touches && e.touches[0] ? e.touches[0].clientY : e.clientY;
-            if (typeof clientX !== 'number' || typeof clientY !== 'number') return;
-            aimPoint = getCanvasCoordsFromClient(clientX, clientY);
-            hasAimed = true;
-        }
-
-        function handleCanvasShoot(e) {
-            const cue = balls[0];
-            if (!cue || cue.pocketed || areBallsMoving()) return;
-            e.preventDefault();
-            e.stopPropagation();
-            const touch = (e.changedTouches && e.changedTouches[0]) || (e.touches && e.touches[0]);
-            const clientX = touch ? touch.clientX : e.clientX;
-            const clientY = touch ? touch.clientY : e.clientY;
-            if (typeof clientX === 'number' && typeof clientY === 'number') {
-                aimPoint = getCanvasCoordsFromClient(clientX, clientY);
-                hasAimed = true;
-            }
-            shootToward(aimPoint);
-        }
-
-        sCanvas.addEventListener('mousemove', handleCanvasMove);
-        sCanvas.addEventListener('mousedown', handleCanvasShoot);
-        sCanvas.addEventListener('click', handleCanvasShoot);
-        sCanvas.addEventListener('touchmove', (e) => {
-            e.preventDefault();
-            handleCanvasMove(e);
-        }, { passive: false });
-        sCanvas.addEventListener('touchend', handleCanvasShoot, { passive: false });
-
-        bindAction(resetSnookerBtn, resetSnookerGame);
+        bindAction(radioStartBtn, startNewSnookerGame);
+        bindAction(resetSnookerBtn, startNewSnookerGame);
+        bindAction(radioAimLeftBtn, () => adjustAim(-0.18));
+        bindAction(radioAimRightBtn, () => adjustAim(0.18));
+        bindAction(radioShootBtn, shootFromButton);
 
         function stepSnooker() {
             const wallPad = 8;
@@ -1227,25 +1232,24 @@
 
             const cue = balls[0];
             if (cue && !cue.pocketed && !areBallsMoving()) {
-                const dx = aimPoint.x - cue.x;
-                const dy = aimPoint.y - cue.y;
-                const angle = Math.atan2(dy, dx);
+                const aimLen = Math.min(sWidth, sHeight) * 0.42;
+                const aimEndX = cue.x + Math.cos(aimAngle) * aimLen;
+                const aimEndY = cue.y + Math.sin(aimAngle) * aimLen;
 
                 sCtx.save();
                 sCtx.beginPath();
                 sCtx.moveTo(cue.x, cue.y);
-                sCtx.lineTo(aimPoint.x, aimPoint.y);
-                sCtx.strokeStyle = 'rgba(253, 224, 71, 0.85)';
-                sCtx.lineWidth = 1.4;
+                sCtx.lineTo(aimEndX, aimEndY);
+                sCtx.strokeStyle = 'rgba(253, 224, 71, 0.9)';
+                sCtx.lineWidth = 1.5;
                 sCtx.setLineDash([4, 3]);
                 sCtx.stroke();
                 sCtx.restore();
 
-                // Cue stick behind white ball
-                const stickStartX = cue.x - Math.cos(angle) * (cue.r + 5);
-                const stickStartY = cue.y - Math.sin(angle) * (cue.r + 5);
-                const stickEndX = cue.x - Math.cos(angle) * (cue.r + 48);
-                const stickEndY = cue.y - Math.sin(angle) * (cue.r + 48);
+                const stickStartX = cue.x - Math.cos(aimAngle) * (cue.r + 4);
+                const stickStartY = cue.y - Math.sin(aimAngle) * (cue.r + 4);
+                const stickEndX = cue.x - Math.cos(aimAngle) * (cue.r + 42);
+                const stickEndY = cue.y - Math.sin(aimAngle) * (cue.r + 42);
 
                 sCtx.save();
                 sCtx.beginPath();
