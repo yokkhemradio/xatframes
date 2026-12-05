@@ -1,17 +1,25 @@
 <!DOCTYPE html>
-<html lang="th">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>GroupRadio Player</title>
+    <title>xat.com/DevX</title>
     <style>
         * {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
-            font-family: Arial, sans-serif;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         }
 
-        /* 🌌 วิดีโอพื้นหลัง Background เต็มหน้าจอ */
+        html, body {
+            width: 100%;
+            height: 100%;
+            background: transparent;
+            color: #fff;
+            overflow: hidden;
+        }
+
+        /* Background Video */
         .bg-video {
             position: fixed;
             top: 0;
@@ -20,256 +28,949 @@
             height: 100vh;
             object-fit: cover;
             z-index: -1;
+            pointer-events: none;
         }
 
-        /* จัดตำแหน่งให้มาอยู่ชิดขวาเรียงลงมาในแนวตั้ง */
-        body {
-            background: transparent;
-            color: #fff;
-            display: flex;
-            flex-direction: column;
-            align-items: flex-end;
-            padding: 10px;
-            height: 100vh;
-            overflow: hidden;
-            gap: 10px;
-        }
-
-        /* Playlist ด้านบน */
-        .playlist-container {
-            width: 280px;
-            background: rgba(15, 23, 42, 0.95);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 8px;
-            padding: 15px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
-            max-height: 55vh;
-            overflow-y: auto;
-            z-index: 2;
-        }
-        .playlist-title {
-            font-size: 13px;
-            font-weight: bold;
-            margin-bottom: 10px;
-            border-bottom: 1px solid rgba(255,255,255,0.1);
-            padding-bottom: 5px;
-            color: #38bdf8;
-            text-align: center;
-        }
-        .playlist-item {
-            padding: 10px;
-            margin-bottom: 6px;
-            background: rgba(30, 41, 59, 0.6);
-            border-radius: 6px;
-            cursor: pointer;
-            transition: 0.2s;
-            font-size: 12px;
-            border: 1px solid transparent;
-        }
-        .playlist-item:hover {
-            background: rgba(56, 189, 248, 0.2);
-            border-color: #38bdf8;
-        }
-        .playlist-item.active {
-            background: rgba(16, 185, 129, 0.3);
-            border-color: #10b981;
-        }
-        .playlist-item .cat {
-            font-size: 10px;
-            color: #94a3b8;
-            margin-top: 2px;
-        }
-
-        /* เครื่องเล่นวิทยุด้านล่าง (อยู่ใต้ Playlist) */
-        .player-container {
-            width: 280px;
-            background: rgba(15, 23, 42, 0.95);
-            border: 1px solid rgba(56, 189, 248, 0.4);
+        /* Left Container: Thai Music Player + Cover Image */
+        .left-media-container {
+            position: fixed;
+            top: 15px;
+            left: 55px;
+            width: 245px;
+            background: rgba(2, 6, 23, 0.45);
+            border: 1.5px solid rgba(56, 189, 248, 0.75);
             border-radius: 12px;
-            padding: 15px;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.7);
-            z-index: 2;
+            padding: 10px 12px;
+            z-index: 2147483647;
+            pointer-events: auto;
+            touch-action: manipulation;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.65);
+            text-shadow: 0 1px 4px rgba(0, 0, 0, 0.95);
         }
+
+        /* Cover Frame + Soft Glow */
+        .left-cover-frame {
+            position: relative;
+            width: 100%;
+            height: 135px;
+            margin-top: 10px;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid rgba(186, 230, 253, 0.55);
+            box-shadow: 0 0 16px rgba(56, 189, 248, 0.25), inset 0 0 14px rgba(255, 255, 255, 0.12);
+            animation: softGlowBreath 4.5s ease-in-out infinite alternate;
+        }
+
+        .left-cover-img {
+            width: 100%;
+            height: 100%;
+            display: block;
+            object-fit: cover;
+            filter: saturate(1.08) contrast(0.98) brightness(1.03);
+            opacity: 1;
+            transform: scale(1.02);
+            transition: opacity 0.55s ease, transform 0.8s ease;
+        }
+
+        .left-cover-img.is-fading {
+            opacity: 0.15;
+            transform: scale(1.06);
+        }
+
+        .left-cover-frame::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at 25% 20%, rgba(255, 255, 255, 0.18), transparent 55%),
+                        linear-gradient(to top, rgba(2, 6, 23, 0.35), transparent 45%);
+            pointer-events: none;
+        }
+
+        @keyframes softGlowBreath {
+            0% {
+                box-shadow: 0 0 12px rgba(56, 189, 248, 0.22), 0 4px 14px rgba(0, 0, 0, 0.45);
+            }
+            100% {
+                box-shadow: 0 0 22px rgba(186, 230, 253, 0.42), 0 6px 18px rgba(0, 0, 0, 0.55);
+            }
+        }
+
+        .left-caption-text {
+            margin-top: 8px;
+            text-align: center;
+            font-size: 11px;
+            font-weight: bold;
+            color: #fde047;
+            background: rgba(15, 23, 42, 0.65);
+            border: 1px solid rgba(56, 189, 248, 0.45);
+            border-radius: 8px;
+            padding: 5px 6px;
+            line-height: 1.3;
+        }
+
+        /* Right Top Player: International Music */
+        .player-container {
+            position: fixed;
+            top: 15px;
+            right: 10px;
+            width: 245px;
+            background: rgba(2, 6, 23, 0.45);
+            border: 1.5px solid rgba(56, 189, 248, 0.75);
+            border-radius: 12px;
+            padding: 10px 12px;
+            z-index: 2147483647;
+            pointer-events: auto;
+            touch-action: manipulation;
+            text-shadow: 0 1px 4px rgba(0, 0, 0, 0.95);
+        }
+
         .player-header {
-            font-size: 13px;
+            font-size: 12px;
             font-weight: bold;
             color: #38bdf8;
-            margin-bottom: 8px;
+            margin-bottom: 5px;
             display: flex;
             justify-content: space-between;
             align-items: center;
+            gap: 4px;
         }
+
         .live-badge {
-            background: #ef4444;
+            background: rgba(239, 68, 68, 0.92);
             color: #fff;
-            font-size: 10px;
-            padding: 2px 8px;
-            border-radius: 10px;
+            font-size: 9px;
+            padding: 2px 6px;
+            border-radius: 8px;
             font-weight: bold;
-            box-shadow: 0 0 8px rgba(239, 68, 68, 0.8);
+            flex-shrink: 0;
         }
+
         .track-title {
-            font-size: 12px;
-            color: #38bdf8;
-            margin-bottom: 12px;
+            font-size: 11px;
+            font-weight: bold;
+            color: #ffffff;
+            margin-bottom: 10px;
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
-            background: rgba(30, 41, 59, 0.8);
-            padding: 6px 10px;
-            border-radius: 6px;
         }
 
-        /* แผงปุ่มควบคุม */
+        /* 5-Button Control Panel */
         .control-panel {
             display: flex;
             align-items: center;
-            justify-content: center;
-            gap: 12px;
-            margin-bottom: 12px;
+            justify-content: space-between;
+            gap: 4px;
+            margin-bottom: 10px;
         }
+
         .btn-ctrl {
-            width: 38px;
-            height: 38px;
+            width: 36px;
+            height: 36px;
             border-radius: 50%;
-            border: none;
+            border: 1.5px solid rgba(255,255,255,0.4);
             cursor: pointer;
             display: flex;
             align-items: center;
             justify-content: center;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.5);
-            transition: 0.2s;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.7);
+            transition: transform 0.15s;
+            pointer-events: auto;
+            touch-action: manipulation;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
         }
+
+        .btn-nav { background: #0284c7; color: #fff; }
         .btn-play { background: #10b981; color: #fff; }
         .btn-pause { background: #f59e0b; color: #fff; }
         .btn-stop { background: #ef4444; color: #fff; }
-        .btn-ctrl:hover { transform: scale(1.1); }
-        .btn-ctrl svg { width: 16px; height: 16px; fill: currentColor; }
+        .btn-ctrl:hover { transform: scale(1.08); }
+        .btn-ctrl:active { transform: scale(0.94); }
+        .btn-ctrl svg {
+            width: 15px;
+            height: 15px;
+            fill: currentColor;
+            pointer-events: none;
+        }
 
-        /* แถบปรับเสียง */
-        .volume-box {
+        /* Marquee Title */
+        .marquee-box {
+            width: 100%;
+            overflow: hidden;
+            background: rgba(15, 23, 42, 0.65);
+            border: 1px solid rgba(56, 189, 248, 0.6);
+            padding: 5px 8px;
+            border-radius: 20px;
+            position: relative;
+        }
+
+        .marquee-text {
+            display: block;
+            white-space: nowrap;
+            font-size: 11px;
+            font-weight: bold;
+            color: #fde047;
+            padding-left: 100%;
+            animation: marqueeSlide 18s linear infinite;
+            animation-play-state: paused;
+        }
+
+        .marquee-box.running .marquee-text {
+            animation-play-state: running;
+        }
+
+        @keyframes marqueeSlide {
+            0% { transform: translateX(0%); }
+            100% { transform: translateX(-100%); }
+        }
+
+        /* Right Bottom Playlist Container */
+        .playlist-container {
+            position: fixed;
+            top: 175px;
+            right: 10px;
+            width: 245px;
+            background: rgba(2, 6, 23, 0.45);
+            border: 1.5px solid rgba(56, 189, 248, 0.85);
+            border-radius: 12px;
+            padding: 10px 12px;
+            max-height: calc(100vh - 188px);
             display: flex;
+            flex-direction: column;
+            z-index: 2147483647;
+            pointer-events: auto;
+            touch-action: manipulation;
+            overflow: hidden;
+            text-shadow: 0 1px 3px #000, 0 0 8px #000;
+        }
+
+        .playlist-content {
+            position: relative;
+            z-index: 2;
+            pointer-events: auto;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            min-height: 0;
+        }
+
+        .playlist-title {
+            font-size: 12px;
+            font-weight: 800;
+            margin-bottom: 6px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.35);
+            padding-bottom: 5px;
+            color: #7dd3fc;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-shrink: 0;
+        }
+
+        .song-list {
+            position: relative;
+            z-index: 3;
+            flex: 1;
+            min-height: 110px;
+            max-height: 260px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            padding-right: 2px;
+            pointer-events: auto;
+            touch-action: manipulation;
+        }
+
+        .song-list::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        .song-list::-webkit-scrollbar-thumb {
+            background: rgba(56, 189, 248, 0.65);
+            border-radius: 4px;
+        }
+
+        .song-row {
+            position: relative;
+            z-index: 4;
+            padding: 5px 8px;
+            background: rgba(2, 6, 23, 0.55);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            border-left: 3px solid transparent;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: 0.15s;
+            font-size: 11px;
+            pointer-events: auto;
+            touch-action: manipulation;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 6px;
+            flex-shrink: 0;
+            user-select: none;
+        }
+
+        .song-row:hover {
+            background: rgba(14, 165, 233, 0.42);
+            border-color: rgba(125, 211, 252, 0.6);
+        }
+
+        .song-row.active {
+            background: rgba(14, 165, 233, 0.55);
+            border-color: #38bdf8;
+            border-left: 3px solid #fde047;
+            color: #fef08a;
+            font-weight: 800;
+        }
+
+        .song-name {
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            color: #ffffff;
+            pointer-events: none;
+        }
+
+        .song-row.active .song-name {
+            color: #fef08a;
+        }
+
+        .song-tag {
+            font-size: 9px;
+            font-weight: bold;
+            color: #7dd3fc;
+            flex-shrink: 0;
+            pointer-events: none;
+        }
+
+        .right-footer-widget {
+            margin-top: 7px;
+            padding-top: 7px;
+            border-top: 1px solid rgba(255, 255, 255, 0.3);
+            display: flex;
+            justify-content: space-between;
             align-items: center;
             gap: 8px;
-            background: rgba(30, 41, 59, 0.8);
-            padding: 8px 12px;
-            border-radius: 20px;
+            flex-shrink: 0;
         }
-        .volume-box svg { width: 16px; height: 16px; fill: #38bdf8; }
-        .volume-slider {
-            width: 100%;
-            accent-color: #38bdf8;
-            cursor: pointer;
+
+        .eq-box {
+            display: flex;
+            align-items: flex-end;
+            gap: 3px;
+            height: 16px;
+        }
+
+        .eq-bar {
+            width: 3px;
+            height: 100%;
+            background: linear-gradient(to top, #0072ff, #38bdf8);
+            border-radius: 2px;
+            transform-origin: bottom;
+            transform: scaleY(0.25);
+        }
+
+        .eq-box.playing .eq-bar:nth-child(1) { animation: eqMove 0.55s infinite alternate ease-in-out; }
+        .eq-box.playing .eq-bar:nth-child(2) { animation: eqMove 0.4s infinite alternate ease-in-out 0.1s; }
+        .eq-box.playing .eq-bar:nth-child(3) { animation: eqMove 0.65s infinite alternate ease-in-out 0.2s; }
+        .eq-box.playing .eq-bar:nth-child(4) { animation: eqMove 0.48s infinite alternate ease-in-out 0.15s; }
+        .eq-box.playing .eq-bar:nth-child(5) { animation: eqMove 0.6s infinite alternate ease-in-out 0.05s; }
+
+        @keyframes eqMove {
+            0% { transform: scaleY(0.2); }
+            100% { transform: scaleY(1); }
+        }
+
+        .clock-box {
+            text-align: right;
+            font-size: 10px;
+            line-height: 1.3;
+        }
+
+        .clock-time {
+            font-family: monospace;
+            font-size: 11px;
+            font-weight: bold;
+            color: #ffffff;
+        }
+
+        .clock-date {
+            font-size: 9px;
+            font-weight: bold;
+            color: #7dd3fc;
         }
     </style>
 </head>
 <body>
 
-    <!-- 🌌 วิดีโอพื้นหลัง Background -->
-    <video class="bg-video" autoplay loop muted playsinline>
-        <source src="https://ia601007.us.archive.org/30/items/mo_20261010/mo.mp4" type="video/mp4">
-    </video>
+    <!-- Background Video -->
+    <video id="bg-video" class="bg-video" src="https://ia601007.us.archive.org/30/items/mo_20261010/mo.mp4" type="video/mp4" autoplay loop muted playsinline preload="auto"></video>
 
-    <!-- ส่วนรายการเพลง Playlist (อยู่ด้านบน) -->
-    <div class="playlist-container">
-        <div class="playlist-title">Playlist - Select to listen</div>
-        
-        <div class="playlist-item" id="track-0" onclick="playTrack(0, '1. Club Mix 2026', 'https://files.catbox.moe/ne1srr.mp3')">
-            <div>1. Club Mix 2026</div>
-            <div class="cat">Category: clubmix2026</div>
-        </div>
-        <div class="playlist-item" id="track-1" onclick="playTrack(1, '2. Dance Music 2026', 'https://files.catbox.moe/deel59.mp3')">
-            <div>2. Dance Music 2026</div>
-            <div class="cat">Category: Dance Music 2026</div>
-        </div>
-        <div class="playlist-item" id="track-2" onclick="playTrack(2, '3. International 2026', 'https://files.catbox.moe/p6mtsl.mp3')">
-            <div>3. International 2026</div>
-            <div class="cat">Category: International 2026</div>
-        </div>
-        <div class="playlist-item" id="track-3" onclick="playTrack(3, '4. Latin Music 2026', 'https://ia600604.us.archive.org/13/items/latin-2026/Latin2026.mp3')">
-            <div>4. Latin Music 2026</div>
-            <div class="cat">Category: Latin Music 2026</div>
-        </div>
-        <div class="playlist-item" id="track-4" onclick="playTrack(4, '5. International Hit', 'https://ia800706.us.archive.org/19/items/classic-rock_202607/Classic%20Rock.mp3')">
-            <div>5. International Hit</div>
-            <div class="cat">Category: International Hit</div>
-        </div>
-    </div>
-
-    <!-- ส่วนเครื่องเล่นเพลง (ย้ายมาอยู่ใต้ Playlist) -->
-    <div class="player-container">
+    <!-- Left Container: Thai Music Player + Cover Image -->
+    <div class="left-media-container" id="left-media-box">
         <div class="player-header">
-            <span>🎧 GROUP RADIO MIX</span>
-            <span class="live-badge">LIVE</span>
+            <span>xat.com/DevX • Thai</span>
+            <span class="live-badge" id="left-status-badge">LOOP</span>
         </div>
-        <div class="track-title" id="current-title">NOW PLAYING: Select a track</div>
+        <div class="track-title" id="left-current-title">1. Club Mix 2026</div>
 
         <div class="control-panel">
-            <button class="btn-ctrl btn-play" onclick="resumeAudio()" title="Play">
+            <button type="button" class="btn-ctrl btn-nav" id="left-btn-prev" title="Previous Track">
+                <svg viewBox="0 0 24 24"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg>
+            </button>
+            <button type="button" class="btn-ctrl btn-play" id="left-btn-play" title="Play">
                 <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
             </button>
-            <button class="btn-ctrl btn-pause" onclick="pauseAudio()" title="Pause">
+            <button type="button" class="btn-ctrl btn-pause" id="left-btn-pause" title="Pause">
                 <svg viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
             </button>
-            <button class="btn-ctrl btn-stop" onclick="stopAudio()" title="Stop">
+            <button type="button" class="btn-ctrl btn-stop" id="left-btn-stop" title="Stop">
                 <svg viewBox="0 0 24 24"><path d="M6 6h12v12H6z"/></svg>
+            </button>
+            <button type="button" class="btn-ctrl btn-nav" id="left-btn-next" title="Next Track">
+                <svg viewBox="0 0 24 24"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg>
             </button>
         </div>
 
-        <div class="volume-box">
-            <svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
-            <input type="range" min="0" max="1" step="0.05" value="1" class="volume-slider" oninput="changeVolume(this.value)">
+        <div class="marquee-box running" id="left-marquee-box">
+            <div class="marquee-text" id="left-marquee-text">Ready: Thai Music Mix • xat.com/DevX</div>
         </div>
 
-        <audio id="audio-player"></audio>
+        <div class="left-cover-frame">
+            <img id="left-cover-img" src="https://xatimg.com/image/J8rJsDsLf4Hr.png" alt="xat.com/DevX Cover" class="left-cover-img">
+        </div>
+
+        <div class="left-caption-text">Left: Thai Music | Right: International Music</div>
     </div>
 
+    <!-- Right Top Player: International Music -->
+    <div class="player-container" id="radio-player">
+        <div class="player-header">
+            <span>xat.com/DevX • Intl</span>
+            <span class="live-badge" id="status-badge">LOOP</span>
+        </div>
+        <div class="track-title" id="current-title">1. Club Mix 2026</div>
+
+        <div class="control-panel">
+            <button type="button" class="btn-ctrl btn-nav" id="btn-prev" title="Previous Track">
+                <svg viewBox="0 0 24 24"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg>
+            </button>
+            <button type="button" class="btn-ctrl btn-play" id="btn-play" title="Play">
+                <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+            </button>
+            <button type="button" class="btn-ctrl btn-pause" id="btn-pause" title="Pause">
+                <svg viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+            </button>
+            <button type="button" class="btn-ctrl btn-stop" id="btn-stop" title="Stop">
+                <svg viewBox="0 0 24 24"><path d="M6 6h12v12H6z"/></svg>
+            </button>
+            <button type="button" class="btn-ctrl btn-nav" id="btn-next" title="Next Track">
+                <svg viewBox="0 0 24 24"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg>
+            </button>
+        </div>
+
+        <div class="marquee-box running" id="marquee-box">
+            <div class="marquee-text" id="marquee-text">Ready: 1. Club Mix 2026 • xat.com/DevX</div>
+        </div>
+    </div>
+
+    <!-- Right Bottom Playlist Container: International Music -->
+    <div class="playlist-container" id="right-playlist">
+        <div class="playlist-content">
+            <div class="playlist-title">
+                <span>International Playlist</span>
+                <span style="font-size: 10px;" id="song-count-label">5 Tracks</span>
+            </div>
+
+            <div class="song-list" id="song-list"></div>
+
+            <!-- Equalizer + Clock -->
+            <div class="right-footer-widget">
+                <div class="eq-box" id="eq-box">
+                    <div class="eq-bar"></div>
+                    <div class="eq-bar"></div>
+                    <div class="eq-bar"></div>
+                    <div class="eq-bar"></div>
+                    <div class="eq-bar"></div>
+                </div>
+                <div class="clock-box">
+                    <div class="clock-time" id="clock-time">00:00:00</div>
+                    <div class="clock-date" id="clock-date">00/00/0000</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <audio id="audio-player" preload="none"></audio>
+
     <script>
-        const player = document.getElementById('audio-player');
-        const titleElement = document.getElementById('current-title');
-        let currentIdx = -1;
+        const bgVideo = document.getElementById('bg-video');
+        function keepVideoSilentLoop() {
+            if (!bgVideo) return;
+            bgVideo.loop = true;
+            bgVideo.muted = true;
+            bgVideo.volume = 0;
+            bgVideo.play().catch(() => {});
+        }
+        keepVideoSilentLoop();
+        if (bgVideo) {
+            bgVideo.addEventListener('volumechange', keepVideoSilentLoop);
+            bgVideo.addEventListener('loadeddata', keepVideoSilentLoop);
+        }
+        document.addEventListener('click', keepVideoSilentLoop, { once: true });
 
-        function playTrack(index, title, url) {
-            document.querySelectorAll('.playlist-item').forEach(el => el.classList.remove('active'));
-            
-            const activeEl = document.getElementById('track-' + index);
-            if (activeEl) activeEl.classList.add('active');
-
-            currentIdx = index;
-            titleElement.innerText = "NOW PLAYING: " + title;
-
-            player.pause();
-            player.currentTime = 0;
-            player.src = url;
-            player.load();
-            
-            player.play().catch(error => {
-                console.log("Autoplay or stream restricted:", error);
-            });
+        function bindAction(el, fn) {
+            if (!el) return;
+            let lastFired = 0;
+            const trigger = (e) => {
+                const now = Date.now();
+                if (now - lastFired < 350) return;
+                lastFired = now;
+                if (e) e.stopPropagation();
+                fn();
+            };
+            el.addEventListener('click', trigger);
+            el.addEventListener('touchend', trigger, { passive: true });
         }
 
-        function resumeAudio() {
-            if (player.src) {
-                player.play().catch(e => console.log(e));
+        // Cover images for International tracks (right side)
+        const intlCoverImages = [
+            'https://xatimg.com/image/r2TF93mAi3fU.png',
+            'https://xatimg.com/image/J15GksxTXHnd.png',
+            'https://xatimg.com/image/5MfI6bFhjtvV.png',
+            'https://xatimg.com/image/9frB63vkDGKO.png',
+            'https://xatimg.com/image/rAgthrWOoKqU.png'
+        ];
+
+        // International Music Playlist (Right Side)
+        const intlTracks = [
+            {
+                title: '1. Club Mix ',
+                category: 'clubmix2026',
+                url: 'https://files.catbox.moe/ne1srr.mp3',
+                cover: intlCoverImages[0]
+            },
+            {
+                title: '2. Dance Music ',
+                category: 'Dance Music 2026',
+                url: 'https://files.catbox.moe/deel59.mp3',
+                cover: intlCoverImages[1]
+            },
+            {
+                title: '3. International ',
+                category: 'International 2026',
+                url: 'https://files.catbox.moe/p6mtsl.mp3',
+                cover: intlCoverImages[2]
+            },
+            {
+                title: '4. Latin Music ',
+                category: 'Latin Music 2026',
+                url: 'https://ia600604.us.archive.org/13/items/latin-2026/Latin2026.mp3',
+                cover: intlCoverImages[3]
+            },
+            {
+                title: '5. International Hit',
+                category: 'International Hit',
+                url: 'https://ia800706.us.archive.org/19/items/classic-rock_202607/Classic%20Rock.mp3',
+                cover: intlCoverImages[4]
+            }
+        ];
+
+        // Thai Music Playlist (Left Side)
+        const thaiTracks = [
+            {
+                title: 'Thai Hit Mix Vol.1',
+                url: 'https://files.catbox.moe/gmfhha.mp3',
+                cover: 'https://xatimg.com/image/J8rJsDsLf4Hr.png'
+            },
+            {
+                title: 'Thai Popular Songs',
+                url: 'https://files.catbox.moe/cquyp2.mp3',
+                cover: 'https://xatimg.com/image/tlhfCSqQ1SUm.png'
+            },
+            {
+                title: 'Thai Trending 2026',
+                url: 'https://files.catbox.moe/f2ngzy.mp3',
+                cover: 'https://xatimg.com/image/r2TF93mAi3fU.png'
+            },
+            {
+                title: 'Thai Pop & String',
+                url: 'https://ia601906.us.archive.org/3/items/radio_202607/1.radio.mp3',
+                cover: 'https://xatimg.com/image/J15GksxTXHnd.png'
+            },
+            {
+                title: 'Thai Station Hits',
+                url: 'https://ia601501.us.archive.org/2/items/thaistation-v.-1/thaistation%20v.1.mp3',
+                cover: 'https://xatimg.com/image/5MfI6bFhjtvV.png'
+            },
+            {
+                title: 'Thai Easy Listening',
+                url: 'https://files.catbox.moe/kaunbh.mp3',
+                cover: 'https://xatimg.com/image/9frB63vkDGKO.png'
+            },
+            {
+                title: 'Southern Thai Melodies',
+                url: 'https://files.catbox.moe/k4dtxi.mp3',
+                cover: 'https://xatimg.com/image/rAgthrWOoKqU.png'
+            }
+        ];
+
+        let activeMode = 'intl'; // 'intl' (right) or 'thai' (left)
+        let intlIndex = 0;
+        let thaiIndex = 0;
+        let isPaused = false;
+
+        const player = document.getElementById('audio-player');
+        const leftCoverImg = document.getElementById('left-cover-img');
+
+        // Right Player Elements
+        const titleElement = document.getElementById('current-title');
+        const statusBadge = document.getElementById('status-badge');
+        const marqueeBox = document.getElementById('marquee-box');
+        const marqueeText = document.getElementById('marquee-text');
+
+        // Left Player Elements
+        const leftTitleElement = document.getElementById('left-current-title');
+        const leftStatusBadge = document.getElementById('left-status-badge');
+        const leftMarqueeBox = document.getElementById('left-marquee-box');
+        const leftMarqueeText = document.getElementById('left-marquee-text');
+
+        const eqBox = document.getElementById('eq-box');
+        const songListEl = document.getElementById('song-list');
+
+        document.getElementById('song-count-label').innerText = `${intlTracks.length} Tracks`;
+
+        let coverFadeTimer = null;
+        function syncCoverImage(coverUrl, altText) {
+            if (!leftCoverImg || !coverUrl) return;
+
+            if (leftCoverImg.src === coverUrl) {
+                leftCoverImg.alt = altText || 'xat.com/DevX';
+                return;
+            }
+
+            if (coverFadeTimer) clearTimeout(coverFadeTimer);
+            leftCoverImg.classList.add('is-fading');
+
+            coverFadeTimer = setTimeout(() => {
+                leftCoverImg.src = coverUrl;
+                leftCoverImg.alt = altText || 'xat.com/DevX';
+                requestAnimationFrame(() => {
+                    leftCoverImg.classList.remove('is-fading');
+                });
+            }, 220);
+        }
+
+        function setPlayingVisual(isPlaying) {
+            if (isPlaying) {
+                eqBox.classList.add('playing');
+                marqueeBox.classList.add('running');
+                leftMarqueeBox.classList.add('running');
             } else {
-                playTrack(0, '1. Club Mix 2026', 'https://files.catbox.moe/ne1srr.mp3');
+                eqBox.classList.remove('playing');
+                marqueeBox.classList.remove('running');
+                leftMarqueeBox.classList.remove('running');
             }
         }
 
-        function pauseAudio() {
-            player.pause();
+        function updateRightUI({ title, marquee, badgeText, badgeColor, isPlaying }) {
+            if (title !== undefined) titleElement.innerText = title;
+            if (marquee !== undefined) marqueeText.innerText = marquee;
+            if (badgeText !== undefined) statusBadge.innerText = badgeText;
+            if (badgeColor !== undefined) statusBadge.style.background = badgeColor;
+            if (isPlaying !== undefined) setPlayingVisual(isPlaying);
         }
 
-        function stopAudio() {
+        function updateLeftUI({ title, marquee, badgeText, badgeColor, isPlaying }) {
+            if (title !== undefined) leftTitleElement.innerText = title;
+            if (marquee !== undefined) leftMarqueeText.innerText = marquee;
+            if (badgeText !== undefined) leftStatusBadge.innerText = badgeText;
+            if (badgeColor !== undefined) leftStatusBadge.style.background = badgeColor;
+            if (isPlaying !== undefined) setPlayingVisual(isPlaying);
+        }
+
+        function highlightIntlSong(index, autoScroll = false) {
+            for (let i = 0; i < intlTracks.length; i++) {
+                const row = document.getElementById('song-' + i);
+                if (row) row.classList.toggle('active', activeMode === 'intl' && i === index);
+            }
+            if (autoScroll && activeMode === 'intl') {
+                const activeRow = document.getElementById('song-' + index);
+                if (activeRow) {
+                    activeRow.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+                }
+            }
+        }
+
+        function renderSongList() {
+            songListEl.innerHTML = '';
+            intlTracks.forEach((track, idx) => {
+                const row = document.createElement('div');
+                row.id = 'song-' + idx;
+                row.dataset.index = idx;
+                row.className = 'song-row' + (activeMode === 'intl' && idx === intlIndex ? ' active' : '');
+
+                const nameSpan = document.createElement('span');
+                nameSpan.className = 'song-name';
+                nameSpan.innerText = track.title;
+
+                const tagSpan = document.createElement('span');
+                tagSpan.className = 'song-tag';
+                tagSpan.innerText = 'INTL';
+
+                row.appendChild(nameSpan);
+                row.appendChild(tagSpan);
+                songListEl.appendChild(row);
+            });
+        }
+
+        let lastSongClick = 0;
+        function handleSongListTrigger(e) {
+            const row = e.target.closest('.song-row');
+            if (!row || !songListEl.contains(row)) return;
+            const now = Date.now();
+            if (now - lastSongClick < 350) return;
+            lastSongClick = now;
+            e.stopPropagation();
+            const idx = Number(row.dataset.index);
+            if (!Number.isNaN(idx)) {
+                startIntlTrack(idx);
+            }
+        }
+
+        songListEl.addEventListener('click', handleSongListTrigger);
+        songListEl.addEventListener('touchend', handleSongListTrigger, { passive: true });
+
+        function startIntlTrack(index = 0) {
+            activeMode = 'intl';
+            intlIndex = (index + intlTracks.length) % intlTracks.length;
+            isPaused = false;
+
+            const track = intlTracks[intlIndex];
+            syncCoverImage(track.cover, track.title);
+
             player.pause();
+            player.muted = false;
+            player.volume = 1;
+            player.src = track.url;
+            player.load();
+
+            updateRightUI({
+                title: track.title,
+                marquee: `Playing: ${track.title} • xat.com/DevX`,
+                badgeText: 'PLAYING',
+                badgeColor: '#10b981',
+                isPlaying: true
+            });
+            updateLeftUI({
+                badgeText: 'STANDBY',
+                badgeColor: '#0284c7'
+            });
+            highlightIntlSong(intlIndex, true);
+
+            const p = player.play();
+            if (p !== undefined) {
+                p.catch(() => {
+                    updateRightUI({
+                        badgeText: 'TAP PLAY',
+                        badgeColor: '#ef4444',
+                        isPlaying: false
+                    });
+                });
+            }
+        }
+
+        function startThaiTrack(index = 0) {
+            activeMode = 'thai';
+            thaiIndex = (index + thaiTracks.length) % thaiTracks.length;
+            isPaused = false;
+
+            const track = thaiTracks[thaiIndex];
+            syncCoverImage(track.cover, track.title);
+
+            player.pause();
+            player.muted = false;
+            player.volume = 1;
+            player.src = track.url;
+            player.load();
+
+            updateLeftUI({
+                title: track.title,
+                marquee: `Playing: ${track.title} • xat.com/DevX`,
+                badgeText: 'PLAYING',
+                badgeColor: '#10b981',
+                isPlaying: true
+            });
+            updateRightUI({
+                badgeText: 'STANDBY',
+                badgeColor: '#0284c7'
+            });
+            highlightIntlSong(intlIndex, false);
+
+            const p = player.play();
+            if (p !== undefined) {
+                p.catch(() => {
+                    updateLeftUI({
+                        badgeText: 'TAP PLAY',
+                        badgeColor: '#ef4444',
+                        isPlaying: false
+                    });
+                });
+            }
+        }
+
+        function resumeOrStart(mode) {
+            activeMode = mode;
+            const currentTrack = mode === 'intl' ? intlTracks[intlIndex] : thaiTracks[thaiIndex];
+            syncCoverImage(currentTrack.cover, currentTrack.title);
+
+            if (isPaused && player.src) {
+                isPaused = false;
+                player.muted = false;
+                player.volume = 1;
+                if (mode === 'intl') {
+                    updateRightUI({
+                        title: currentTrack.title,
+                        marquee: `Playing: ${currentTrack.title} • xat.com/DevX`,
+                        badgeText: 'PLAYING',
+                        badgeColor: '#10b981',
+                        isPlaying: true
+                    });
+                } else {
+                    updateLeftUI({
+                        title: currentTrack.title,
+                        marquee: `Playing: ${currentTrack.title} • xat.com/DevX`,
+                        badgeText: 'PLAYING',
+                        badgeColor: '#10b981',
+                        isPlaying: true
+                    });
+                }
+                player.play().catch(() => {
+                    if (mode === 'intl') {
+                        updateRightUI({ badgeText: 'TAP PLAY', badgeColor: '#ef4444', isPlaying: false });
+                    } else {
+                        updateLeftUI({ badgeText: 'TAP PLAY', badgeColor: '#ef4444', isPlaying: false });
+                    }
+                });
+            } else if (mode === 'intl') {
+                startIntlTrack(intlIndex);
+            } else {
+                startThaiTrack(thaiIndex);
+            }
+        }
+
+        function pauseCurrent(mode) {
+            player.pause();
+            isPaused = true;
+            const currentTrack = mode === 'intl' ? intlTracks[intlIndex] : thaiTracks[thaiIndex];
+            if (mode === 'intl') {
+                updateRightUI({
+                    title: `Paused: ${currentTrack.title}`,
+                    marquee: `Paused: ${currentTrack.title} • xat.com/DevX`,
+                    badgeText: 'PAUSED',
+                    badgeColor: '#f59e0b',
+                    isPlaying: false
+                });
+            } else {
+                updateLeftUI({
+                    title: `Paused: ${currentTrack.title}`,
+                    marquee: `Paused: ${currentTrack.title} • xat.com/DevX`,
+                    badgeText: 'PAUSED',
+                    badgeColor: '#f59e0b',
+                    isPlaying: false
+                });
+            }
+        }
+
+        function stopCurrent(mode) {
+            player.pause();
+            player.muted = true;
+            player.volume = 0;
             player.currentTime = 0;
-            titleElement.innerText = "NOW PLAYING: Stopped";
-            document.querySelectorAll('.playlist-item').forEach(el => el.classList.remove('active'));
+            player.removeAttribute('src');
+            player.load();
+            isPaused = false;
+
+            if (mode === 'intl') {
+                intlIndex = 0;
+                syncCoverImage(intlTracks[0].cover, intlTracks[0].title);
+                updateRightUI({
+                    title: 'Stopped',
+                    marquee: 'Stopped • xat.com/DevX',
+                    badgeText: 'STOPPED',
+                    badgeColor: '#ef4444',
+                    isPlaying: false
+                });
+                highlightIntlSong(0, false);
+            } else {
+                thaiIndex = 0;
+                syncCoverImage(thaiTracks[0].cover, thaiTracks[0].title);
+                updateLeftUI({
+                    title: 'Stopped',
+                    marquee: 'Stopped • xat.com/DevX',
+                    badgeText: 'STOPPED',
+                    badgeColor: '#ef4444',
+                    isPlaying: false
+                });
+            }
         }
 
-        function changeVolume(val) {
-            player.volume = val;
+        player.addEventListener('error', () => {
+            if (player.getAttribute('src')) {
+                if (activeMode === 'intl') {
+                    updateRightUI({ badgeText: 'LINK ERR', badgeColor: '#ef4444', isPlaying: false });
+                } else {
+                    updateLeftUI({ badgeText: 'LINK ERR', badgeColor: '#ef4444', isPlaying: false });
+                }
+            }
+        });
+
+        player.addEventListener('ended', () => {
+            if (activeMode === 'intl') {
+                startIntlTrack(intlIndex + 1);
+            } else {
+                startThaiTrack(thaiIndex + 1);
+            }
+        });
+
+        renderSongList();
+        syncCoverImage(intlTracks[0].cover, intlTracks[0].title);
+        titleElement.innerText = intlTracks[0].title;
+        marqueeText.innerText = `Ready: ${intlTracks[0].title} • xat.com/DevX`;
+        leftTitleElement.innerText = thaiTracks[0].title;
+        leftMarqueeText.innerText = `Ready: ${thaiTracks[0].title} • xat.com/DevX`;
+
+        // Right Player Controls (International)
+        bindAction(document.getElementById('btn-prev'), () => startIntlTrack(intlIndex - 1));
+        bindAction(document.getElementById('btn-next'), () => startIntlTrack(intlIndex + 1));
+        bindAction(document.getElementById('btn-play'), () => resumeOrStart('intl'));
+        bindAction(document.getElementById('btn-pause'), () => pauseCurrent('intl'));
+        bindAction(document.getElementById('btn-stop'), () => stopCurrent('intl'));
+
+        // Left Player Controls (Thai)
+        bindAction(document.getElementById('left-btn-prev'), () => startThaiTrack(thaiIndex - 1));
+        bindAction(document.getElementById('left-btn-next'), () => startThaiTrack(thaiIndex + 1));
+        bindAction(document.getElementById('left-btn-play'), () => resumeOrStart('thai'));
+        bindAction(document.getElementById('left-btn-pause'), () => pauseCurrent('thai'));
+        bindAction(document.getElementById('left-btn-stop'), () => stopCurrent('thai'));
+
+        function updateClock() {
+            const now = new Date();
+            const hh = String(now.getHours()).padStart(2, '0');
+            const mm = String(now.getMinutes()).padStart(2, '0');
+            const ss = String(now.getSeconds()).padStart(2, '0');
+            const dd = String(now.getDate()).padStart(2, '0');
+            const mo = String(now.getMonth() + 1).padStart(2, '0');
+            const yyyy = now.getFullYear();
+
+            document.getElementById('clock-time').innerText = `${hh}:${mm}:${ss}`;
+            document.getElementById('clock-date').innerText = `${dd}/${mo}/${yyyy}`;
         }
+        setInterval(updateClock, 1000);
+        updateClock();
     </script>
 </body>
 </html>
