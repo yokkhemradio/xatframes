@@ -581,7 +581,8 @@
             { title: 'Thai Pop & String', url: 'https://ia601906.us.archive.org/3/items/radio_202607/1.radio.mp3' },
             { title: 'Thai Station Hits', url: 'https://ia601501.us.archive.org/2/items/thaistation-v.-1/thaistation%20v.1.mp3' },
             { title: 'Thai Easy Listening', url: 'https://files.catbox.moe/kaunbh.mp3' },
-            { title: 'Southern Thai Melodies', url: 'https://files.catbox.moe/k4dtxi.mp3' }
+            { title: 'Southern Thai Melodies', url: 'https://files.catbox.moe/k4dtxi.mp3' },
+            { title: 'Plathong Live Radio', url: 'https://radio.plathong.net/main/player/?server=radio14&port=7056', isLiveLink: true }
         ];
 
         let activeMode = 'intl';
@@ -689,23 +690,33 @@
         songListEl.addEventListener('click', handleSongListTrigger);
         songListEl.addEventListener('touchend', handleSongListTrigger, { passive: true });
 
-        function handleLiveButton() {
+        function openLiveRadioStream(targetUrl = radioUrl) {
             player.pause();
             if (leftBtnLive) {
                 leftBtnLive.classList.add('active');
             }
             updateLeftUI({
-                title: 'Live Radio: CH 7056',
-                marquee: 'Live Radio Opened • radio.plathong.net • xat.com/DevX',
+                title: 'Plathong Live Radio',
+                marquee: `Live Radio: ${targetUrl} • xat.com/DevX`,
                 badgeText: 'LIVE',
                 badgeColor: '#10b981',
                 isPlaying: true
             });
+            updateRightUI({
+                badgeText: 'STANDBY',
+                badgeColor: '#0284c7'
+            });
             if (plathongFrame) {
                 plathongFrame.focus();
-                plathongFrame.src = radioUrl;
+                plathongFrame.src = targetUrl;
             }
-            window.open(radioUrl, '_blank', 'noopener,noreferrer');
+            window.open(targetUrl, '_blank', 'noopener,noreferrer');
+        }
+
+        function handleLiveButton() {
+            activeMode = 'thai';
+            thaiIndex = thaiTracks.length - 1;
+            openLiveRadioStream(radioUrl);
         }
 
         function startIntlTrack(index = 0) {
@@ -750,9 +761,16 @@
             activeMode = 'thai';
             thaiIndex = (index + thaiTracks.length) % thaiTracks.length;
             isPaused = false;
-            if (leftBtnLive) leftBtnLive.classList.remove('active');
 
             const track = thaiTracks[thaiIndex];
+            highlightIntlSong(intlIndex, false);
+
+            if (track.isLiveLink) {
+                openLiveRadioStream(track.url);
+                return;
+            }
+
+            if (leftBtnLive) leftBtnLive.classList.remove('active');
             player.pause();
             player.muted = false;
             player.volume = 1;
@@ -770,7 +788,6 @@
                 badgeText: 'STANDBY',
                 badgeColor: '#0284c7'
             });
-            highlightIntlSong(intlIndex, false);
 
             const p = player.play();
             if (p !== undefined) {
@@ -787,6 +804,11 @@
         function resumeOrStart(mode) {
             activeMode = mode;
             const currentTrack = mode === 'intl' ? intlTracks[intlIndex] : thaiTracks[thaiIndex];
+
+            if (mode === 'thai' && currentTrack && currentTrack.isLiveLink) {
+                openLiveRadioStream(currentTrack.url);
+                return;
+            }
 
             if (isPaused && player.src) {
                 isPaused = false;
