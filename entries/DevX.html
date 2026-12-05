@@ -31,7 +31,7 @@
             pointer-events: none;
         }
 
-        /* Left Container: Thai Music Player + Cover Image */
+        /* Left Top: Thai Music Player */
         .left-media-container {
             position: fixed;
             top: 15px;
@@ -48,64 +48,94 @@
             text-shadow: 0 1px 4px rgba(0, 0, 0, 0.95);
         }
 
-        /* Cover Frame + Soft Glow */
-        .left-cover-frame {
-            position: relative;
-            width: 100%;
-            height: 135px;
-            margin-top: 10px;
-            border-radius: 8px;
-            overflow: hidden;
-            border: 1px solid rgba(186, 230, 253, 0.55);
-            box-shadow: 0 0 16px rgba(56, 189, 248, 0.25), inset 0 0 14px rgba(255, 255, 255, 0.12);
-            animation: softGlowBreath 4.5s ease-in-out infinite alternate;
+        /* Left Bottom: Vertical 22-Ball Snooker */
+        .snooker-container {
+            position: fixed;
+            top: 175px;
+            left: 55px;
+            width: 245px;
+            height: calc(100vh - 188px);
+            min-height: 280px;
+            background: rgba(2, 6, 23, 0.52);
+            border: 1.5px solid rgba(56, 189, 248, 0.85);
+            border-radius: 12px;
+            padding: 8px 10px;
+            z-index: 2147483647;
+            pointer-events: auto;
+            touch-action: none;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.65);
+            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.95);
         }
 
-        .left-cover-img {
+        .snooker-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 11px;
+            font-weight: 800;
+            color: #7dd3fc;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+            padding-bottom: 4px;
+            flex-shrink: 0;
+        }
+
+        .snooker-hud {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 10px;
+            font-weight: bold;
+            color: #fde047;
+            background: rgba(15, 23, 42, 0.7);
+            border: 1px solid rgba(56, 189, 248, 0.45);
+            border-radius: 6px;
+            padding: 4px 7px;
+            flex-shrink: 0;
+        }
+
+        .btn-snooker-reset {
+            background: #0284c7;
+            color: #fff;
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            border-radius: 5px;
+            padding: 2px 7px;
+            font-size: 9px;
+            font-weight: bold;
+            cursor: pointer;
+            pointer-events: auto;
+        }
+
+        .btn-snooker-reset:hover {
+            background: #0ea5e9;
+        }
+
+        .snooker-canvas-wrap {
+            flex: 1;
+            min-height: 180px;
+            width: 100%;
+            position: relative;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1.5px solid rgba(180, 83, 9, 0.9);
+            background: #064e3b;
+        }
+
+        #snooker-canvas {
             width: 100%;
             height: 100%;
             display: block;
-            object-fit: cover;
-            filter: saturate(1.08) contrast(0.98) brightness(1.03);
-            opacity: 1;
-            transform: scale(1.02);
-            transition: opacity 0.55s ease, transform 0.8s ease;
+            cursor: crosshair;
+            touch-action: none;
         }
 
-        .left-cover-img.is-fading {
-            opacity: 0.15;
-            transform: scale(1.06);
-        }
-
-        .left-cover-frame::after {
-            content: "";
-            position: absolute;
-            inset: 0;
-            background: radial-gradient(circle at 25% 20%, rgba(255, 255, 255, 0.18), transparent 55%),
-                        linear-gradient(to top, rgba(2, 6, 23, 0.35), transparent 45%);
-            pointer-events: none;
-        }
-
-        @keyframes softGlowBreath {
-            0% {
-                box-shadow: 0 0 12px rgba(56, 189, 248, 0.22), 0 4px 14px rgba(0, 0, 0, 0.45);
-            }
-            100% {
-                box-shadow: 0 0 22px rgba(186, 230, 253, 0.42), 0 6px 18px rgba(0, 0, 0, 0.55);
-            }
-        }
-
-        .left-caption-text {
-            margin-top: 8px;
+        .snooker-footer-note {
+            font-size: 9px;
             text-align: center;
-            font-size: 11px;
-            font-weight: bold;
-            color: #fde047;
-            background: rgba(15, 23, 42, 0.65);
-            border: 1px solid rgba(56, 189, 248, 0.45);
-            border-radius: 8px;
-            padding: 5px 6px;
-            line-height: 1.3;
+            color: #cbd5e1;
+            flex-shrink: 0;
         }
 
         /* Right Top Player: International Music */
@@ -409,41 +439,51 @@
     <!-- Background Video -->
     <video id="bg-video" class="bg-video" src="https://ia601403.us.archive.org/13/items/hailuo1/hailuo1.mp4" autoplay loop muted playsinline preload="auto"></video>
 
-    <!-- Left Container: Thai Music Player + Cover Image -->
+    <!-- Left Top: Thai Music Player (No Image) -->
     <div class="left-media-container" id="left-media-box">
         <div class="player-header">
             <span>xat.com/DevX • Thai</span>
             <span class="live-badge" id="left-status-badge">LOOP</span>
         </div>
-        <div class="track-title" id="left-current-title">1. Club Mix 2026</div>
+        <div class="track-title" id="left-current-title">Thai Hit Mix Vol.1</div>
 
         <div class="control-panel">
-            <button type="button" class="btn-ctrl btn-nav" id="left-btn-prev" title="Previous Track">
+            <button type="button" class="btn-ctrl btn-nav" id="left-btn-prev" title="Previous Thai Track">
                 <svg viewBox="0 0 24 24"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg>
             </button>
-            <button type="button" class="btn-ctrl btn-play" id="left-btn-play" title="Play">
+            <button type="button" class="btn-ctrl btn-play" id="left-btn-play" title="Play Thai Track">
                 <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
             </button>
-            <button type="button" class="btn-ctrl btn-pause" id="left-btn-pause" title="Pause">
+            <button type="button" class="btn-ctrl btn-pause" id="left-btn-pause" title="Pause Thai Track">
                 <svg viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
             </button>
-            <button type="button" class="btn-ctrl btn-stop" id="left-btn-stop" title="Stop">
+            <button type="button" class="btn-ctrl btn-stop" id="left-btn-stop" title="Stop Thai Track">
                 <svg viewBox="0 0 24 24"><path d="M6 6h12v12H6z"/></svg>
             </button>
-            <button type="button" class="btn-ctrl btn-nav" id="left-btn-next" title="Next Track">
+            <button type="button" class="btn-ctrl btn-nav" id="left-btn-next" title="Next Thai Track">
                 <svg viewBox="0 0 24 24"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg>
             </button>
         </div>
 
         <div class="marquee-box running" id="left-marquee-box">
-            <div class="marquee-text" id="left-marquee-text">Ready: Thai Music Mix • xat.com/DevX</div>
+            <div class="marquee-text" id="left-marquee-text">Ready: Thai Hit Mix Vol.1 • xat.com/DevX</div>
         </div>
+    </div>
 
-        <div class="left-cover-frame">
-            <img id="left-cover-img" src="https://xatimg.com/image/J8rJsDsLf4Hr.png" alt="xat.com/DevX Cover" class="left-cover-img">
+    <!-- Left Bottom: Vertical 22-Ball Snooker -->
+    <div class="snooker-container" id="snooker-box">
+        <div class="snooker-header">
+            <span>22-BALL SNOOKER</span>
+            <button type="button" class="btn-snooker-reset" id="btn-snooker-reset">RESET</button>
         </div>
-
-        <div class="left-caption-text">Left: Thai Music | Right: International Music</div>
+        <div class="snooker-hud">
+            <span id="snooker-score">PTS: 0</span>
+            <span id="snooker-balls">BALLS: 22</span>
+        </div>
+        <div class="snooker-canvas-wrap">
+            <canvas id="snooker-canvas"></canvas>
+        </div>
+        <div class="snooker-footer-note">Drag or aim &amp; release to shoot</div>
     </div>
 
     <!-- Right Top Player: International Music -->
@@ -536,103 +576,38 @@
             el.addEventListener('touchend', trigger, { passive: true });
         }
 
-        // Cover images for International tracks (right side)
-        const intlCoverImages = [
-            'https://xatimg.com/image/r2TF93mAi3fU.png',
-            'https://xatimg.com/image/J15GksxTXHnd.png',
-            'https://xatimg.com/image/5MfI6bFhjtvV.png',
-            'https://xatimg.com/image/9frB63vkDGKO.png',
-            'https://xatimg.com/image/rAgthrWOoKqU.png'
-        ];
-
         // International Music Playlist (Right Side)
         const intlTracks = [
-            {
-                title: '1. Club Mix ',
-                category: 'clubmix2026',
-                url: 'https://files.catbox.moe/ne1srr.mp3',
-                cover: intlCoverImages[0]
-            },
-            {
-                title: '2. Dance Music ',
-                category: 'Dance Music 2026',
-                url: 'https://files.catbox.moe/deel59.mp3',
-                cover: intlCoverImages[1]
-            },
-            {
-                title: '3. International ',
-                category: 'International 2026',
-                url: 'https://files.catbox.moe/p6mtsl.mp3',
-                cover: intlCoverImages[2]
-            },
-            {
-                title: '4. Latin Music ',
-                category: 'Latin Music 2026',
-                url: 'https://ia600604.us.archive.org/13/items/latin-2026/Latin2026.mp3',
-                cover: intlCoverImages[3]
-            },
-            {
-                title: '5. International Hit',
-                category: 'International Hit',
-                url: 'https://ia800706.us.archive.org/19/items/classic-rock_202607/Classic%20Rock.mp3',
-                cover: intlCoverImages[4]
-            }
+            { title: '1. Club Mix 2026', url: 'https://files.catbox.moe/ne1srr.mp3' },
+            { title: '2. Dance Music 2026', url: 'https://files.catbox.moe/deel59.mp3' },
+            { title: '3. International 2026', url: 'https://files.catbox.moe/p6mtsl.mp3' },
+            { title: '4. Latin Music 2026', url: 'https://ia600604.us.archive.org/13/items/latin-2026/Latin2026.mp3' },
+            { title: '5. International Hit', url: 'https://ia800706.us.archive.org/19/items/classic-rock_202607/Classic%20Rock.mp3' }
         ];
 
-        // Thai Music Playlist (Left Side)
+        // Thai Music Playlist (Left Top Player)
         const thaiTracks = [
-            {
-                title: 'Thai Hit Mix Vol.1',
-                url: 'https://files.catbox.moe/gmfhha.mp3',
-                cover: 'https://xatimg.com/image/J8rJsDsLf4Hr.png'
-            },
-            {
-                title: 'Thai Popular Songs',
-                url: 'https://files.catbox.moe/cquyp2.mp3',
-                cover: 'https://xatimg.com/image/tlhfCSqQ1SUm.png'
-            },
-            {
-                title: 'Thai Trending 2026',
-                url: 'https://files.catbox.moe/f2ngzy.mp3',
-                cover: 'https://xatimg.com/image/r2TF93mAi3fU.png'
-            },
-            {
-                title: 'Thai Pop & String',
-                url: 'https://ia601906.us.archive.org/3/items/radio_202607/1.radio.mp3',
-                cover: 'https://xatimg.com/image/J15GksxTXHnd.png'
-            },
-            {
-                title: 'Thai Station Hits',
-                url: 'https://ia601501.us.archive.org/2/items/thaistation-v.-1/thaistation%20v.1.mp3',
-                cover: 'https://xatimg.com/image/5MfI6bFhjtvV.png'
-            },
-            {
-                title: 'Thai Easy Listening',
-                url: 'https://files.catbox.moe/kaunbh.mp3',
-                cover: 'https://xatimg.com/image/9frB63vkDGKO.png'
-            },
-            {
-                title: 'Southern Thai Melodies',
-                url: 'https://files.catbox.moe/k4dtxi.mp3',
-                cover: 'https://xatimg.com/image/rAgthrWOoKqU.png'
-            }
+            { title: 'Thai Hit Mix Vol.1', url: 'https://files.catbox.moe/gmfhha.mp3' },
+            { title: 'Thai Popular Songs', url: 'https://files.catbox.moe/cquyp2.mp3' },
+            { title: 'Thai Trending 2026', url: 'https://files.catbox.moe/f2ngzy.mp3' },
+            { title: 'Thai Pop & String', url: 'https://ia601906.us.archive.org/3/items/radio_202607/1.radio.mp3' },
+            { title: 'Thai Station Hits', url: 'https://ia601501.us.archive.org/2/items/thaistation-v.-1/thaistation%20v.1.mp3' },
+            { title: 'Thai Easy Listening', url: 'https://files.catbox.moe/kaunbh.mp3' },
+            { title: 'Southern Thai Melodies', url: 'https://files.catbox.moe/k4dtxi.mp3' }
         ];
 
-        let activeMode = 'intl'; // 'intl' (right) or 'thai' (left)
+        let activeMode = 'intl';
         let intlIndex = 0;
         let thaiIndex = 0;
         let isPaused = false;
 
         const player = document.getElementById('audio-player');
-        const leftCoverImg = document.getElementById('left-cover-img');
 
-        // Right Player Elements
         const titleElement = document.getElementById('current-title');
         const statusBadge = document.getElementById('status-badge');
         const marqueeBox = document.getElementById('marquee-box');
         const marqueeText = document.getElementById('marquee-text');
 
-        // Left Player Elements
         const leftTitleElement = document.getElementById('left-current-title');
         const leftStatusBadge = document.getElementById('left-status-badge');
         const leftMarqueeBox = document.getElementById('left-marquee-box');
@@ -642,27 +617,6 @@
         const songListEl = document.getElementById('song-list');
 
         document.getElementById('song-count-label').innerText = `${intlTracks.length} Tracks`;
-
-        let coverFadeTimer = null;
-        function syncCoverImage(coverUrl, altText) {
-            if (!leftCoverImg || !coverUrl) return;
-
-            if (leftCoverImg.src === coverUrl) {
-                leftCoverImg.alt = altText || 'xat.com/DevX';
-                return;
-            }
-
-            if (coverFadeTimer) clearTimeout(coverFadeTimer);
-            leftCoverImg.classList.add('is-fading');
-
-            coverFadeTimer = setTimeout(() => {
-                leftCoverImg.src = coverUrl;
-                leftCoverImg.alt = altText || 'xat.com/DevX';
-                requestAnimationFrame(() => {
-                    leftCoverImg.classList.remove('is-fading');
-                });
-            }, 220);
-        }
 
         function setPlayingVisual(isPlaying) {
             if (isPlaying) {
@@ -750,8 +704,6 @@
             isPaused = false;
 
             const track = intlTracks[intlIndex];
-            syncCoverImage(track.cover, track.title);
-
             player.pause();
             player.muted = false;
             player.volume = 1;
@@ -789,8 +741,6 @@
             isPaused = false;
 
             const track = thaiTracks[thaiIndex];
-            syncCoverImage(track.cover, track.title);
-
             player.pause();
             player.muted = false;
             player.volume = 1;
@@ -825,7 +775,6 @@
         function resumeOrStart(mode) {
             activeMode = mode;
             const currentTrack = mode === 'intl' ? intlTracks[intlIndex] : thaiTracks[thaiIndex];
-            syncCoverImage(currentTrack.cover, currentTrack.title);
 
             if (isPaused && player.src) {
                 isPaused = false;
@@ -896,7 +845,6 @@
 
             if (mode === 'intl') {
                 intlIndex = 0;
-                syncCoverImage(intlTracks[0].cover, intlTracks[0].title);
                 updateRightUI({
                     title: 'Stopped',
                     marquee: 'Stopped • xat.com/DevX',
@@ -907,7 +855,6 @@
                 highlightIntlSong(0, false);
             } else {
                 thaiIndex = 0;
-                syncCoverImage(thaiTracks[0].cover, thaiTracks[0].title);
                 updateLeftUI({
                     title: 'Stopped',
                     marquee: 'Stopped • xat.com/DevX',
@@ -937,25 +884,364 @@
         });
 
         renderSongList();
-        syncCoverImage(intlTracks[0].cover, intlTracks[0].title);
         titleElement.innerText = intlTracks[0].title;
         marqueeText.innerText = `Ready: ${intlTracks[0].title} • xat.com/DevX`;
         leftTitleElement.innerText = thaiTracks[0].title;
         leftMarqueeText.innerText = `Ready: ${thaiTracks[0].title} • xat.com/DevX`;
 
-        // Right Player Controls (International)
         bindAction(document.getElementById('btn-prev'), () => startIntlTrack(intlIndex - 1));
         bindAction(document.getElementById('btn-next'), () => startIntlTrack(intlIndex + 1));
         bindAction(document.getElementById('btn-play'), () => resumeOrStart('intl'));
         bindAction(document.getElementById('btn-pause'), () => pauseCurrent('intl'));
         bindAction(document.getElementById('btn-stop'), () => stopCurrent('intl'));
 
-        // Left Player Controls (Thai)
         bindAction(document.getElementById('left-btn-prev'), () => startThaiTrack(thaiIndex - 1));
         bindAction(document.getElementById('left-btn-next'), () => startThaiTrack(thaiIndex + 1));
         bindAction(document.getElementById('left-btn-play'), () => resumeOrStart('thai'));
         bindAction(document.getElementById('left-btn-pause'), () => pauseCurrent('thai'));
         bindAction(document.getElementById('left-btn-stop'), () => stopCurrent('thai'));
+
+        /* =========================================================
+           VERTICAL 22-BALL SNOOKER ENGINE (1 Cue + 15 Red + 6 Color)
+           ========================================================= */
+        const sCanvas = document.getElementById('snooker-canvas');
+        const sCtx = sCanvas.getContext('2d');
+        const scoreEl = document.getElementById('snooker-score');
+        const ballsEl = document.getElementById('snooker-balls');
+        const resetSnookerBtn = document.getElementById('btn-snooker-reset');
+
+        let sWidth = 220;
+        let sHeight = 320;
+        let snookerScore = 0;
+        let balls = [];
+        let pockets = [];
+        let isAiming = false;
+        let aimPoint = { x: 0, y: 0 };
+
+        function resizeSnooker() {
+            const wrap = sCanvas.parentElement;
+            if (!wrap) return;
+            const rect = wrap.getBoundingClientRect();
+            const w = Math.max(160, Math.floor(rect.width));
+            const h = Math.max(180, Math.floor(rect.height));
+            const dpr = window.devicePixelRatio || 1;
+            sCanvas.width = w * dpr;
+            sCanvas.height = h * dpr;
+            sCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            sWidth = w;
+            sHeight = h;
+            setupPockets();
+        }
+
+        function setupPockets() {
+            const pad = 10;
+            pockets = [
+                { x: pad, y: pad },
+                { x: sWidth - pad, y: pad },
+                { x: pad, y: sHeight / 2 },
+                { x: sWidth - pad, y: sHeight / 2 },
+                { x: pad, y: sHeight - pad },
+                { x: sWidth - pad, y: sHeight - pad }
+            ];
+        }
+
+        function create22Balls() {
+            const r = Math.max(4.5, Math.min(sWidth / 28, sHeight / 56));
+            const cx = sWidth / 2;
+            const newBalls = [];
+
+            // 1. Cue Ball (bottom area in vertical table)
+            newBalls.push({
+                id: 'cue',
+                type: 'cue',
+                color: '#f8fafc',
+                pts: 0,
+                x: cx,
+                y: sHeight * 0.78,
+                vx: 0,
+                vy: 0,
+                r,
+                pocketed: false
+            });
+
+            // 2. Six Colors (Yellow, Green, Brown, Blue, Pink, Black)
+            newBalls.push({ id: 'yellow', type: 'color', color: '#facc15', pts: 2, x: cx - r * 3.2, y: sHeight * 0.68, vx: 0, vy: 0, r, pocketed: false });
+            newBalls.push({ id: 'green',  type: 'color', color: '#16a34a', pts: 3, x: cx + r * 3.2, y: sHeight * 0.68, vx: 0, vy: 0, r, pocketed: false });
+            newBalls.push({ id: 'brown',  type: 'color', color: '#92400e', pts: 4, x: cx, y: sHeight * 0.68, vx: 0, vy: 0, r, pocketed: false });
+            newBalls.push({ id: 'blue',   type: 'color', color: '#2563eb', pts: 5, x: cx, y: sHeight * 0.50, vx: 0, vy: 0, r, pocketed: false });
+            newBalls.push({ id: 'pink',   type: 'color', color: '#ec4899', pts: 6, x: cx, y: sHeight * 0.33, vx: 0, vy: 0, r, pocketed: false });
+            newBalls.push({ id: 'black',  type: 'color', color: '#111827', pts: 7, x: cx, y: sHeight * 0.14, vx: 0, vy: 0, r, pocketed: false });
+
+            // 3. Fifteen Red Balls (triangle pointing toward top)
+            const apexY = sHeight * 0.25;
+            const rowStepY = r * 1.82;
+            const colStepX = r * 2.08;
+            let redCount = 0;
+
+            for (let row = 0; row < 5; row++) {
+                const countInRow = row + 1;
+                const startX = cx - ((countInRow - 1) * colStepX) / 2;
+                const y = apexY + row * rowStepY;
+                for (let col = 0; col < countInRow; col++) {
+                    redCount++;
+                    newBalls.push({
+                        id: 'red-' + redCount,
+                        type: 'red',
+                        color: '#dc2626',
+                        pts: 1,
+                        x: startX + col * colStepX,
+                        y,
+                        vx: 0,
+                        vy: 0,
+                        r,
+                        pocketed: false
+                    });
+                }
+            }
+
+            balls = newBalls;
+            updateSnookerHUD();
+        }
+
+        function updateSnookerHUD() {
+            const remaining = balls.filter(b => !b.pocketed).length;
+            scoreEl.innerText = `PTS: ${snookerScore}`;
+            ballsEl.innerText = `BALLS: ${remaining}`;
+        }
+
+        function resetSnookerGame() {
+            snookerScore = 0;
+            isAiming = false;
+            resizeSnooker();
+            create22Balls();
+        }
+
+        function areBallsMoving() {
+            return balls.some(b => !b.pocketed && (Math.hypot(b.vx, b.vy) > 0.08));
+        }
+
+        function getCanvasCoords(e) {
+            const rect = sCanvas.getBoundingClientRect();
+            const touch = e.touches && e.touches[0] ? e.touches[0] : (e.changedTouches && e.changedTouches[0] ? e.changedTouches[0] : null);
+            const clientX = touch ? touch.clientX : e.clientX;
+            const clientY = touch ? touch.clientY : e.clientY;
+            return {
+                x: clientX - rect.left,
+                y: clientY - rect.top
+            };
+        }
+
+        function onSnookerDown(e) {
+            const cue = balls[0];
+            if (!cue || cue.pocketed || areBallsMoving()) return;
+            e.preventDefault();
+            e.stopPropagation();
+            isAiming = true;
+            aimPoint = getCanvasCoords(e);
+        }
+
+        function onSnookerMove(e) {
+            if (!isAiming) return;
+            e.preventDefault();
+            aimPoint = getCanvasCoords(e);
+        }
+
+        function onSnookerUp(e) {
+            if (!isAiming) return;
+            e.preventDefault();
+            isAiming = false;
+            const cue = balls[0];
+            if (!cue || cue.pocketed) return;
+
+            const pt = getCanvasCoords(e);
+            const dx = pt.x - cue.x;
+            const dy = pt.y - cue.y;
+            const dist = Math.hypot(dx, dy);
+            if (dist > 4) {
+                const power = Math.min(dist * 0.14, 14);
+                cue.vx = (dx / dist) * power;
+                cue.vy = (dy / dist) * power;
+            }
+        }
+
+        sCanvas.addEventListener('pointerdown', onSnookerDown);
+        window.addEventListener('pointermove', onSnookerMove);
+        window.addEventListener('pointerup', onSnookerUp);
+        sCanvas.addEventListener('touchstart', onSnookerDown, { passive: false });
+        window.addEventListener('touchmove', onSnookerMove, { passive: false });
+        window.addEventListener('touchend', onSnookerUp, { passive: false });
+
+        bindAction(resetSnookerBtn, resetSnookerGame);
+
+        function stepSnooker() {
+            const wallPad = 8;
+            const pocketRadius = Math.max(8, (balls[0] ? balls[0].r * 1.65 : 9));
+
+            for (let i = 0; i < balls.length; i++) {
+                const b = balls[i];
+                if (b.pocketed) continue;
+
+                b.x += b.vx;
+                b.y += b.vy;
+                b.vx *= 0.986;
+                b.vy *= 0.986;
+
+                if (Math.hypot(b.vx, b.vy) < 0.05) {
+                    b.vx = 0;
+                    b.vy = 0;
+                }
+
+                // Cushion collisions (vertical table)
+                if (b.x - b.r < wallPad) {
+                    b.x = wallPad + b.r;
+                    b.vx = Math.abs(b.vx) * 0.86;
+                } else if (b.x + b.r > sWidth - wallPad) {
+                    b.x = sWidth - wallPad - b.r;
+                    b.vx = -Math.abs(b.vx) * 0.86;
+                }
+
+                if (b.y - b.r < wallPad) {
+                    b.y = wallPad + b.r;
+                    b.vy = Math.abs(b.vy) * 0.86;
+                } else if (b.y + b.r > sHeight - wallPad) {
+                    b.y = sHeight - wallPad - b.r;
+                    b.vy = -Math.abs(b.vy) * 0.86;
+                }
+
+                // Pocket check
+                for (let p = 0; p < pockets.length; p++) {
+                    const pk = pockets[p];
+                    if (Math.hypot(b.x - pk.x, b.y - pk.y) < pocketRadius) {
+                        if (b.type === 'cue') {
+                            b.vx = 0;
+                            b.vy = 0;
+                            b.x = sWidth / 2;
+                            b.y = sHeight * 0.78;
+                            snookerScore = Math.max(0, snookerScore - 4);
+                        } else {
+                            b.pocketed = true;
+                            b.vx = 0;
+                            b.vy = 0;
+                            snookerScore += b.pts;
+                        }
+                        updateSnookerHUD();
+                        break;
+                    }
+                }
+            }
+
+            // Ball-to-ball elastic collision
+            for (let i = 0; i < balls.length; i++) {
+                const a = balls[i];
+                if (a.pocketed) continue;
+                for (let j = i + 1; j < balls.length; j++) {
+                    const b = balls[j];
+                    if (b.pocketed) continue;
+
+                    const dx = b.x - a.x;
+                    const dy = b.y - a.y;
+                    const dist = Math.hypot(dx, dy);
+                    const minDist = a.r + b.r;
+
+                    if (dist > 0 && dist < minDist) {
+                        const nx = dx / dist;
+                        const ny = dy / dist;
+                        const overlap = (minDist - dist) / 2;
+
+                        a.x -= nx * overlap;
+                        a.y -= ny * overlap;
+                        b.x += nx * overlap;
+                        b.y += ny * overlap;
+
+                        const dvx = b.vx - a.vx;
+                        const dvy = b.vy - a.vy;
+                        const impulse = (dvx * nx + dvy * ny) * 0.92;
+
+                        if (impulse < 0) {
+                            a.vx += impulse * nx;
+                            a.vy += impulse * ny;
+                            b.vx -= impulse * nx;
+                            b.vy -= impulse * ny;
+                        }
+                    }
+                }
+            }
+        }
+
+        function drawSnooker() {
+            sCtx.clearRect(0, 0, sWidth, sHeight);
+
+            // Felt surface
+            const grad = sCtx.createLinearGradient(0, 0, 0, sHeight);
+            grad.addColorStop(0, '#047857');
+            grad.addColorStop(0.5, '#059669');
+            grad.addColorStop(1, '#047857');
+            sCtx.fillStyle = grad;
+            sCtx.fillRect(0, 0, sWidth, sHeight);
+
+            // Inner border line
+            sCtx.strokeStyle = 'rgba(255, 255, 255, 0.22)';
+            sCtx.lineWidth = 1;
+            sCtx.strokeRect(8, 8, sWidth - 16, sHeight - 16);
+
+            // 6 Pockets
+            const pocketR = Math.max(7.5, (balls[0] ? balls[0].r * 1.55 : 8.5));
+            pockets.forEach(pk => {
+                sCtx.beginPath();
+                sCtx.arc(pk.x, pk.y, pocketR, 0, Math.PI * 2);
+                sCtx.fillStyle = '#090d16';
+                sCtx.fill();
+                sCtx.lineWidth = 1.5;
+                sCtx.strokeStyle = '#d97706';
+                sCtx.stroke();
+            });
+
+            // 22 Balls
+            balls.forEach(b => {
+                if (b.pocketed) return;
+                sCtx.beginPath();
+                sCtx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+                sCtx.fillStyle = b.color;
+                sCtx.fill();
+                sCtx.lineWidth = 1;
+                sCtx.strokeStyle = b.id === 'black' ? '#6b7280' : 'rgba(0,0,0,0.45)';
+                sCtx.stroke();
+
+                // Specular highlight
+                sCtx.beginPath();
+                sCtx.arc(b.x - b.r * 0.3, b.y - b.r * 0.3, b.r * 0.28, 0, Math.PI * 2);
+                sCtx.fillStyle = 'rgba(255,255,255,0.45)';
+                sCtx.fill();
+            });
+
+            // Aiming line from cue ball
+            const cue = balls[0];
+            if (isAiming && cue && !cue.pocketed && !areBallsMoving()) {
+                sCtx.save();
+                sCtx.beginPath();
+                sCtx.moveTo(cue.x, cue.y);
+                sCtx.lineTo(aimPoint.x, aimPoint.y);
+                sCtx.strokeStyle = '#fde047';
+                sCtx.lineWidth = 1.5;
+                sCtx.setLineDash([4, 3]);
+                sCtx.stroke();
+                sCtx.restore();
+            }
+        }
+
+        function snookerLoop() {
+            stepSnooker();
+            drawSnooker();
+            requestAnimationFrame(snookerLoop);
+        }
+
+        window.addEventListener('resize', () => {
+            resizeSnooker();
+        });
+
+        resizeSnooker();
+        create22Balls();
+        snookerLoop();
 
         function updateClock() {
             const now = new Date();
