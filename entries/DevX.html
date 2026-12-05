@@ -31,7 +31,7 @@
             pointer-events: none;
         }
 
-        /* Left Top: Thai Music Player + Snooker Radio Controls */
+        /* Left Top: Thai Music Player */
         .left-media-container {
             position: fixed;
             top: 15px;
@@ -48,61 +48,27 @@
             text-shadow: 0 1px 4px rgba(0, 0, 0, 0.95);
         }
 
-        .snooker-radio-bar {
-            margin-top: 8px;
-            padding-top: 7px;
-            border-top: 1px solid rgba(56, 189, 248, 0.35);
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 4px;
-        }
-
-        .btn-game-bar {
-            flex: 1;
-            height: 24px;
-            border-radius: 6px;
-            border: 1px solid rgba(255, 255, 255, 0.35);
-            font-size: 9px;
-            font-weight: 800;
-            color: #fff;
-            cursor: pointer;
-            pointer-events: auto;
-            touch-action: manipulation;
-            user-select: none;
-            transition: transform 0.12s;
-        }
-
-        .btn-game-bar:hover { transform: scale(1.04); }
-        .btn-game-bar:active { transform: scale(0.95); }
-
-        .btn-game-start { background: #0284c7; }
-        .btn-game-aim   { background: #334155; flex: 0 0 28px; font-size: 10px; }
-        .btn-game-shoot { background: #10b981; flex: 1.25; }
-
-        /* Left Bottom: Vertical 22-Ball Snooker */
-        .snooker-container {
+        /* Left Bottom: Plathong Radio Box + Direct Link */
+        .left-radio-box {
             position: fixed;
-            top: 202px;
+            top: 175px;
             left: 55px;
             width: 245px;
-            height: calc(100vh - 215px);
-            min-height: 260px;
             background: rgba(2, 6, 23, 0.52);
             border: 1.5px solid rgba(56, 189, 248, 0.85);
             border-radius: 12px;
-            padding: 8px 10px;
+            padding: 10px 12px;
             z-index: 2147483647;
             pointer-events: auto;
-            touch-action: none;
+            touch-action: manipulation;
             display: flex;
             flex-direction: column;
-            gap: 6px;
+            gap: 8px;
             box-shadow: 0 8px 24px rgba(0, 0, 0, 0.65);
             text-shadow: 0 1px 3px rgba(0, 0, 0, 0.95);
         }
 
-        .snooker-header {
+        .left-radio-header {
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -110,78 +76,42 @@
             font-weight: 800;
             color: #7dd3fc;
             border-bottom: 1px solid rgba(255, 255, 255, 0.25);
-            padding-bottom: 4px;
-            flex-shrink: 0;
-            position: relative;
-            z-index: 5;
+            padding-bottom: 5px;
         }
 
-        .snooker-hud {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            font-size: 10px;
-            font-weight: bold;
-            color: #fde047;
-            background: rgba(15, 23, 42, 0.7);
-            border: 1px solid rgba(56, 189, 248, 0.45);
-            border-radius: 6px;
-            padding: 4px 7px;
-            flex-shrink: 0;
-            position: relative;
-            z-index: 5;
-        }
-
-        .btn-snooker-reset {
-            background: #0284c7;
-            color: #fff;
-            border: 1px solid rgba(255, 255, 255, 0.35);
-            border-radius: 5px;
-            padding: 2px 7px;
-            font-size: 9px;
-            font-weight: bold;
-            cursor: pointer;
-            pointer-events: auto;
-        }
-
-        .btn-snooker-reset:hover {
-            background: #0ea5e9;
-        }
-
-        .snooker-canvas-wrap {
-            flex: 1;
-            min-height: 170px;
+        .left-radio-frame-wrap {
             width: 100%;
-            position: relative;
-            z-index: 6;
+            height: 200px;
             border-radius: 8px;
             overflow: hidden;
-            border: 1.5px solid rgba(180, 83, 9, 0.9);
-            background: #064e3b;
-            pointer-events: auto;
-            touch-action: none;
+            border: 1px solid rgba(56, 189, 248, 0.55);
+            background: rgba(15, 23, 42, 0.75);
         }
 
-        #snooker-canvas {
-            position: relative;
-            z-index: 7;
+        .left-radio-frame-wrap iframe {
             width: 100%;
-            height: 100%;
+            height: 200px;
+            border: 0;
             display: block;
-            cursor: crosshair;
-            pointer-events: auto;
-            touch-action: none;
-            user-select: none;
-            -webkit-user-select: none;
         }
 
-        .snooker-footer-note {
-            font-size: 9px;
+        .radio-direct-link {
+            display: block;
             text-align: center;
-            color: #cbd5e1;
-            flex-shrink: 0;
-            position: relative;
-            z-index: 5;
+            text-decoration: none;
+            font-size: 11px;
+            font-weight: bold;
+            color: #fde047;
+            background: rgba(2, 132, 199, 0.55);
+            border: 1px solid rgba(125, 211, 252, 0.65);
+            border-radius: 8px;
+            padding: 6px 8px;
+            transition: background 0.15s, transform 0.15s;
+        }
+
+        .radio-direct-link:hover {
+            background: rgba(14, 165, 233, 0.75);
+            transform: scale(1.02);
         }
 
         /* Right Top Player: International Music */
@@ -485,7 +415,7 @@
     <!-- Background Video -->
     <video id="bg-video" class="bg-video" src="https://ia601403.us.archive.org/13/items/hailuo1/hailuo1.mp4" autoplay loop muted playsinline preload="auto"></video>
 
-    <!-- Left Top: Thai Music Player + Snooker Radio Buttons -->
+    <!-- Left Top: Thai Music Player -->
     <div class="left-media-container" id="left-media-box">
         <div class="player-header">
             <span>xat.com/DevX • Thai</span>
@@ -514,30 +444,22 @@
         <div class="marquee-box running" id="left-marquee-box">
             <div class="marquee-text" id="left-marquee-text">Ready: Thai Hit Mix Vol.1 • xat.com/DevX</div>
         </div>
-
-        <!-- Snooker Controls on Radio Bar -->
-        <div class="snooker-radio-bar">
-            <button type="button" class="btn-game-bar btn-game-start" id="radio-btn-start-game" title="Start / Reset 22-Ball Snooker">START</button>
-            <button type="button" class="btn-game-bar btn-game-aim" id="radio-btn-aim-left" title="Aim Left">◀</button>
-            <button type="button" class="btn-game-bar btn-game-aim" id="radio-btn-aim-right" title="Aim Right">▶</button>
-            <button type="button" class="btn-game-bar btn-game-shoot" id="radio-btn-shoot" title="Shoot Cue Ball">SHOOT</button>
-        </div>
     </div>
 
-    <!-- Left Bottom: Vertical 22-Ball Snooker -->
-    <div class="snooker-container" id="snooker-box">
-        <div class="snooker-header">
-            <span>22-BALL SNOOKER</span>
-            <button type="button" class="btn-snooker-reset" id="btn-snooker-reset">RESET</button>
+    <!-- Left Bottom: Radio Player Box + Direct Radio Link -->
+    <div class="left-radio-box" id="left-radio-container">
+        <div class="left-radio-header">
+            <span>LIVE RADIO STATION</span>
+            <span style="font-size: 9px; color: #fde047;">CH 7056</span>
         </div>
-        <div class="snooker-hud">
-            <span id="snooker-score">PTS: 0</span>
-            <span id="snooker-balls">BALLS: 22</span>
+
+        <div class="left-radio-frame-wrap">
+            <iframe src="https://radio.plathong.net/main/player/?server=radio14&port=7056" width="100%" height="200" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
         </div>
-        <div class="snooker-canvas-wrap">
-            <canvas id="snooker-canvas"></canvas>
-        </div>
-        <div class="snooker-footer-note">Use START, ◀ ▶ &amp; SHOOT above</div>
+
+        <a class="radio-direct-link" href="https://radio.plathong.net/main/player/?server=radio14&port=7056" target="_blank" rel="noopener noreferrer">
+            Open Radio Link (radio.plathong.net)
+        </a>
     </div>
 
     <!-- Right Top Player: International Music -->
@@ -648,6 +570,7 @@
             { title: 'Thai Station Hits', url: 'https://ia601501.us.archive.org/2/items/thaistation-v.-1/thaistation%20v.1.mp3' },
             { title: 'Thai Easy Listening', url: 'https://files.catbox.moe/kaunbh.mp3' },
             { title: 'Southern Thai Melodies', url: 'https://files.catbox.moe/k4dtxi.mp3' }
+          
         ];
 
         let activeMode = 'intl';
@@ -954,328 +877,6 @@
         bindAction(document.getElementById('left-btn-play'), () => resumeOrStart('thai'));
         bindAction(document.getElementById('left-btn-pause'), () => pauseCurrent('thai'));
         bindAction(document.getElementById('left-btn-stop'), () => stopCurrent('thai'));
-
-        /* =========================================================
-           VERTICAL 22-BALL SNOOKER ENGINE (Button-Driven on Radio Bar)
-           ========================================================= */
-        const sCanvas = document.getElementById('snooker-canvas');
-        const sCtx = sCanvas.getContext('2d');
-        const scoreEl = document.getElementById('snooker-score');
-        const ballsEl = document.getElementById('snooker-balls');
-        const resetSnookerBtn = document.getElementById('btn-snooker-reset');
-
-        const radioStartBtn = document.getElementById('radio-btn-start-game');
-        const radioAimLeftBtn = document.getElementById('radio-btn-aim-left');
-        const radioAimRightBtn = document.getElementById('radio-btn-aim-right');
-        const radioShootBtn = document.getElementById('radio-btn-shoot');
-
-        let sWidth = 220;
-        let sHeight = 300;
-        let snookerScore = 0;
-        let balls = [];
-        let pockets = [];
-        let aimAngle = -Math.PI / 2; // Pointing up toward red balls
-
-        function resizeSnooker() {
-            const wrap = sCanvas.parentElement;
-            if (!wrap) return;
-            const rect = wrap.getBoundingClientRect();
-            const w = Math.max(160, Math.floor(rect.width));
-            const h = Math.max(170, Math.floor(rect.height));
-            const dpr = window.devicePixelRatio || 1;
-            sCanvas.width = w * dpr;
-            sCanvas.height = h * dpr;
-            sCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
-            sWidth = w;
-            sHeight = h;
-            setupPockets();
-        }
-
-        function setupPockets() {
-            const pad = 10;
-            pockets = [
-                { x: pad, y: pad },
-                { x: sWidth - pad, y: pad },
-                { x: pad, y: sHeight / 2 },
-                { x: sWidth - pad, y: sHeight / 2 },
-                { x: pad, y: sHeight - pad },
-                { x: sWidth - pad, y: sHeight - pad }
-            ];
-        }
-
-        function create22Balls() {
-            const r = Math.max(4.5, Math.min(sWidth / 28, sHeight / 54));
-            const cx = sWidth / 2;
-            const newBalls = [];
-
-            // 1. Cue Ball
-            newBalls.push({
-                id: 'cue',
-                type: 'cue',
-                color: '#f8fafc',
-                pts: 0,
-                x: cx,
-                y: sHeight * 0.78,
-                vx: 0,
-                vy: 0,
-                r,
-                pocketed: false
-            });
-
-            // 2. Six Colors
-            newBalls.push({ id: 'yellow', type: 'color', color: '#facc15', pts: 2, x: cx - r * 3.2, y: sHeight * 0.68, vx: 0, vy: 0, r, pocketed: false });
-            newBalls.push({ id: 'green',  type: 'color', color: '#16a34a', pts: 3, x: cx + r * 3.2, y: sHeight * 0.68, vx: 0, vy: 0, r, pocketed: false });
-            newBalls.push({ id: 'brown',  type: 'color', color: '#92400e', pts: 4, x: cx, y: sHeight * 0.68, vx: 0, vy: 0, r, pocketed: false });
-            newBalls.push({ id: 'blue',   type: 'color', color: '#2563eb', pts: 5, x: cx, y: sHeight * 0.50, vx: 0, vy: 0, r, pocketed: false });
-            newBalls.push({ id: 'pink',   type: 'color', color: '#ec4899', pts: 6, x: cx, y: sHeight * 0.33, vx: 0, vy: 0, r, pocketed: false });
-            newBalls.push({ id: 'black',  type: 'color', color: '#111827', pts: 7, x: cx, y: sHeight * 0.14, vx: 0, vy: 0, r, pocketed: false });
-
-            // 3. Fifteen Red Balls
-            const apexY = sHeight * 0.25;
-            const rowStepY = r * 1.82;
-            const colStepX = r * 2.08;
-            let redCount = 0;
-
-            for (let row = 0; row < 5; row++) {
-                const countInRow = row + 1;
-                const startX = cx - ((countInRow - 1) * colStepX) / 2;
-                const y = apexY + row * rowStepY;
-                for (let col = 0; col < countInRow; col++) {
-                    redCount++;
-                    newBalls.push({
-                        id: 'red-' + redCount,
-                        type: 'red',
-                        color: '#dc2626',
-                        pts: 1,
-                        x: startX + col * colStepX,
-                        y,
-                        vx: 0,
-                        vy: 0,
-                        r,
-                        pocketed: false
-                    });
-                }
-            }
-
-            balls = newBalls;
-            updateSnookerHUD();
-        }
-
-        function updateSnookerHUD() {
-            const remaining = balls.filter(b => !b.pocketed).length;
-            scoreEl.innerText = `PTS: ${snookerScore}`;
-            ballsEl.innerText = `BALLS: ${remaining}`;
-        }
-
-        function startNewSnookerGame() {
-            snookerScore = 0;
-            aimAngle = -Math.PI / 2 + ((Math.random() - 0.5) * 0.18);
-            resizeSnooker();
-            create22Balls();
-        }
-
-        function areBallsMoving() {
-            return balls.some(b => !b.pocketed && (Math.hypot(b.vx, b.vy) > 0.08));
-        }
-
-        function adjustAim(deltaAngle) {
-            if (areBallsMoving()) return;
-            aimAngle += deltaAngle;
-        }
-
-        function shootFromButton() {
-            const cue = balls[0];
-            if (!cue || cue.pocketed || areBallsMoving()) return;
-            const power = 10.5;
-            cue.vx = Math.cos(aimAngle) * power;
-            cue.vy = Math.sin(aimAngle) * power;
-        }
-
-        bindAction(radioStartBtn, startNewSnookerGame);
-        bindAction(resetSnookerBtn, startNewSnookerGame);
-        bindAction(radioAimLeftBtn, () => adjustAim(-0.18));
-        bindAction(radioAimRightBtn, () => adjustAim(0.18));
-        bindAction(radioShootBtn, shootFromButton);
-
-        function stepSnooker() {
-            const wallPad = 8;
-            const pocketRadius = Math.max(8, (balls[0] ? balls[0].r * 1.65 : 9));
-
-            for (let i = 0; i < balls.length; i++) {
-                const b = balls[i];
-                if (b.pocketed) continue;
-
-                b.x += b.vx;
-                b.y += b.vy;
-                b.vx *= 0.986;
-                b.vy *= 0.986;
-
-                if (Math.hypot(b.vx, b.vy) < 0.05) {
-                    b.vx = 0;
-                    b.vy = 0;
-                }
-
-                if (b.x - b.r < wallPad) {
-                    b.x = wallPad + b.r;
-                    b.vx = Math.abs(b.vx) * 0.86;
-                } else if (b.x + b.r > sWidth - wallPad) {
-                    b.x = sWidth - wallPad - b.r;
-                    b.vx = -Math.abs(b.vx) * 0.86;
-                }
-
-                if (b.y - b.r < wallPad) {
-                    b.y = wallPad + b.r;
-                    b.vy = Math.abs(b.vy) * 0.86;
-                } else if (b.y + b.r > sHeight - wallPad) {
-                    b.y = sHeight - wallPad - b.r;
-                    b.vy = -Math.abs(b.vy) * 0.86;
-                }
-
-                for (let p = 0; p < pockets.length; p++) {
-                    const pk = pockets[p];
-                    if (Math.hypot(b.x - pk.x, b.y - pk.y) < pocketRadius) {
-                        if (b.type === 'cue') {
-                            b.vx = 0;
-                            b.vy = 0;
-                            b.x = sWidth / 2;
-                            b.y = sHeight * 0.78;
-                            snookerScore = Math.max(0, snookerScore - 4);
-                        } else {
-                            b.pocketed = true;
-                            b.vx = 0;
-                            b.vy = 0;
-                            snookerScore += b.pts;
-                        }
-                        updateSnookerHUD();
-                        break;
-                    }
-                }
-            }
-
-            for (let i = 0; i < balls.length; i++) {
-                const a = balls[i];
-                if (a.pocketed) continue;
-                for (let j = i + 1; j < balls.length; j++) {
-                    const b = balls[j];
-                    if (b.pocketed) continue;
-
-                    const dx = b.x - a.x;
-                    const dy = b.y - a.y;
-                    const dist = Math.hypot(dx, dy);
-                    const minDist = a.r + b.r;
-
-                    if (dist > 0 && dist < minDist) {
-                        const nx = dx / dist;
-                        const ny = dy / dist;
-                        const overlap = (minDist - dist) / 2;
-
-                        a.x -= nx * overlap;
-                        a.y -= ny * overlap;
-                        b.x += nx * overlap;
-                        b.y += ny * overlap;
-
-                        const dvx = b.vx - a.vx;
-                        const dvy = b.vy - a.vy;
-                        const impulse = (dvx * nx + dvy * ny) * 0.92;
-
-                        if (impulse < 0) {
-                            a.vx += impulse * nx;
-                            a.vy += impulse * ny;
-                            b.vx -= impulse * nx;
-                            b.vy -= impulse * ny;
-                        }
-                    }
-                }
-            }
-        }
-
-        function drawSnooker() {
-            sCtx.clearRect(0, 0, sWidth, sHeight);
-
-            const grad = sCtx.createLinearGradient(0, 0, 0, sHeight);
-            grad.addColorStop(0, '#047857');
-            grad.addColorStop(0.5, '#059669');
-            grad.addColorStop(1, '#047857');
-            sCtx.fillStyle = grad;
-            sCtx.fillRect(0, 0, sWidth, sHeight);
-
-            sCtx.strokeStyle = 'rgba(255, 255, 255, 0.22)';
-            sCtx.lineWidth = 1;
-            sCtx.strokeRect(8, 8, sWidth - 16, sHeight - 16);
-
-            const pocketR = Math.max(7.5, (balls[0] ? balls[0].r * 1.55 : 8.5));
-            pockets.forEach(pk => {
-                sCtx.beginPath();
-                sCtx.arc(pk.x, pk.y, pocketR, 0, Math.PI * 2);
-                sCtx.fillStyle = '#090d16';
-                sCtx.fill();
-                sCtx.lineWidth = 1.5;
-                sCtx.strokeStyle = '#d97706';
-                sCtx.stroke();
-            });
-
-            balls.forEach(b => {
-                if (b.pocketed) return;
-                sCtx.beginPath();
-                sCtx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
-                sCtx.fillStyle = b.color;
-                sCtx.fill();
-                sCtx.lineWidth = 1;
-                sCtx.strokeStyle = b.id === 'black' ? '#6b7280' : 'rgba(0,0,0,0.45)';
-                sCtx.stroke();
-
-                sCtx.beginPath();
-                sCtx.arc(b.x - b.r * 0.3, b.y - b.r * 0.3, b.r * 0.28, 0, Math.PI * 2);
-                sCtx.fillStyle = 'rgba(255,255,255,0.45)';
-                sCtx.fill();
-            });
-
-            const cue = balls[0];
-            if (cue && !cue.pocketed && !areBallsMoving()) {
-                const aimLen = Math.min(sWidth, sHeight) * 0.42;
-                const aimEndX = cue.x + Math.cos(aimAngle) * aimLen;
-                const aimEndY = cue.y + Math.sin(aimAngle) * aimLen;
-
-                sCtx.save();
-                sCtx.beginPath();
-                sCtx.moveTo(cue.x, cue.y);
-                sCtx.lineTo(aimEndX, aimEndY);
-                sCtx.strokeStyle = 'rgba(253, 224, 71, 0.9)';
-                sCtx.lineWidth = 1.5;
-                sCtx.setLineDash([4, 3]);
-                sCtx.stroke();
-                sCtx.restore();
-
-                const stickStartX = cue.x - Math.cos(aimAngle) * (cue.r + 4);
-                const stickStartY = cue.y - Math.sin(aimAngle) * (cue.r + 4);
-                const stickEndX = cue.x - Math.cos(aimAngle) * (cue.r + 42);
-                const stickEndY = cue.y - Math.sin(aimAngle) * (cue.r + 42);
-
-                sCtx.save();
-                sCtx.beginPath();
-                sCtx.moveTo(stickStartX, stickStartY);
-                sCtx.lineTo(stickEndX, stickEndY);
-                sCtx.strokeStyle = '#f59e0b';
-                sCtx.lineWidth = 3;
-                sCtx.lineCap = 'round';
-                sCtx.stroke();
-                sCtx.restore();
-            }
-        }
-
-        function snookerLoop() {
-            stepSnooker();
-            drawSnooker();
-            requestAnimationFrame(snookerLoop);
-        }
-
-        window.addEventListener('resize', () => {
-            resizeSnooker();
-        });
-
-        resizeSnooker();
-        create22Balls();
-        snookerLoop();
 
         function updateClock() {
             const now = new Date();
