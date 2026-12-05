@@ -31,7 +31,7 @@
             pointer-events: none;
         }
 
-        /* Left Top: Thai Music Player */
+        /* Left Top: Thai Music Player (6 Buttons) */
         .left-media-container {
             position: fixed;
             top: 15px;
@@ -161,18 +161,18 @@
             text-overflow: ellipsis;
         }
 
-        /* 5-Button Control Panel */
+        /* Control Panel */
         .control-panel {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 4px;
+            gap: 3px;
             margin-bottom: 10px;
         }
 
         .btn-ctrl {
-            width: 36px;
-            height: 36px;
+            width: 34px;
+            height: 34px;
             border-radius: 50%;
             border: 1.5px solid rgba(255,255,255,0.4);
             cursor: pointer;
@@ -185,17 +185,28 @@
             touch-action: manipulation;
             user-select: none;
             -webkit-tap-highlight-color: transparent;
+            flex-shrink: 0;
         }
 
         .btn-nav { background: #0284c7; color: #fff; }
         .btn-play { background: #10b981; color: #fff; }
         .btn-pause { background: #f59e0b; color: #fff; }
         .btn-stop { background: #ef4444; color: #fff; }
+        .btn-live-top {
+            background: #e11d48;
+            color: #fff;
+            font-size: 8px;
+            font-weight: 800;
+            letter-spacing: 0.2px;
+        }
+        .btn-live-top.active {
+            background: #10b981;
+        }
         .btn-ctrl:hover { transform: scale(1.08); }
         .btn-ctrl:active { transform: scale(0.94); }
         .btn-ctrl svg {
-            width: 15px;
-            height: 15px;
+            width: 14px;
+            height: 14px;
             fill: currentColor;
             pointer-events: none;
         }
@@ -415,7 +426,7 @@
     <!-- Background Video -->
     <video id="bg-video" class="bg-video" src="https://ia601403.us.archive.org/13/items/hailuo1/hailuo1.mp4" autoplay loop muted playsinline preload="auto"></video>
 
-    <!-- Left Top: Thai Music Player -->
+    <!-- Left Top: Thai Music Player (6 Buttons) -->
     <div class="left-media-container" id="left-media-box">
         <div class="player-header">
             <span>xat.com/DevX • Thai</span>
@@ -439,6 +450,7 @@
             <button type="button" class="btn-ctrl btn-nav" id="left-btn-next" title="Next Thai Track">
                 <svg viewBox="0 0 24 24"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg>
             </button>
+            <button type="button" class="btn-ctrl btn-live-top" id="left-btn-live" title="Open Live Radio">LIVE</button>
         </div>
 
         <div class="marquee-box running" id="left-marquee-box">
@@ -446,7 +458,7 @@
         </div>
     </div>
 
-    <!-- Left Bottom: Radio Player Box + Direct Radio Link -->
+    <!-- Left Bottom: Plathong Radio Box + Direct Link -->
     <div class="left-radio-box" id="left-radio-container">
         <div class="left-radio-header">
             <span>LIVE RADIO STATION</span>
@@ -454,7 +466,7 @@
         </div>
 
         <div class="left-radio-frame-wrap">
-            <iframe src="https://radio.plathong.net/main/player/?server=radio14&port=7056" width="100%" height="200" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+            <iframe id="plathong-radio-frame" src="https://radio.plathong.net/main/player/?server=radio14&port=7056" width="100%" height="200" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
         </div>
 
         <a class="radio-direct-link" href="https://radio.plathong.net/main/player/?server=radio14&port=7056" target="_blank" rel="noopener noreferrer">
@@ -570,7 +582,6 @@
             { title: 'Thai Station Hits', url: 'https://ia601501.us.archive.org/2/items/thaistation-v.-1/thaistation%20v.1.mp3' },
             { title: 'Thai Easy Listening', url: 'https://files.catbox.moe/kaunbh.mp3' },
             { title: 'Southern Thai Melodies', url: 'https://files.catbox.moe/k4dtxi.mp3' }
-          
         ];
 
         let activeMode = 'intl';
@@ -579,6 +590,9 @@
         let isPaused = false;
 
         const player = document.getElementById('audio-player');
+        const radioUrl = 'https://radio.plathong.net/main/player/?server=radio14&port=7056';
+        const leftBtnLive = document.getElementById('left-btn-live');
+        const plathongFrame = document.getElementById('plathong-radio-frame');
 
         const titleElement = document.getElementById('current-title');
         const statusBadge = document.getElementById('status-badge');
@@ -675,10 +689,30 @@
         songListEl.addEventListener('click', handleSongListTrigger);
         songListEl.addEventListener('touchend', handleSongListTrigger, { passive: true });
 
+        function handleLiveButton() {
+            player.pause();
+            if (leftBtnLive) {
+                leftBtnLive.classList.add('active');
+            }
+            updateLeftUI({
+                title: 'Live Radio: CH 7056',
+                marquee: 'Live Radio Opened • radio.plathong.net • xat.com/DevX',
+                badgeText: 'LIVE',
+                badgeColor: '#10b981',
+                isPlaying: true
+            });
+            if (plathongFrame) {
+                plathongFrame.focus();
+                plathongFrame.src = radioUrl;
+            }
+            window.open(radioUrl, '_blank', 'noopener,noreferrer');
+        }
+
         function startIntlTrack(index = 0) {
             activeMode = 'intl';
             intlIndex = (index + intlTracks.length) % intlTracks.length;
             isPaused = false;
+            if (leftBtnLive) leftBtnLive.classList.remove('active');
 
             const track = intlTracks[intlIndex];
             player.pause();
@@ -716,6 +750,7 @@
             activeMode = 'thai';
             thaiIndex = (index + thaiTracks.length) % thaiTracks.length;
             isPaused = false;
+            if (leftBtnLive) leftBtnLive.classList.remove('active');
 
             const track = thaiTracks[thaiIndex];
             player.pause();
@@ -832,6 +867,7 @@
                 highlightIntlSong(0, false);
             } else {
                 thaiIndex = 0;
+                if (leftBtnLive) leftBtnLive.classList.remove('active');
                 updateLeftUI({
                     title: 'Stopped',
                     marquee: 'Stopped • xat.com/DevX',
@@ -877,6 +913,7 @@
         bindAction(document.getElementById('left-btn-play'), () => resumeOrStart('thai'));
         bindAction(document.getElementById('left-btn-pause'), () => pauseCurrent('thai'));
         bindAction(document.getElementById('left-btn-stop'), () => stopCurrent('thai'));
+        bindAction(leftBtnLive, handleLiveButton);
 
         function updateClock() {
             const now = new Date();
