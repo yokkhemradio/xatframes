@@ -31,31 +31,31 @@
             pointer-events: none;
         }
 
-        /* 📻 วิทยุ Plathong แบบธรรมดาตรงกลางภาพ ไม่ใส่กรอบคลุมทับ */
-        .center-radio-raw {
+        /* 📻 วิทยุ Plathong ด้านล่างซ้าย โชว์ทั้งหมดไม่ถูกตัดขอบ */
+        .left-radio-raw {
             position: fixed;
-            top: 34%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            width: 390px;
-            max-width: calc(100vw - 540px);
-            min-width: 280px;
+            bottom: 8px;
+            left: 20px;
+            width: 340px;
+            max-width: calc(100vw - 40px);
             height: 185px;
             border: 0;
             z-index: 2147483647;
             pointer-events: auto;
         }
 
-        /* 🖼️ คอลัมน์ฝั่งซ้าย: เลื่อนลงมาที่ top: 72px ให้เห็นครบทั้งกล่อง ไม่บังขอบบน */
+        /* 🖼️ คอลัมน์ฝั่งซ้าย: ปรับความสูงและระดับให้เท่ากับโต๊ะสนุกเกอร์ฝั่งขวา และไม่ชนวิทยุตัวล่าง */
         .left-column-wrapper {
             position: fixed;
             top: 72px;
             left: 55px;
-            width: 245px;
-            max-height: calc(100vh - 86px);
+            width: 248px;
+            height: calc(100vh - 275px);
+            min-height: 310px;
+            max-height: 410px;
             display: flex;
             flex-direction: column;
-            gap: 8px;
+            gap: 6px;
             z-index: 2147483647;
             pointer-events: auto;
             touch-action: manipulation;
@@ -64,20 +64,20 @@
         /* กล่องเครื่องเล่นเพลง + รูปภาพด้านซ้าย */
         .left-media-container {
             width: 100%;
-            background: rgba(2, 6, 23, 0.56);
-            border: 1.5px solid rgba(56, 189, 248, 0.75);
+            background: rgba(2, 6, 23, 0.58);
+            border: 1.5px solid rgba(56, 189, 248, 0.8);
             border-radius: 12px;
-            padding: 8px 10px;
+            padding: 7px 9px;
             box-shadow: 0 8px 24px rgba(0, 0, 0, 0.65);
             text-shadow: 0 1px 4px rgba(0, 0, 0, 0.95);
             flex-shrink: 0;
         }
 
         .player-header {
-            font-size: 12px;
+            font-size: 11px;
             font-weight: bold;
             color: #38bdf8;
-            margin-bottom: 4px;
+            margin-bottom: 3px;
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -88,7 +88,7 @@
             background: rgba(239, 68, 68, 0.92);
             color: #fff;
             font-size: 9px;
-            padding: 2px 6px;
+            padding: 1px 6px;
             border-radius: 8px;
             font-weight: bold;
             flex-shrink: 0;
@@ -98,7 +98,7 @@
             font-size: 11px;
             font-weight: bold;
             color: #ffffff;
-            margin-bottom: 7px;
+            margin-bottom: 5px;
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
@@ -110,12 +110,12 @@
             align-items: center;
             justify-content: space-between;
             gap: 4px;
-            margin-bottom: 7px;
+            margin-bottom: 5px;
         }
 
         .btn-ctrl {
-            width: 34px;
-            height: 34px;
+            width: 31px;
+            height: 31px;
             border-radius: 50%;
             border: 1.5px solid rgba(255,255,255,0.4);
             cursor: pointer;
@@ -137,8 +137,8 @@
         .btn-ctrl:hover { transform: scale(1.08); }
         .btn-ctrl:active { transform: scale(0.94); }
         .btn-ctrl svg {
-            width: 14px;
-            height: 14px;
+            width: 13px;
+            height: 13px;
             fill: currentColor;
             pointer-events: none;
         }
@@ -147,9 +147,9 @@
         .marquee-box {
             width: 100%;
             overflow: hidden;
-            background: rgba(15, 23, 42, 0.65);
+            background: rgba(15, 23, 42, 0.68);
             border: 1px solid rgba(56, 189, 248, 0.6);
-            padding: 4px 8px;
+            padding: 3px 8px;
             border-radius: 20px;
             position: relative;
         }
@@ -157,7 +157,7 @@
         .marquee-text {
             display: block;
             white-space: nowrap;
-            font-size: 11px;
+            font-size: 10px;
             font-weight: bold;
             color: #fde047;
             padding-left: 100%;
@@ -178,8 +178,8 @@
         .left-cover-frame {
             position: relative;
             width: 100%;
-            height: 115px;
-            margin-top: 7px;
+            height: 64px;
+            margin-top: 5px;
             border-radius: 8px;
             overflow: hidden;
             border: 1px solid rgba(186, 230, 253, 0.55);
@@ -217,28 +217,15 @@
             100% { box-shadow: 0 0 22px rgba(186, 230, 253, 0.42), 0 6px 18px rgba(0, 0, 0, 0.55); }
         }
 
-        .left-caption-text {
-            margin-top: 6px;
-            text-align: center;
-            font-size: 10px;
-            font-weight: bold;
-            color: #fde047;
-            background: rgba(15, 23, 42, 0.65);
-            border: 1px solid rgba(56, 189, 248, 0.45);
-            border-radius: 7px;
-            padding: 4px 6px;
-            line-height: 1.25;
-        }
-
         /* 📌 กรอบรายชื่อเพลง ใต้รูปภาพฝั่งซ้าย */
         .playlist-container {
             width: 100%;
-            background: rgba(2, 6, 23, 0.56);
+            background: rgba(2, 6, 23, 0.58);
             border: 1.5px solid rgba(56, 189, 248, 0.85);
             border-radius: 12px;
-            padding: 8px 10px;
+            padding: 6px 9px;
             flex: 1;
-            min-height: 165px;
+            min-height: 95px;
             display: flex;
             flex-direction: column;
             overflow: hidden;
@@ -256,11 +243,11 @@
         }
 
         .playlist-title {
-            font-size: 12px;
+            font-size: 11px;
             font-weight: 800;
-            margin-bottom: 5px;
+            margin-bottom: 4px;
             border-bottom: 1px solid rgba(255, 255, 255, 0.35);
-            padding-bottom: 4px;
+            padding-bottom: 3px;
             color: #7dd3fc;
             display: flex;
             justify-content: space-between;
@@ -272,11 +259,11 @@
             position: relative;
             z-index: 3;
             flex: 1;
-            min-height: 90px;
+            min-height: 50px;
             overflow-y: auto;
             display: flex;
             flex-direction: column;
-            gap: 4px;
+            gap: 3px;
             padding-right: 2px;
             pointer-events: auto;
             touch-action: manipulation;
@@ -294,14 +281,14 @@
         .song-row {
             position: relative;
             z-index: 4;
-            padding: 5px 8px;
+            padding: 4px 7px;
             background: rgba(2, 6, 23, 0.58);
             border: 1px solid rgba(255, 255, 255, 0.25);
             border-left: 3px solid transparent;
             border-radius: 5px;
             cursor: pointer;
             transition: 0.15s;
-            font-size: 11px;
+            font-size: 10.5px;
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -336,7 +323,7 @@
         }
 
         .song-tag {
-            font-size: 9px;
+            font-size: 8.5px;
             font-weight: bold;
             color: #7dd3fc;
             flex-shrink: 0;
@@ -344,8 +331,8 @@
         }
 
         .left-footer-widget {
-            margin-top: 6px;
-            padding-top: 6px;
+            margin-top: 4px;
+            padding-top: 4px;
             border-top: 1px solid rgba(255, 255, 255, 0.3);
             display: flex;
             justify-content: space-between;
@@ -358,7 +345,7 @@
             display: flex;
             align-items: flex-end;
             gap: 3px;
-            height: 15px;
+            height: 14px;
         }
 
         .eq-bar {
@@ -384,33 +371,35 @@
         .clock-box {
             text-align: right;
             font-size: 10px;
-            line-height: 1.25;
+            line-height: 1.2;
         }
 
         .clock-time {
             font-family: monospace;
-            font-size: 11px;
+            font-size: 10.5px;
             font-weight: bold;
             color: #ffffff;
         }
 
         .clock-date {
-            font-size: 9px;
+            font-size: 8.5px;
             font-weight: bold;
             color: #7dd3fc;
         }
 
-        /* 🎱 โต๊ะสนุกเกอร์แนวตั้ง 22 ลูก ด้านขวามือ */
+        /* 🎱 โต๊ะสนุกเกอร์แนวตั้ง 22 ลูก ด้านขวามือ (ความสูงและระดับสมดุลเท่ากับฝั่งซ้าย) */
         .snooker-right-panel {
             position: fixed;
             top: 72px;
             right: 12px;
             width: 248px;
-            max-height: calc(100vh - 86px);
+            height: calc(100vh - 275px);
+            min-height: 310px;
+            max-height: 410px;
             background: rgba(2, 6, 23, 0.68);
             border: 1.5px solid rgba(56, 189, 248, 0.8);
             border-radius: 14px;
-            padding: 8px 10px;
+            padding: 7px 9px;
             z-index: 2147483647;
             pointer-events: auto;
             touch-action: none;
@@ -418,6 +407,7 @@
             display: flex;
             flex-direction: column;
             align-items: center;
+            justify-content: space-between;
             user-select: none;
         }
 
@@ -426,28 +416,29 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 6px;
+            margin-bottom: 4px;
             font-size: 11px;
             font-weight: 800;
             color: #fde047;
             text-shadow: 0 1px 3px #000;
+            flex-shrink: 0;
         }
 
         .snooker-score-badge {
             background: rgba(16, 185, 129, 0.25);
             border: 1px solid #34d399;
             color: #a7f3d0;
-            padding: 2px 7px;
+            padding: 1px 7px;
             border-radius: 10px;
-            font-size: 10px;
+            font-size: 9.5px;
         }
 
         .snooker-table-wrap {
             position: relative;
-            width: 224px;
-            height: 392px;
-            max-height: calc(100vh - 155px);
-            border-radius: 14px;
+            width: 100%;
+            flex: 1;
+            min-height: 190px;
+            border-radius: 12px;
             overflow: hidden;
             box-shadow: inset 0 0 12px rgba(0,0,0,0.85), 0 4px 14px rgba(0,0,0,0.7);
             border: 2px solid #92400e;
@@ -461,17 +452,59 @@
             touch-action: none;
         }
 
+        .snooker-power-row {
+            width: 100%;
+            margin-top: 4px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-shrink: 0;
+        }
+
+        .power-label {
+            font-size: 9.5px;
+            font-weight: bold;
+            color: #fde047;
+            white-space: nowrap;
+        }
+
+        .power-track {
+            flex: 1;
+            height: 7px;
+            background: rgba(15, 23, 42, 0.85);
+            border: 1px solid rgba(125, 211, 252, 0.45);
+            border-radius: 99px;
+            overflow: hidden;
+        }
+
+        .power-fill {
+            width: 35%;
+            height: 100%;
+            background: linear-gradient(90deg, #22c55e, #facc15, #ef4444);
+            transition: width 0.06s linear;
+        }
+
+        .power-val {
+            font-family: monospace;
+            font-size: 9.5px;
+            font-weight: bold;
+            color: #a7f3d0;
+            min-width: 30px;
+            text-align: right;
+        }
+
         .snooker-controls {
             width: 100%;
-            margin-top: 6px;
+            margin-top: 4px;
             display: flex;
             justify-content: space-between;
             align-items: center;
             gap: 6px;
+            flex-shrink: 0;
         }
 
         .snooker-hint {
-            font-size: 10px;
+            font-size: 9.5px;
             color: #bae6fd;
             white-space: nowrap;
             overflow: hidden;
@@ -483,8 +516,8 @@
             color: #fff;
             border: 1px solid rgba(186, 230, 253, 0.6);
             border-radius: 8px;
-            padding: 3px 9px;
-            font-size: 10px;
+            padding: 2px 8px;
+            font-size: 9.5px;
             font-weight: bold;
             cursor: pointer;
             flex-shrink: 0;
@@ -501,9 +534,6 @@
 
     <!-- 🌌 วิดีโอพื้นหลัง Background -->
     <video id="bg-video" class="bg-video" src="https://ia903103.us.archive.org/28/items/03_20261209/03.mp4" autoplay loop muted playsinline preload="auto"></video>
-
-    <!-- 📻 วิทยุ Plathong แบบธรรมดาตรงกลางภาพ กดเล่นได้ตรงๆ -->
-    <iframe class="center-radio-raw" src="https://radio.plathong.net/main/player/?server=radio9&port=7264" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
 
     <!-- 🎧 คอลัมน์ฝั่งซ้าย: เครื่องเล่นเพลง + รูปภาพ + รายชื่อเพลง -->
     <div class="left-column-wrapper">
@@ -541,8 +571,6 @@
             <div class="left-cover-frame">
                 <img id="left-cover-img" src="https://xatimg.com/image/gpePkJ3awHBD.png" alt="Request_Radio" class="left-cover-img">
             </div>
-
-            <div class="left-caption-text">กดเลือกเพลงด้านล่าง หรือกดปุ่มถัดไป</div>
         </div>
 
         <!-- 📻 กล่องรายชื่อเพลง ใต้รูปภาพฝั่งซ้าย -->
@@ -550,7 +578,7 @@
             <div class="playlist-content">
                 <div class="playlist-title">
                     <span>รายชื่อเพลง</span>
-                    <span style="font-size: 10px;" id="song-count-label">7 เพลง</span>
+                    <span style="font-size: 9.5px;" id="song-count-label">7 เพลง</span>
                 </div>
 
                 <div class="song-list" id="song-list"></div>
@@ -573,6 +601,9 @@
         </div>
     </div>
 
+    <!-- 📻 วิทยุ Plathong ตัวล่างซ้าย โชว์ทั้งหมด -->
+    <iframe class="left-radio-raw" src="https://radio.plathong.net/main/player/?server=radio9&port=7264" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+
     <!-- 🎱 โต๊ะสนุกเกอร์แนวตั้ง 22 ลูก ด้านขวามือ -->
     <div class="snooker-right-panel" id="snooker-panel">
         <div class="snooker-topbar">
@@ -580,10 +611,17 @@
             <span class="snooker-score-badge" id="snooker-score">แต้ม: 0 | เหลือ: 21</span>
         </div>
         <div class="snooker-table-wrap">
-            <canvas id="snooker-canvas" width="224" height="392"></canvas>
+            <canvas id="snooker-canvas" width="230" height="300"></canvas>
+        </div>
+        <div class="snooker-power-row">
+            <span class="power-label">กำลังยิง</span>
+            <div class="power-track">
+                <div class="power-fill" id="snooker-power-fill"></div>
+            </div>
+            <span class="power-val" id="snooker-power-val">35%</span>
         </div>
         <div class="snooker-controls">
-            <span class="snooker-hint" id="snooker-status">ลากที่ลูกขาวเพื่อเล็งและยิง</span>
+            <span class="snooker-hint" id="snooker-status">เล็งไปทางลูกด้านบนแล้วกด/ปล่อยยิง</span>
             <button type="button" class="btn-snooker-reset" id="btn-snooker-reset">ตั้งลูกใหม่</button>
         </div>
     </div>
@@ -856,6 +894,8 @@
 
         /* =========================================================
            🎱 ระบบเกมสนุกเกอร์แนวตั้ง 22 ลูก ด้านขวามือ
+           - เล็งไปทางจุดที่ชี้/ลาก (ชี้ขึ้นบนที่มีลูกได้ตรงทิศทาง)
+           - มีตัวเล็ง + เกจกำลังยิง (Power Gauge)
            ========================================================= */
         (function initSnooker22() {
             const canvas = document.getElementById('snooker-canvas');
@@ -863,12 +903,14 @@
             const scoreEl = document.getElementById('snooker-score');
             const statusEl = document.getElementById('snooker-status');
             const resetBtn = document.getElementById('btn-snooker-reset');
+            const powerFillEl = document.getElementById('snooker-power-fill');
+            const powerValEl = document.getElementById('snooker-power-val');
 
             const W = canvas.width;
             const H = canvas.height;
-            const RAIL = 14;
-            const R = 5.4;
-            const POCKET_R = 11.5;
+            const RAIL = 11;
+            const R = 4.6;
+            const POCKET_R = 10;
 
             const pockets = [
                 { x: RAIL + 2, y: RAIL + 2 },
@@ -882,8 +924,10 @@
             let balls = [];
             let score = 0;
             let isAiming = false;
-            let aimX = 0;
-            let aimY = 0;
+            let pointerX = W / 2;
+            let pointerY = 95; // เริ่มต้นเล็งขึ้นด้านบนที่มีลูกแดง
+            let currentPowerRatio = 0.45; // 0.15 - 1.00
+            let chargeDir = 1;
 
             function makeBall(id, type, color, highlight, points, x, y) {
                 return { id, type, color, highlight, points, x, y, vx: 0, vy: 0, pocketed: false, spotX: x, spotY: y };
@@ -892,23 +936,27 @@
             function setupRack() {
                 balls = [];
                 score = 0;
+                currentPowerRatio = 0.45;
+                chargeDir = 1;
+                pointerX = W / 2;
+                pointerY = 95;
 
                 const cx = W / 2;
-                const baulkY = H - 78;
-                const dRadius = 28;
+                const baulkY = H - 56;
+                const dRadius = 22;
 
-                balls.push(makeBall('cue', 'cue', '#ffffff', '#e2e8f0', 0, cx + 10, baulkY + 12));
+                balls.push(makeBall('cue', 'cue', '#ffffff', '#e2e8f0', 0, cx, baulkY + 10));
                 balls.push(makeBall('yellow', 'color', '#facc15', '#fef08a', 2, cx + dRadius, baulkY));
                 balls.push(makeBall('brown', 'color', '#92400e', '#d97706', 4, cx, baulkY));
                 balls.push(makeBall('green', 'color', '#16a34a', '#86efac', 3, cx - dRadius, baulkY));
                 balls.push(makeBall('blue', 'color', '#2563eb', '#93c5fd', 5, cx, H / 2));
 
-                const pinkY = 128;
+                const pinkY = 98;
                 balls.push(makeBall('pink', 'color', '#f472b6', '#fbcfe8', 6, cx, pinkY));
 
-                const startRedY = pinkY - (R * 2 + 2.5);
-                const rowStepY = R * 1.76;
-                const colStepX = R * 2.06;
+                const startRedY = pinkY - (R * 2 + 2);
+                const rowStepY = R * 1.72;
+                const colStepX = R * 2.04;
                 let redCount = 0;
                 for (let row = 0; row < 5; row++) {
                     const countInRow = row + 1;
@@ -920,10 +968,11 @@
                     }
                 }
 
-                balls.push(makeBall('black', 'color', '#111827', '#6b7280', 7, cx, 42));
+                balls.push(makeBall('black', 'color', '#111827', '#6b7280', 7, cx, 28));
 
                 updateScoreUI();
-                statusEl.innerText = 'ลากที่ลูกขาวเพื่อเล็งและยิง';
+                updatePowerUI(currentPowerRatio);
+                statusEl.innerText = 'เล็งไปทางลูกด้านบนแล้วกด/ปล่อยยิง';
             }
 
             function getCueBall() { return balls[0]; }
@@ -932,6 +981,12 @@
 
             function updateScoreUI() {
                 scoreEl.innerText = `แต้ม: ${score} | เหลือ: ${totalTargetsRemaining()}`;
+            }
+
+            function updatePowerUI(ratio) {
+                const pct = Math.round(ratio * 100);
+                powerFillEl.style.width = `${pct}%`;
+                powerValEl.innerText = `${pct}%`;
             }
 
             function allStopped() {
@@ -948,24 +1003,44 @@
                 };
             }
 
+            // เล็งตรงไปทางตำแหน่งที่ชี้/ลาก (หากชี้ใกล้ลูกขาวเกินไปให้ชี้ขึ้นด้านบนตามค่าเริ่มต้น)
+            function getAimInfo(cue) {
+                let dx = pointerX - cue.x;
+                let dy = pointerY - cue.y;
+                const dist = Math.hypot(dx, dy);
+                if (dist < 4) {
+                    dx = 0;
+                    dy = -1;
+                }
+                const angle = Math.atan2(dy, dx);
+                // คำนวณแรงจากระยะห่างระหว่างลูกขาวกับจุดเล็ง ผสมกับเกจกำลังยิง
+                const distRatio = Math.min(Math.max(dist / 130, 0.2), 1.0);
+                const powerRatio = isAiming ? Math.max(currentPowerRatio, distRatio * 0.65) : currentPowerRatio;
+                return { angle, powerRatio: Math.min(powerRatio, 1.0) };
+            }
+
             function onPointerDown(e) {
                 e.stopPropagation();
                 if (!allStopped()) return;
                 const cue = getCueBall();
                 if (!cue || cue.pocketed) return;
                 const pos = getCanvasPos(e);
+                pointerX = pos.x;
+                pointerY = pos.y;
                 isAiming = true;
-                aimX = pos.x;
-                aimY = pos.y;
-                statusEl.innerText = 'ปล่อยมือเพื่อยิงลูกขาว';
+                currentPowerRatio = 0.25;
+                chargeDir = 1;
+                statusEl.innerText = 'กำลังชาร์จกำลังยิง... ปล่อยเพื่อยิง';
             }
 
             function onPointerMove(e) {
-                if (!isAiming) return;
-                e.stopPropagation();
+                if (!allStopped()) return;
                 const pos = getCanvasPos(e);
-                aimX = pos.x;
-                aimY = pos.y;
+                pointerX = pos.x;
+                pointerY = pos.y;
+                if (isAiming) {
+                    e.stopPropagation();
+                }
             }
 
             function onPointerUp(e) {
@@ -973,19 +1048,13 @@
                 e.stopPropagation();
                 isAiming = false;
                 const cue = getCueBall();
-                const dx = cue.x - aimX;
-                const dy = cue.y - aimY;
-                const dist = Math.hypot(dx, dy);
+                if (!cue || cue.pocketed) return;
 
-                if (dist > 4) {
-                    const power = Math.min(dist * 0.14, 13.5);
-                    const angle = Math.atan2(dy, dx);
-                    cue.vx = Math.cos(angle) * power;
-                    cue.vy = Math.sin(angle) * power;
-                    statusEl.innerText = 'กำลังวิ่ง...';
-                } else {
-                    statusEl.innerText = 'ลากดึงไม้คิวให้ยาวขึ้นเพื่อยิง';
-                }
+                const aim = getAimInfo(cue);
+                const speed = 2.5 + aim.powerRatio * 12.5;
+                cue.vx = Math.cos(aim.angle) * speed;
+                cue.vy = Math.sin(aim.angle) * speed;
+                statusEl.innerText = `ยิงด้วยกำลัง ${Math.round(aim.powerRatio * 100)}%`;
             }
 
             canvas.addEventListener('mousedown', onPointerDown);
@@ -999,6 +1068,19 @@
             bindAction(resetBtn, setupRack);
 
             function updatePhysics() {
+                // ชาร์จ/แกว่งกำลังยิงตอนกดค้างเล็ง
+                if (isAiming && allStopped()) {
+                    currentPowerRatio += chargeDir * 0.022;
+                    if (currentPowerRatio >= 1.0) {
+                        currentPowerRatio = 1.0;
+                        chargeDir = -1;
+                    } else if (currentPowerRatio <= 0.15) {
+                        currentPowerRatio = 0.15;
+                        chargeDir = 1;
+                    }
+                    updatePowerUI(currentPowerRatio);
+                }
+
                 const subSteps = 3;
                 for (let step = 0; step < subSteps; step++) {
                     for (let i = 0; i < balls.length; i++) {
@@ -1031,7 +1113,7 @@
                                 b.vy = 0;
                                 if (b.type === 'cue') {
                                     b.x = W / 2;
-                                    b.y = H - 78;
+                                    b.y = H - 46;
                                     score = Math.max(0, score - 4);
                                     statusEl.innerText = 'ฟาวล์! ลูกขาวลงหลุม (-4)';
                                 } else {
@@ -1104,17 +1186,81 @@
                 }
             }
 
+            function drawAimSystem(cue) {
+                const { angle, powerRatio } = getAimInfo(cue);
+                const aimLen = 36 + powerRatio * 85;
+                const tipX = cue.x + Math.cos(angle) * aimLen;
+                const tipY = cue.y + Math.sin(angle) * aimLen;
+
+                ctx.save();
+
+                // 1. เส้นเล็งไปทางเป้าหมาย (ชี้ขึ้นด้านบนตามจุดเล็ง)
+                ctx.beginPath();
+                ctx.setLineDash([5, 4]);
+                ctx.strokeStyle = '#fde047';
+                ctx.lineWidth = 1.8;
+                ctx.moveTo(cue.x, cue.y);
+                ctx.lineTo(tipX, tipY);
+                ctx.stroke();
+                ctx.setLineDash([]);
+
+                // 2. หัวลูกศรชี้ปลายทาง
+                const headLen = 9;
+                const headAngle = Math.PI / 6;
+                ctx.beginPath();
+                ctx.moveTo(tipX, tipY);
+                ctx.lineTo(
+                    tipX - headLen * Math.cos(angle - headAngle),
+                    tipY - headLen * Math.sin(angle - headAngle)
+                );
+                ctx.moveTo(tipX, tipY);
+                ctx.lineTo(
+                    tipX - headLen * Math.cos(angle + headAngle),
+                    tipY - headLen * Math.sin(angle + headAngle)
+                );
+                ctx.strokeStyle = '#fef08a';
+                ctx.lineWidth = 2.2;
+                ctx.stroke();
+
+                // 3. วงกลมตัวเล็ง + เกจกำลังยิงรอบตัวเล็ง
+                ctx.beginPath();
+                ctx.arc(tipX, tipY, 5.5, 0, Math.PI * 2);
+                ctx.strokeStyle = '#38bdf8';
+                ctx.lineWidth = 1.5;
+                ctx.stroke();
+
+                ctx.beginPath();
+                ctx.arc(tipX, tipY, 8.5, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * powerRatio);
+                ctx.strokeStyle = powerRatio > 0.75 ? '#ef4444' : '#22c55e';
+                ctx.lineWidth = 2.2;
+                ctx.stroke();
+
+                // 4. ไม้คิวด้านหลังลูกขาว ถอยตามกำลังยิง
+                const pullBack = powerRatio * 24;
+                const stickStart = R + 4 + pullBack;
+                const stickEnd = stickStart + 58;
+                ctx.beginPath();
+                ctx.moveTo(cue.x - Math.cos(angle) * stickStart, cue.y - Math.sin(angle) * stickStart);
+                ctx.lineTo(cue.x - Math.cos(angle) * stickEnd, cue.y - Math.sin(angle) * stickEnd);
+                ctx.strokeStyle = '#f59e0b';
+                ctx.lineWidth = 3;
+                ctx.lineCap = 'round';
+                ctx.stroke();
+
+                ctx.restore();
+            }
+
             function drawTable() {
                 ctx.fillStyle = '#5c2d16';
                 ctx.fillRect(0, 0, W, H);
 
-                const grad = ctx.createRadialGradient(W / 2, H / 2, 20, W / 2, H / 2, 240);
+                const grad = ctx.createRadialGradient(W / 2, H / 2, 16, W / 2, H / 2, 190);
                 grad.addColorStop(0, '#15803d');
                 grad.addColorStop(1, '#064e3b');
                 ctx.fillStyle = grad;
                 ctx.fillRect(RAIL, RAIL, W - RAIL * 2, H - RAIL * 2);
 
-                const baulkY = H - 78;
+                const baulkY = H - 56;
                 ctx.strokeStyle = 'rgba(255, 255, 255, 0.35)';
                 ctx.lineWidth = 1;
                 ctx.beginPath();
@@ -1123,7 +1269,7 @@
                 ctx.stroke();
 
                 ctx.beginPath();
-                ctx.arc(W / 2, baulkY, 28, 0, Math.PI, false);
+                ctx.arc(W / 2, baulkY, 22, 0, Math.PI, false);
                 ctx.stroke();
 
                 pockets.forEach(pk => {
@@ -1131,45 +1277,21 @@
                     ctx.arc(pk.x, pk.y, POCKET_R, 0, Math.PI * 2);
                     ctx.fillStyle = '#090d16';
                     ctx.fill();
-                    ctx.lineWidth = 1.5;
+                    ctx.lineWidth = 1.4;
                     ctx.strokeStyle = '#d97706';
                     ctx.stroke();
                 });
 
-                if (isAiming) {
-                    const cue = getCueBall();
-                    const dx = cue.x - aimX;
-                    const dy = cue.y - aimY;
-                    const dist = Math.hypot(dx, dy);
-                    if (dist > 4) {
-                        const angle = Math.atan2(dy, dx);
-                        ctx.save();
-                        ctx.setLineDash([4, 4]);
-                        ctx.strokeStyle = 'rgba(253, 224, 71, 0.85)';
-                        ctx.lineWidth = 1.4;
-                        ctx.beginPath();
-                        ctx.moveTo(cue.x, cue.y);
-                        ctx.lineTo(cue.x + Math.cos(angle) * 140, cue.y + Math.sin(angle) * 140);
-                        ctx.stroke();
-                        ctx.restore();
-
-                        const pullBack = Math.min(dist, 75);
-                        const stickStart = R + 6 + pullBack * 0.35;
-                        const stickEnd = stickStart + 95;
-                        ctx.strokeStyle = '#f59e0b';
-                        ctx.lineWidth = 3.2;
-                        ctx.beginPath();
-                        ctx.moveTo(cue.x - Math.cos(angle) * stickStart, cue.y - Math.sin(angle) * stickStart);
-                        ctx.lineTo(cue.x - Math.cos(angle) * stickEnd, cue.y - Math.sin(angle) * stickEnd);
-                        ctx.stroke();
-                    }
+                const cue = getCueBall();
+                if (cue && !cue.pocketed && (isAiming || allStopped())) {
+                    drawAimSystem(cue);
                 }
 
                 balls.forEach(b => {
                     if (b.pocketed) return;
                     ctx.save();
                     ctx.beginPath();
-                    ctx.arc(b.x + 1.2, b.y + 1.5, R, 0, Math.PI * 2);
+                    ctx.arc(b.x + 1.1, b.y + 1.4, R, 0, Math.PI * 2);
                     ctx.fillStyle = 'rgba(0, 0, 0, 0.45)';
                     ctx.fill();
 
