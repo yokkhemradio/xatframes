@@ -31,26 +31,7 @@
             pointer-events: none;
         }
 
-        /* 📻 วิทยุด้านล่างฝั่งซ้ายแบบไม่ใส่กรอบ */
-        .left-bottom-radio-raw {
-            position: fixed;
-            bottom: 12px;
-            left: 20px;
-            width: 380px;
-            max-width: calc(100vw - 40px);
-            z-index: 2147483647;
-            pointer-events: auto;
-            touch-action: manipulation;
-        }
-
-        .left-bottom-radio-raw iframe {
-            display: block;
-            width: 100%;
-            height: 200px;
-            border: 0;
-        }
-
-        /* 🖼️ กรอบเครื่องเล่นเพลง + รูปภาพด้านซ้ายมือ (ระดับ top: 15px เท่าด้านขวา และขยับหลบแถบเมนู xat) */
+        /* 🖼️ กรอบเครื่องเล่นเพลง + รูปภาพด้านซ้ายมือ (ระดับ top: 15px และขยับหลบแถบเมนู xat) */
         .left-media-container {
             position: fixed;
             top: 15px;
@@ -128,22 +109,6 @@
             border-radius: 8px;
             padding: 5px 6px;
             line-height: 1.3;
-        }
-
-        /* 📌 กล่องเพลง (ตัวเล่นวิทยุ) ด้านบนขวา */
-        .player-container {
-            position: fixed;
-            top: 15px;
-            right: 10px;
-            width: 245px;
-            background: rgba(2, 6, 23, 0.45);
-            border: 1.5px solid rgba(56, 189, 248, 0.75);
-            border-radius: 12px;
-            padding: 10px 12px;
-            z-index: 2147483647;
-            pointer-events: auto;
-            touch-action: manipulation;
-            text-shadow: 0 1px 4px rgba(0, 0, 0, 0.95);
         }
 
         .player-header {
@@ -247,182 +212,23 @@
             100% { transform: translateX(-100%); }
         }
 
-        /* 📌 กรอบรายชื่อเพลง ใต้กล่องเพลงขวา */
-        .playlist-container {
+        /* 📻 วิทยุฝั่งขวาแบบไม่ใส่กรอบ */
+        .right-radio-raw {
             position: fixed;
             top: 175px;
             right: 10px;
-            width: 245px;
-            background: rgba(2, 6, 23, 0.45);
-            border: 1.5px solid rgba(56, 189, 248, 0.85);
-            border-radius: 12px;
-            padding: 10px 12px;
-            max-height: calc(100vh - 188px);
-            display: flex;
-            flex-direction: column;
+            width: 380px;
+            max-width: calc(100vw - 20px);
             z-index: 2147483647;
             pointer-events: auto;
             touch-action: manipulation;
-            overflow: hidden;
-            text-shadow: 0 1px 3px #000, 0 0 8px #000;
         }
 
-        .playlist-content {
-            position: relative;
-            z-index: 2;
-            pointer-events: auto;
-            display: flex;
-            flex-direction: column;
-            height: 100%;
-            min-height: 0;
-        }
-
-        .playlist-title {
-            font-size: 12px;
-            font-weight: 800;
-            margin-bottom: 6px;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.35);
-            padding-bottom: 5px;
-            color: #7dd3fc;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-shrink: 0;
-        }
-
-        .song-list {
-            position: relative;
-            z-index: 3;
-            flex: 1;
-            min-height: 110px;
-            max-height: 260px;
-            overflow-y: auto;
-            display: flex;
-            flex-direction: column;
-            gap: 4px;
-            padding-right: 2px;
-            pointer-events: auto;
-            touch-action: manipulation;
-        }
-
-        .song-list::-webkit-scrollbar {
-            width: 4px;
-        }
-
-        .song-list::-webkit-scrollbar-thumb {
-            background: rgba(56, 189, 248, 0.65);
-            border-radius: 4px;
-        }
-
-        .song-row {
-            position: relative;
-            z-index: 4;
-            padding: 5px 8px;
-            background: rgba(2, 6, 23, 0.55);
-            border: 1px solid rgba(255, 255, 255, 0.25);
-            border-left: 3px solid transparent;
-            border-radius: 5px;
-            cursor: pointer;
-            transition: 0.15s;
-            font-size: 11px;
-            pointer-events: auto;
-            touch-action: manipulation;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 6px;
-            flex-shrink: 0;
-            user-select: none;
-        }
-
-        .song-row:hover {
-            background: rgba(14, 165, 233, 0.42);
-            border-color: rgba(125, 211, 252, 0.6);
-        }
-
-        .song-row.active {
-            background: rgba(14, 165, 233, 0.55);
-            border-color: #38bdf8;
-            border-left: 3px solid #fde047;
-            color: #fef08a;
-            font-weight: 800;
-        }
-
-        .song-name {
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            color: #ffffff;
-            pointer-events: none;
-        }
-
-        .song-row.active .song-name {
-            color: #fef08a;
-        }
-
-        .song-tag {
-            font-size: 9px;
-            font-weight: bold;
-            color: #7dd3fc;
-            flex-shrink: 0;
-            pointer-events: none;
-        }
-
-        .right-footer-widget {
-            margin-top: 7px;
-            padding-top: 7px;
-            border-top: 1px solid rgba(255, 255, 255, 0.3);
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 8px;
-            flex-shrink: 0;
-        }
-
-        .eq-box {
-            display: flex;
-            align-items: flex-end;
-            gap: 3px;
-            height: 16px;
-        }
-
-        .eq-bar {
-            width: 3px;
-            height: 100%;
-            background: linear-gradient(to top, #0072ff, #38bdf8);
-            border-radius: 2px;
-            transform-origin: bottom;
-            transform: scaleY(0.25);
-        }
-
-        .eq-box.playing .eq-bar:nth-child(1) { animation: eqMove 0.55s infinite alternate ease-in-out; }
-        .eq-box.playing .eq-bar:nth-child(2) { animation: eqMove 0.4s infinite alternate ease-in-out 0.1s; }
-        .eq-box.playing .eq-bar:nth-child(3) { animation: eqMove 0.65s infinite alternate ease-in-out 0.2s; }
-        .eq-box.playing .eq-bar:nth-child(4) { animation: eqMove 0.48s infinite alternate ease-in-out 0.15s; }
-        .eq-box.playing .eq-bar:nth-child(5) { animation: eqMove 0.6s infinite alternate ease-in-out 0.05s; }
-
-        @keyframes eqMove {
-            0% { transform: scaleY(0.2); }
-            100% { transform: scaleY(1); }
-        }
-
-        .clock-box {
-            text-align: right;
-            font-size: 10px;
-            line-height: 1.3;
-        }
-
-        .clock-time {
-            font-family: monospace;
-            font-size: 11px;
-            font-weight: bold;
-            color: #ffffff;
-        }
-
-        .clock-date {
-            font-size: 9px;
-            font-weight: bold;
-            color: #7dd3fc;
+        .right-radio-raw iframe {
+            display: block;
+            width: 100%;
+            height: 200px;
+            border: 0;
         }
     </style>
 </head>
@@ -430,11 +236,6 @@
 
     <!-- 🌌 วิดีโอพื้นหลัง Background -->
     <video id="bg-video" class="bg-video" src="https://ia903103.us.archive.org/28/items/03_20261209/03.mp4" autoplay loop muted playsinline preload="auto"></video>
-
-    <!-- 📻 วิทยุด้านล่างฝั่งซ้ายแบบไม่ใส่กรอบ -->
-    <div class="left-bottom-radio-raw">
-        <iframe src="https://radio.plathong.net/main/player/?server=radio9&port=7264" width="100%" height="200" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
-    </div>
 
     <!-- 🎧 กล่องเครื่องเล่นเพลง 5 ปุ่ม + รูปภาพสลับตามเพลงด้านล่าง (ฝั่งซ้ายมือ) -->
     <div class="left-media-container" id="left-media-box">
@@ -476,63 +277,9 @@
         <div class="left-caption-text">กดเล่นเพลง เลือกฟังเพลงกดปุ่มถัดไป</div>
     </div>
 
-    <!-- 🎧 กล่องเพลง (ตัวเล่นวิทยุ) ด้านบนขวา -->
-    <div class="player-container" id="radio-player">
-        <div class="player-header">
-            <span>🎧 Request_Radio</span>
-            <span class="live-badge" id="status-badge">LOOP</span>
-        </div>
-        <div class="track-title" id="current-title">🎵 Cover🔥มาลีฮวนน่า</div>
-
-        <div class="control-panel">
-            <button type="button" class="btn-ctrl btn-nav" id="btn-prev" title="เพลงก่อนหน้า (Prev)">
-                <svg viewBox="0 0 24 24"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg>
-            </button>
-            <button type="button" class="btn-ctrl btn-play" id="btn-play" title="เล่น (Play)">
-                <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-            </button>
-            <button type="button" class="btn-ctrl btn-pause" id="btn-pause" title="พักชั่วคราว (Pause)">
-                <svg viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
-            </button>
-            <button type="button" class="btn-ctrl btn-stop" id="btn-stop" title="หยุดเล่น (Stop)">
-                <svg viewBox="0 0 24 24"><path d="M6 6h12v12H6z"/></svg>
-            </button>
-            <button type="button" class="btn-ctrl btn-nav" id="btn-next" title="เพลงถัดไป (Next)">
-                <svg viewBox="0 0 24 24"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg>
-            </button>
-        </div>
-
-        <!-- ✨ ตัววิ่งชื่อเพลงฝั่งขวา -->
-        <div class="marquee-box running" id="marquee-box">
-            <div class="marquee-text" id="marquee-text">🎶 พร้อมเล่น: Cover🔥มาลีฮวนน่า • Request_Radio 🎶</div>
-        </div>
-    </div>
-
-    <!-- 📻 กล่องรายชื่อเพลง ใต้กล่องเพลงขวา -->
-    <div class="playlist-container" id="right-playlist">
-        <div class="playlist-content">
-            <div class="playlist-title">
-                <span>รายชื่อเพลง</span>
-                <span style="font-size: 10px;" id="song-count-label">7 เพลง</span>
-            </div>
-
-            <div class="song-list" id="song-list"></div>
-
-            <!-- 📊 EQ + นาฬิกาและวันที่ -->
-            <div class="right-footer-widget">
-                <div class="eq-box" id="eq-box">
-                    <div class="eq-bar"></div>
-                    <div class="eq-bar"></div>
-                    <div class="eq-bar"></div>
-                    <div class="eq-bar"></div>
-                    <div class="eq-bar"></div>
-                </div>
-                <div class="clock-box">
-                    <div class="clock-time" id="clock-time">00:00:00</div>
-                    <div class="clock-date" id="clock-date">00/00/0000</div>
-                </div>
-            </div>
-        </div>
+    <!-- 📻 วิทยุฝั่งขวาแบบไม่ใส่กรอบ -->
+    <div class="right-radio-raw">
+        <iframe src="https://radio.plathong.net/main/player/?server=radio9&port=7264" width="100%" height="200" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
     </div>
 
     <audio id="audio-player" preload="none"></audio>
@@ -579,7 +326,7 @@
             'https://xatimg.com/image/rAgthrWOoKqU.png'
         ];
 
-        /* 📻 ระบบวิทยุที่ใช้ร่วมกันทั้งฝั่งซ้ายและฝั่งขวา + ผูกภาพทุกเพลง */
+        /* 📻 เพลงฝั่งซ้าย + ผูกภาพทุกเพลง */
         const tracks = [
             { title: 'Cover🔥มาลีฮวนน่า', url: 'https://files.catbox.moe/gmfhha.mp3', cover: coverImages[0] },
             { title: '🔥รวมเพลงเพราะๆ - นิว พงศกร', url: 'https://ia601807.us.archive.org/9/items/newtig/newtig.mp3', cover: coverImages[1] },
@@ -595,24 +342,11 @@
         const player = document.getElementById('audio-player');
         const leftCoverImg = document.getElementById('left-cover-img');
 
-        // องค์ประกอบฝั่งขวา
-        const titleElement = document.getElementById('current-title');
-        const statusBadge = document.getElementById('status-badge');
-        const marqueeBox = document.getElementById('marquee-box');
-        const marqueeText = document.getElementById('marquee-text');
-
-        // องค์ประกอบฝั่งซ้าย
         const leftTitleElement = document.getElementById('left-current-title');
         const leftStatusBadge = document.getElementById('left-status-badge');
         const leftMarqueeBox = document.getElementById('left-marquee-box');
         const leftMarqueeText = document.getElementById('left-marquee-text');
 
-        const eqBox = document.getElementById('eq-box');
-        const songListEl = document.getElementById('song-list');
-
-        document.getElementById('song-count-label').innerText = `${tracks.length} เพลง`;
-
-        // สลับรูปภาพด้านซ้ายตามเพลงแบบเฟดละมุน
         let coverFadeTimer = null;
         function syncCoverImage(index) {
             const track = tracks[index] || tracks[0];
@@ -635,94 +369,23 @@
             }, 220);
         }
 
-        // อัปเดตสถานะทั้ง 2 ฝั่งให้ตรงกัน
-        function updateBothPlayersUI({ title, marquee, badgeText, badgeColor, isPlaying }) {
-            if (title !== undefined) {
-                titleElement.innerText = title;
-                leftTitleElement.innerText = title;
-            }
-            if (marquee !== undefined) {
-                marqueeText.innerText = marquee;
-                leftMarqueeText.innerText = marquee;
-            }
-            if (badgeText !== undefined) {
-                statusBadge.innerText = badgeText;
-                leftStatusBadge.innerText = badgeText;
-            }
-            if (badgeColor !== undefined) {
-                statusBadge.style.background = badgeColor;
-                leftStatusBadge.style.background = badgeColor;
-            }
+        function updateLeftPlayerUI({ title, marquee, badgeText, badgeColor, isPlaying }) {
+            if (title !== undefined) leftTitleElement.innerText = title;
+            if (marquee !== undefined) leftMarqueeText.innerText = marquee;
+            if (badgeText !== undefined) leftStatusBadge.innerText = badgeText;
+            if (badgeColor !== undefined) leftStatusBadge.style.background = badgeColor;
             if (isPlaying !== undefined) {
                 if (isPlaying) {
-                    eqBox.classList.add('playing');
-                    marqueeBox.classList.add('running');
                     leftMarqueeBox.classList.add('running');
                 } else {
-                    eqBox.classList.remove('playing');
-                    marqueeBox.classList.remove('running');
                     leftMarqueeBox.classList.remove('running');
                 }
             }
         }
 
-        function syncMarqueeTitle(track, prefix = 'กำลังเล่น') {
-            const text = `🎶 ${prefix}: ${track.title} • Request_Radio 🎶`;
-            marqueeText.innerText = text;
-            leftMarqueeText.innerText = text;
+        function syncMarqueeTitle(track, prefix = 'พร้อมเล่น') {
+            leftMarqueeText.innerText = `🎶 ${prefix}: ${track.title} • Request_Radio 🎶`;
         }
-
-        function highlightSong(index, autoScroll = false) {
-            for (let i = 0; i < tracks.length; i++) {
-                const row = document.getElementById('song-' + i);
-                if (row) row.classList.toggle('active', i === index);
-            }
-            if (autoScroll) {
-                const activeRow = document.getElementById('song-' + index);
-                if (activeRow) {
-                    activeRow.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
-                }
-            }
-        }
-
-        function renderSongList() {
-            songListEl.innerHTML = '';
-            tracks.forEach((track, idx) => {
-                const row = document.createElement('div');
-                row.id = 'song-' + idx;
-                row.dataset.index = idx;
-                row.className = 'song-row' + (idx === currentIndex ? ' active' : '');
-
-                const nameSpan = document.createElement('span');
-                nameSpan.className = 'song-name';
-                nameSpan.innerText = `${idx + 1}. ${track.title}`;
-
-                const tagSpan = document.createElement('span');
-                tagSpan.className = 'song-tag';
-                tagSpan.innerText = 'LOOP';
-
-                row.appendChild(nameSpan);
-                row.appendChild(tagSpan);
-                songListEl.appendChild(row);
-            });
-        }
-
-        let lastSongClick = 0;
-        function handleSongListTrigger(e) {
-            const row = e.target.closest('.song-row');
-            if (!row || !songListEl.contains(row)) return;
-            const now = Date.now();
-            if (now - lastSongClick < 350) return;
-            lastSongClick = now;
-            e.stopPropagation();
-            const idx = Number(row.dataset.index);
-            if (!Number.isNaN(idx)) {
-                startPlaylist(idx);
-            }
-        }
-
-        songListEl.addEventListener('click', handleSongListTrigger);
-        songListEl.addEventListener('touchend', handleSongListTrigger, { passive: true });
 
         function startPlaylist(index = 0) {
             currentIndex = (index + tracks.length) % tracks.length;
@@ -736,21 +399,20 @@
             player.src = tracks[currentIndex].url;
             player.load();
 
-            updateBothPlayersUI({
+            updateLeftPlayerUI({
                 title: `🎵 ${tracks[currentIndex].title}`,
                 marquee: `🎶 กำลังเล่น: ${tracks[currentIndex].title} • Request_Radio 🎶`,
-                badgeText: "LOOP",
-                badgeColor: "#10b981",
+                badgeText: 'LOOP',
+                badgeColor: '#10b981',
                 isPlaying: true
             });
-            highlightSong(currentIndex, true);
 
             const p = player.play();
             if (p !== undefined) {
                 p.catch(() => {
-                    updateBothPlayersUI({
-                        badgeText: "ERR/TAP",
-                        badgeColor: "#ef4444",
+                    updateLeftPlayerUI({
+                        badgeText: 'ERR/TAP',
+                        badgeColor: '#ef4444',
                         isPlaying: false
                     });
                 });
@@ -771,17 +433,17 @@
                 isPaused = false;
                 player.muted = false;
                 player.volume = 1;
-                updateBothPlayersUI({
+                updateLeftPlayerUI({
                     title: `🎵 ${tracks[currentIndex].title}`,
                     marquee: `🎶 กำลังเล่น: ${tracks[currentIndex].title} • Request_Radio 🎶`,
-                    badgeText: "LOOP",
-                    badgeColor: "#10b981",
+                    badgeText: 'LOOP',
+                    badgeColor: '#10b981',
                     isPlaying: true
                 });
                 player.play().catch(() => {
-                    updateBothPlayersUI({
-                        badgeText: "ERR/TAP",
-                        badgeColor: "#ef4444",
+                    updateLeftPlayerUI({
+                        badgeText: 'ERR/TAP',
+                        badgeColor: '#ef4444',
                         isPlaying: false
                     });
                 });
@@ -793,11 +455,11 @@
         function handlePause() {
             player.pause();
             isPaused = true;
-            updateBothPlayersUI({
+            updateLeftPlayerUI({
                 title: `พัก: ${tracks[currentIndex].title}`,
                 marquee: `🎶 พักชั่วคราว: ${tracks[currentIndex].title} • Request_Radio 🎶`,
-                badgeText: "PAUSED",
-                badgeColor: "#f59e0b",
+                badgeText: 'PAUSED',
+                badgeColor: '#f59e0b',
                 isPlaying: false
             });
         }
@@ -812,21 +474,20 @@
             isPaused = false;
             currentIndex = 0;
             syncCoverImage(0);
-            updateBothPlayersUI({
-                title: "หยุดเล่นเพลงแล้ว",
-                marquee: "🎶 หยุดเล่นเพลงแล้ว • Request_Radio 🎶",
-                badgeText: "STOPPED",
-                badgeColor: "#ef4444",
+            updateLeftPlayerUI({
+                title: 'หยุดเล่นเพลงแล้ว',
+                marquee: '🎶 หยุดเล่นเพลงแล้ว • Request_Radio 🎶',
+                badgeText: 'STOPPED',
+                badgeColor: '#ef4444',
                 isPlaying: false
             });
-            highlightSong(0, false);
         }
 
         player.addEventListener('error', () => {
             if (player.getAttribute('src')) {
-                updateBothPlayersUI({
-                    badgeText: "LINK ERR",
-                    badgeColor: "#ef4444",
+                updateLeftPlayerUI({
+                    badgeText: 'LINK ERR',
+                    badgeColor: '#ef4444',
                     isPlaying: false
                 });
             }
@@ -836,38 +497,14 @@
             startPlaylist(currentIndex + 1);
         });
 
-        renderSongList();
         syncCoverImage(0);
         syncMarqueeTitle(tracks[0], 'พร้อมเล่น');
 
-        // ผูกปุ่มควบคุมฝั่งขวา
-        bindAction(document.getElementById('btn-prev'), handlePrev);
-        bindAction(document.getElementById('btn-next'), handleNext);
-        bindAction(document.getElementById('btn-play'), handlePlay);
-        bindAction(document.getElementById('btn-pause'), handlePause);
-        bindAction(document.getElementById('btn-stop'), handleStop);
-
-        // ผูกปุ่มควบคุมฝั่งซ้าย (ใช้ฟังก์ชันเดียวกับฝั่งขวาทั้งหมด)
         bindAction(document.getElementById('left-btn-prev'), handlePrev);
         bindAction(document.getElementById('left-btn-next'), handleNext);
         bindAction(document.getElementById('left-btn-play'), handlePlay);
         bindAction(document.getElementById('left-btn-pause'), handlePause);
         bindAction(document.getElementById('left-btn-stop'), handleStop);
-
-        function updateClock() {
-            const now = new Date();
-            const hh = String(now.getHours()).padStart(2, '0');
-            const mm = String(now.getMinutes()).padStart(2, '0');
-            const ss = String(now.getSeconds()).padStart(2, '0');
-            const dd = String(now.getDate()).padStart(2, '0');
-            const mo = String(now.getMonth() + 1).padStart(2, '0');
-            const yyyy = now.getFullYear();
-
-            document.getElementById('clock-time').innerText = `${hh}:${mm}:${ss}`;
-            document.getElementById('clock-date').innerText = `${dd}/${mo}/${yyyy}`;
-        }
-        setInterval(updateClock, 1000);
-        updateClock();
     </script>
 </body>
 </html>
