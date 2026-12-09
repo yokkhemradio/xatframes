@@ -31,6 +31,26 @@
             pointer-events: none;
         }
 
+        /* 📻 วิทยุตรงกลางแบบไม่ใส่กรอบ */
+        .center-radio-raw {
+            position: fixed;
+            top: 25px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 420px;
+            max-width: calc(100vw - 520px);
+            z-index: 2147483647;
+            pointer-events: auto;
+            touch-action: manipulation;
+        }
+
+        .center-radio-raw iframe {
+            display: block;
+            width: 100%;
+            height: 200px;
+            border: 0;
+        }
+
         /* 🖼️ กรอบเครื่องเล่นเพลง + รูปภาพด้านซ้ายมือ (ระดับ top: 15px เท่าด้านขวา และขยับหลบแถบเมนู xat) */
         .left-media-container {
             position: fixed;
@@ -411,6 +431,11 @@
 
     <!-- 🌌 วิดีโอพื้นหลัง Background -->
     <video id="bg-video" class="bg-video" src="https://ia903103.us.archive.org/28/items/03_20261209/03.mp4" autoplay loop muted playsinline preload="auto"></video>
+
+    <!-- 📻 วิทยุตรงกลางแบบไม่ใส่กรอบ -->
+    <div class="center-radio-raw">
+        <iframe src="https://radio.plathong.net/main/player/?server=radio9&port=7264" width="100%" height="200" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+    </div>
 
     <!-- 🎧 กล่องเครื่องเล่นเพลง 5 ปุ่ม + รูปภาพสลับตามเพลงด้านล่าง (ฝั่งซ้ายมือ) -->
     <div class="left-media-container" id="left-media-box">
