@@ -60,14 +60,13 @@
             transition: opacity 0.2s ease;
         }
 
-        /* 📻 วิทยุ Plathong ด้านล่างซ้ายมือ โชว์ทั้งหมด */
+        /* 📻 วิทยุ Plathong ด้านล่างซ้ายมือ ขนาด 300x200 ตามที่กำหนด */
         .left-radio-raw {
             position: fixed;
             bottom: 8px;
             left: 20px;
-            width: 340px;
-            max-width: calc(100vw - 40px);
-            height: 185px;
+            width: 300px;
+            height: 200px;
             border: 0;
             z-index: 2147483647;
             pointer-events: auto;
@@ -415,8 +414,8 @@
         <img id="left-cover-img" src="https://xatimg.com/image/4fYggB8mbbn4.png" alt="EasyHit ห้องเพลงฮิตฟังสบายๆ" class="left-cover-img">
     </div>
 
-    <!-- 📻 วิทยุ Plathong ด้านล่างซ้ายมือ -->
-    <iframe class="left-radio-raw" src="https://radio.plathong.net/main/player/?server=radio9&port=7264" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+    <!-- 📻 วิทยุ Plathong ด้านล่างซ้ายมือ (300x200) -->
+    <iframe class="left-radio-raw" src="https://radio.plathong.net/main/player/?server=radio14&port=7056" width="300" height="200" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
 
     <!-- 🎧 กล่องเพลง (ตัวเล่นวิทยุ) ด้านบนขวา -->
     <div class="player-container" id="radio-player">
