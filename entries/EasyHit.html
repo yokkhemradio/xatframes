@@ -31,10 +31,10 @@
             pointer-events: none;
         }
 
-        /* 🖼️ กรอบเครื่องเล่นเพลง + รูปภาพด้านซ้ายมือ (ระดับ top: 15px เท่าด้านขวา และขยับหลบแถบเมนู xat) */
+        /* 🖼️ กรอบเครื่องเล่นเพลง + รูปภาพด้านซ้ายมือ (ลดระดับลงมาที่ top: 68px หลบแถบเมนูด้านบน) */
         .left-media-container {
             position: fixed;
-            top: 15px;
+            top: 68px;
             left: 55px;
             width: 245px;
             background: rgba(2, 6, 23, 0.45);
@@ -72,10 +72,10 @@
             pointer-events: auto;
         }
 
-        /* 📌 กล่องเพลง (ตัวเล่นวิทยุ) ด้านบนขวา */
+        /* 📌 กล่องเพลง (ตัวเล่นวิทยุ) ด้านบนขวา (ลดระดับลงมาที่ top: 68px เท่าฝั่งซ้าย) */
         .player-container {
             position: fixed;
-            top: 15px;
+            top: 68px;
             right: 10px;
             width: 245px;
             background: rgba(2, 6, 23, 0.45);
@@ -195,17 +195,17 @@
             100% { transform: translateX(-100%); }
         }
 
-        /* 📌 กรอบรายชื่อเพลง ใต้กล่องเพลงขวา */
+        /* 📌 กรอบรายชื่อเพลง ใต้กล่องเพลงขวา (ขยับตามกล่องเพลงขวาลงมาที่ top: 228px) */
         .playlist-container {
             position: fixed;
-            top: 175px;
+            top: 228px;
             right: 10px;
             width: 245px;
             background: rgba(2, 6, 23, 0.45);
             border: 1.5px solid rgba(56, 189, 248, 0.85);
             border-radius: 12px;
             padding: 10px 12px;
-            max-height: calc(100vh - 188px);
+            max-height: calc(100vh - 240px);
             display: flex;
             flex-direction: column;
             z-index: 2147483647;
@@ -242,8 +242,8 @@
             position: relative;
             z-index: 3;
             flex: 1;
-            min-height: 110px;
-            max-height: 260px;
+            min-height: 95px;
+            max-height: 240px;
             overflow-y: auto;
             display: flex;
             flex-direction: column;
