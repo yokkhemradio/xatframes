@@ -31,20 +31,19 @@
             pointer-events: none;
         }
 
-        /* 📻 วิทยุตรงกลางแบบไม่ใส่กรอบ */
-        .center-radio-raw {
+        /* 📻 วิทยุด้านล่างฝั่งซ้ายแบบไม่ใส่กรอบ */
+        .left-bottom-radio-raw {
             position: fixed;
-            top: 25px;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 420px;
-            max-width: calc(100vw - 520px);
+            bottom: 12px;
+            left: 20px;
+            width: 380px;
+            max-width: calc(100vw - 40px);
             z-index: 2147483647;
             pointer-events: auto;
             touch-action: manipulation;
         }
 
-        .center-radio-raw iframe {
+        .left-bottom-radio-raw iframe {
             display: block;
             width: 100%;
             height: 200px;
@@ -432,8 +431,8 @@
     <!-- 🌌 วิดีโอพื้นหลัง Background -->
     <video id="bg-video" class="bg-video" src="https://ia903103.us.archive.org/28/items/03_20261209/03.mp4" autoplay loop muted playsinline preload="auto"></video>
 
-    <!-- 📻 วิทยุตรงกลางแบบไม่ใส่กรอบ -->
-    <div class="center-radio-raw">
+    <!-- 📻 วิทยุด้านล่างฝั่งซ้ายแบบไม่ใส่กรอบ -->
+    <div class="left-bottom-radio-raw">
         <iframe src="https://radio.plathong.net/main/player/?server=radio9&port=7264" width="100%" height="200" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
     </div>
 
