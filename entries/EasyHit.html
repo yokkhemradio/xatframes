@@ -31,7 +31,7 @@
             pointer-events: none;
         }
 
-        /* 🖼️ กรอบเครื่องเล่นเพลง + รูปภาพด้านซ้ายมือ (ลดระดับลงมาที่ top: 68px หลบแถบเมนูด้านบน) */
+        /* 🖼️ กรอบเครื่องเล่นเพลง + รูปภาพ + ปุ่มลิงก์ด้านซ้ายมือ (ลดระดับลงมาที่ top: 68px หลบแถบเมนูด้านบน) */
         .left-media-container {
             position: fixed;
             top: 68px;
@@ -51,13 +51,54 @@
         /* รูปภาพอยู่ใต้ปุ่มเพลงและตัววิ่ง */
         .left-cover-img {
             width: 100%;
-            height: 125px;
+            height: 115px;
             display: block;
             border-radius: 8px;
             border: 1px solid rgba(56, 189, 248, 0.45);
             object-fit: cover;
             margin-top: 8px;
             transition: opacity 0.2s ease;
+        }
+
+        /* 🔗 แถบปุ่มลิงก์ 4 ปุ่มด้านซ้ายมือ */
+        .left-links-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 5px;
+            margin-top: 8px;
+        }
+
+        .btn-site-link {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            padding: 5px 6px;
+            font-size: 10px;
+            font-weight: 700;
+            color: #e0f2fe;
+            text-decoration: none;
+            background: rgba(15, 23, 42, 0.75);
+            border: 1px solid rgba(56, 189, 248, 0.55);
+            border-radius: 6px;
+            cursor: pointer;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            transition: background 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
+            pointer-events: auto;
+            touch-action: manipulation;
+        }
+
+        .btn-site-link:hover {
+            background: rgba(2, 132, 199, 0.75);
+            border-color: #7dd3fc;
+            color: #ffffff;
+            transform: translateY(-1px);
+        }
+
+        .btn-site-link:active {
+            transform: scale(0.97);
         }
 
         /* 📻 วิทยุ Plathong ด้านล่างซ้ายมือ ขนาด 300x200 ตามที่กำหนด */
@@ -379,7 +420,7 @@
     <!-- 🌌 วิดีโอพื้นหลัง Background -->
     <video id="bg-video" class="bg-video" src="https://ia600109.us.archive.org/29/items/ez1_20261209/ez1.mp4" autoplay loop muted playsinline preload="auto"></video>
 
-    <!-- 🎧 กล่องเครื่องเล่นเพลง 5 ปุ่ม + รูปภาพสลับตามเพลงด้านล่าง (ฝั่งซ้ายมือ) -->
+    <!-- 🎧 กล่องเครื่องเล่นเพลง 5 ปุ่ม + รูปภาพสลับตามเพลง + ปุ่มลิงก์ 4 เว็บ (ฝั่งซ้ายมือ) -->
     <div class="left-media-container" id="left-media-box">
         <div class="player-header">
             <span class="player-header-title">🎧 EasyHit ห้องเพลงฮิตฟังสบายๆ</span>
@@ -412,6 +453,14 @@
 
         <!-- 🖼️ รูปภาพสลับตามเพลงอยู่ใต้ปุ่มเพลง -->
         <img id="left-cover-img" src="https://xatimg.com/image/4fYggB8mbbn4.png" alt="EasyHit ห้องเพลงฮิตฟังสบายๆ" class="left-cover-img">
+
+        <!-- 🔗 ปุ่มลิงก์ 4 เว็บไซต์ด้านซ้ายมือ -->
+        <div class="left-links-grid" id="left-site-links">
+            <a href="https://easyhitradio.blogspot.com/" target="_blank" rel="noopener noreferrer" class="btn-site-link" title="เวบไซต์ EasyHit Radio">🌐 เวบไซต์</a>
+            <a href="https://xatimg.com/" target="_blank" rel="noopener noreferrer" class="btn-site-link" title="ฝากภาพ xatimg">🖼️ ฝากภาพ</a>
+            <a href="https://xatradio.com/gallery" target="_blank" rel="noopener noreferrer" class="btn-site-link" title="แกลเลอรี xatradio">🎨 เวบ Gallery</a>
+            <a href="https://github.com/yokkhemradio/xatframes/tree/main/entries" target="_blank" rel="noopener noreferrer" class="btn-site-link" title="xatframes entries บน GitHub">📂 xatframes</a>
+        </div>
     </div>
 
     <!-- 📻 วิทยุ Plathong ด้านล่างซ้ายมือ (300x200) -->
