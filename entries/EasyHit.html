@@ -452,7 +452,7 @@
         </div>
 
         <!-- 🖼️ รูปภาพสลับตามเพลงอยู่ใต้ปุ่มเพลง -->
-        <img id="left-cover-img" src="https://xatimg.com/image/4fYggB8mbbn4.png" alt="EasyHit ห้องเพลงฮิตฟังสบายๆ" class="left-cover-img">
+        <img id="left-cover-img" src="https://xatimg.com/image/6pMTLZqEDOrR.png" alt="EasyHit ห้องเพลงฮิตฟังสบายๆ" class="left-cover-img">
 
         <!-- 🔗 ปุ่มลิงก์ 4 เว็บไซต์ด้านซ้ายมือ -->
         <div class="left-links-grid" id="left-site-links">
@@ -559,17 +559,19 @@
             el.addEventListener('touchend', trigger, { passive: true });
         }
 
-        /* 🖼️ 6 ภาพสลับตามเพลง */
+        /* 🖼️ 8 ภาพสลับตามเพลงครบทั้ง 8 เพลง */
         const coverImages = [
-            'https://xatimg.com/image/4fYggB8mbbn4.png',
-            'https://xatimg.com/image/NjJe4GJKaM43.png',
-            'https://xatimg.com/image/yNG6oa9M4vFd.png',
-            'https://xatimg.com/image/G3dfeMSZVToj.png',
-            'https://xatimg.com/image/BV3Do6tQbPmg.png',
-            'https://xatimg.com/image/jsbrMNglydMe.png'
+            'https://xatimg.com/image/6pMTLZqEDOrR.png',
+            'https://xatimg.com/image/xOV5SGmAs0fj.png',
+            'https://xatimg.com/image/8MHLvXx6Nz7g.png',
+            'https://xatimg.com/image/kn1FrpIcJyBj.png',
+            'https://xatimg.com/image/qIfpj3ds1rm5.png',
+            'https://xatimg.com/image/8e9F5qhTYJV0.png',
+            'https://xatimg.com/image/UCrpiKY40W1t.png',
+            'https://xatimg.com/image/8rGGC9od2alS.png'
         ];
 
-        /* 📻 ระบบวิทยุที่ใช้ร่วมกันทั้งฝั่งซ้ายและฝั่งขวา + ผูกภาพทุกเพลง */
+        /* 📻 ระบบวิทยุที่ใช้ร่วมกันทั้งฝั่งซ้ายและฝั่งขวา + ผูกภาพครบ 8 เพลง */
         const tracks = [
             { title: 'สตริงใหม่ล่าสุด', url: 'https://ia600607.us.archive.org/28/items/sting-new/sting%20new.mp3', cover: coverImages[0] },
             { title: 'เพลงฮิต tiktok ติดกระแส', url: 'https://files.catbox.moe/f2ngzy.mp3', cover: coverImages[1] },
@@ -577,8 +579,8 @@
             { title: 'สตริงเพราะต่อเนื่อง', url: 'https://ia601501.us.archive.org/2/items/thaistation-v.-1/thaistation%20v.1.mp3', cover: coverImages[3] },
             { title: 'เพลงลูกทุ่งฟังสบาย', url: 'https://ia600903.us.archive.org/29/items/luk-thung-music/Luk%20Thung%20music.mp3', cover: coverImages[4] },
             { title: 'รวมฮิตเพลงใต้', url: 'https://ia601609.us.archive.org/27/items/plangtai2/plangtai2.mp3', cover: coverImages[5] },
-            { title: 'เพลงใต้ ติดกระแส', url: 'https://files.catbox.moe/k4dtxi.mp3', cover: coverImages[0] },
-            { title: 'ไลฟ์สดเพลงเพราะ', url: 'https://radio9.plathong.net/7264/;stream.mp3?type=http', cover: coverImages[1] }
+            { title: 'เพลงใต้ ติดกระแส', url: 'https://files.catbox.moe/k4dtxi.mp3', cover: coverImages[6] },
+            { title: 'ไลฟ์สดเพลงเพราะ', url: 'https://radio9.plathong.net/7264/;stream.mp3?type=http', cover: coverImages[7] }
         ];
 
         let currentIndex = 0;
