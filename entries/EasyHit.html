@@ -31,10 +31,10 @@
             pointer-events: none;
         }
 
-        /* 🖼️ กรอบเครื่องเล่นเพลง + รูปภาพ + ปุ่มลิงก์ด้านซ้ายมือ (ลดระดับลงมาที่ top: 68px หลบแถบเมนูด้านบน) */
+        /* 🖼️ กรอบเครื่องเล่นเพลง + รูปภาพ + ปุ่มลิงก์ด้านซ้ายมือ (เลื่อนชิดด้านบน top: 10px) */
         .left-media-container {
             position: fixed;
-            top: 68px;
+            top: 10px;
             left: 55px;
             width: 245px;
             background: rgba(2, 6, 23, 0.45);
@@ -113,10 +113,10 @@
             pointer-events: auto;
         }
 
-        /* 📌 กล่องเพลง (ตัวเล่นวิทยุ) ด้านบนขวา (ลดระดับลงมาที่ top: 68px เท่าฝั่งซ้าย) */
+        /* 📌 กล่องเพลง (ตัวเล่นวิทยุ) ด้านบนขวา (เลื่อนชิดด้านบน top: 10px เท่าฝั่งซ้าย) */
         .player-container {
             position: fixed;
-            top: 68px;
+            top: 10px;
             right: 10px;
             width: 245px;
             background: rgba(2, 6, 23, 0.45);
@@ -236,17 +236,17 @@
             100% { transform: translateX(-100%); }
         }
 
-        /* 📌 กรอบรายชื่อเพลง ใต้กล่องเพลงขวา (ขยับตามกล่องเพลงขวาลงมาที่ top: 228px) */
+        /* 📌 กรอบรายชื่อเพลง ใต้กล่องเพลงขวา (ขยับตามกล่องเพลงขวาขึ้นไปที่ top: 170px) */
         .playlist-container {
             position: fixed;
-            top: 228px;
+            top: 170px;
             right: 10px;
             width: 245px;
             background: rgba(2, 6, 23, 0.45);
             border: 1.5px solid rgba(56, 189, 248, 0.85);
             border-radius: 12px;
             padding: 10px 12px;
-            max-height: calc(100vh - 240px);
+            max-height: calc(100vh - 182px);
             display: flex;
             flex-direction: column;
             z-index: 2147483647;
