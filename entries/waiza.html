@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>xat.com/waiza - ขายวันแชท ราคาถูก คุ้มค่า คุ้มราคา</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:ital,wght@0,400;0,600;0,700;0,800;1,700;1,800&family=Prompt:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --neon-cyan: #00f3ff;
+      --neon-blue: #1e90ff;
+      --neon-pink: #ff1493;
+      --neon-magenta: #e600ff;
+      --neon-yellow: #ffdd00;
+      --neon-orange: #ff7b00;
+      --card-bg: rgba(6, 9, 24, 0.88);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Prompt', 'Kanit', sans-serif;
+      background-color: #03040a;
+      color: #ffffff;
+      min-height: 100vh;
+      overflow-x: auto;
+      position: relative;
+    }
+
+    /* =================================================================
+       NEON BRICK WALL & CYBERPUNK LIGHTING BACKGROUND
+       ================================================================= */
+    .cyber-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background-color: #05060f;
+      overflow: hidden;
+    }
+
+    /* Brick texture pattern */
+    .brick-wall {
+      position: absolute;
+      inset: 0;
+      background-color: #090b16;
+      background-image: 
+        linear-gradient(335deg, rgba(0, 0, 0, 0.85) 23px, transparent 23px),
+        linear-gradient(155deg, rgba(0, 0, 0, 0.85) 23px, transparent 23px),
+        linear-gradient(335deg, rgba(0, 0, 0, 0.85) 23px, transparent 23px),
+        linear-gradient(155deg, rgba(0, 0, 0, 0.85) 23px, transparent 23px);
+      background-size: 58px 32px;
+      background-position: 0px 2px, 4px 18px, 29px 18px, 34px 2px;
+      opacity: 0.92;
+    }
+
+    /* Ambient blue (left) and magenta (right) wall glow */
+    .wall-ambient {
+      position: absolute;
+      inset: 0;
+      background: 
+        radial-gradient(circle at 22% 45%, rgba(0, 132, 255, 0.42) 0%, rgba(0, 60, 180, 0.15) 35%, transparent 65%),
+        radial-gradient(circle at 78% 45%, rgba(220, 0, 255, 0.42) 0%, rgba(150, 0, 200, 0.15) 35%, transparent 65%),
+        radial-gradient(circle at 50% 45%, rgba(12, 16, 38, 0.75) 0%, rgba(3, 5, 14, 0.95) 85%);
+      mix-blend-mode: screen;
+    }
+
+    /* Perspective side walls & diagonal neon laser tubes */
+    .side-beams-left {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 28%;
+      height: 86%;
+      pointer-events: none;
+      background: linear-gradient(90deg, rgba(0, 140, 255, 0.25) 0%, transparent 100%);
+    }
+
+    .side-beams-left::before {
+      content: '';
+      position: absolute;
+      top: -10%;
+      left: 15%;
+      width: 4px;
+      height: 110%;
+      background: #fff;
+      box-shadow: 0 0 10px #00f3ff, 0 0 25px #0088ff, 0 0 45px #0055ff;
+      transform: rotate(-32deg);
+      transform-origin: top left;
+    }
+
+    .side-beams-left::after {
+      content: '';
+      position: absolute;
+      top: -5%;
+      left: 48%;
+      width: 4px;
+      height: 110%;
+      background: #fff;
+      box-shadow: 0 0 10px #e600ff, 0 0 25px #aa00ff, 0 0 45px #7700ff;
+      transform: rotate(-38deg);
+      transform-origin: top left;
+    }
+
+    .side-beams-right {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 28%;
+      height: 86%;
+      pointer-events: none;
+      background: linear-gradient(270deg, rgba(225, 0, 255, 0.25) 0%, transparent 100%);
+    }
+
+    .side-beams-right::before {
+      content: '';
+      position: absolute;
+      top: -10%;
+      right: 15%;
+      width: 4px;
+      height: 110%;
+      background: #fff;
+      box-shadow: 0 0 10px #00f3ff, 0 0 25px #0088ff, 0 0 45px #0055ff;
+      transform: rotate(32deg);
+      transform-origin: top right;
+    }
+
+    .side-beams-right::after {
+      content: '';
+      position: absolute;
+      top: -5%;
+      right: 48%;
+      width: 4px;
+      height: 110%;
+      background: #fff;
+      box-shadow: 0 0 10px #ff00dd, 0 0 25px #d400ff, 0 0 45px #9900ff;
+      transform: rotate(38deg);
+      transform-origin: top right;
+    }
+
+    /* Reflective dark cyberpunk floor at the bottom */
+    .cyber-floor {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 13%;
+      min-height: 85px;
+      background: 
+        radial-gradient(ellipse at 28% 30%, rgba(0, 170, 255, 0.45) 0%, transparent 55%),
+        radial-gradient(ellipse at 49% 40%, rgba(255, 145, 0, 0.35) 0%, transparent 45%),
+        radial-gradient(ellipse at 72% 30%, rgba(235, 0, 255, 0.45) 0%, transparent 55%),
+        linear-gradient(180deg, #04050c 0%, #090c1c 40%, #050712 100%);
+      border-top: 2px solid rgba(120, 150, 255, 0.25);
+      box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.9);
+    }
+
+    /* =================================================================
+       MAIN LAYOUT STRUCTURE (STRICT CONSTRAINTS)
+       - Top margin/padding: 100px
+       - Bottom margin/padding: 100px
+       - Left width: 250px
+       - Right width: 240px
+       - Center: Open empty space (no chat box)
+       ================================================================= */
+    .page-wrapper {
+      width: 100%;
+      min-height: 100vh;
+      padding-top: 100px;
+      padding-bottom: 100px;
+      padding-left: 16px;
+      padding-right: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+    }
+
+    .left-column {
+      width: 250px;
+      min-width: 250px;
+      max-width: 250px;
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    /* Completely open center space */
+    .center-open-space {
+      flex: 1;
+      min-width: 60px;
+      pointer-events: none;
+    }
+
+    .right-column {
+      width: 240px;
+      min-width: 240px;
+      max-width: 240px;
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    /* =================================================================
+       NEON TEXT & BORDER EFFECTS
+       ================================================================= */
+    .text-glow-cyan {
+      color: #4df7ff;
+      text-shadow: 0 0 6px rgba(0, 243, 255, 0.85), 0 0 14px rgba(0, 170, 255, 0.65);
+    }
+
+    .text-glow-pink {
+      color: #ff33a8;
+      text-shadow: 0 0 6px rgba(255, 20, 147, 0.85), 0 0 14px rgba(255, 0, 128, 0.65);
+    }
+
+    .text-glow-magenta {
+      color: #f054ff;
+      text-shadow: 0 0 6px rgba(230, 0, 255, 0.85), 0 0 14px rgba(200, 0, 255, 0.6);
+    }
+
+    .text-glow-yellow {
+      color: #ffe600;
+      text-shadow: 0 0 6px rgba(255, 221, 0, 0.85), 0 0 14px rgba(255, 165, 0, 0.65);
+    }
+
+    .text-glow-white {
+      color: #ffffff;
+      text-shadow: 0 0 5px rgba(255, 255, 255, 0.55);
+    }
+
+    /* Chamfered / Cyberpunk Neon Cards */
+    .neon-card {
+      background: var(--card-bg);
+      border-radius: 12px;
+      position: relative;
+      backdrop-filter: blur(4px);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .neon-card:hover {
+      transform: translateY(-1px);
+    }
+
+    .border-cyan-pink {
+      border: 1.8px solid #38e8ff;
+      box-shadow: 
+        0 0 8px rgba(0, 243, 255, 0.55),
+        inset 0 0 10px rgba(0, 243, 255, 0.2),
+        0 0 14px rgba(255, 20, 147, 0.35);
+    }
+
+    .border-cyan {
+      border: 1.8px solid #00f3ff;
+      box-shadow: 
+        0 0 9px rgba(0, 243, 255, 0.6),
+        inset 0 0 10px rgba(0, 243, 255, 0.22);
+    }
+
+    .border-blue-orange {
+      border: 1.8px solid #29b6ff;
+      box-shadow: 
+        0 0 9px rgba(41, 182, 255, 0.55),
+        inset 0 0 10px rgba(255, 145, 0, 0.2);
+    }
+
+    .border-blue-purple {
+      border: 1.8px solid #4da6ff;
+      box-shadow: 
+        0 0 9px rgba(77, 166, 255, 0.55),
+        inset 0 0 10px rgba(204, 0, 255, 0.22);
+    }
+
+    .border-magenta-orange {
+      border: 1.8px solid #e600ff;
+      box-shadow: 
+        0 0 9px rgba(230, 0, 255, 0.6),
+        inset 0 0 10px rgba(255, 123, 0, 0.22);
+    }
+
+    .border-purple-header {
+      border: 1.8px solid #d500f9;
+      box-shadow: 
+        0 0 10px rgba(213, 0, 249, 0.65),
+        inset 0 0 12px rgba(0, 243, 255, 0.22);
+    }
+
+    /* Hero Title Banner on Left */
+    .hero-title-box {
+      position: relative;
+      padding: 6px 6px 10px 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .hero-main-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+    }
+
+    .title-3d-cyan {
+      font-family: 'Kanit', sans-serif;
+      font-style: italic;
+      font-weight: 800;
+      font-size: 31px;
+      line-height: 0.95;
+      color: #6bf7ff;
+      -webkit-text-stroke: 1.2px #0051a8;
+      text-shadow: 
+        0 2px 0 #003b80,
+        0 4px 0 #00224d,
+        0 0 12px rgba(0, 243, 255, 0.9),
+        0 0 22px rgba(0, 140, 255, 0.7);
+      letter-spacing: -0.5px;
+    }
+
+    .title-3d-pink {
+      font-family: 'Kanit', sans-serif;
+      font-style: italic;
+      font-weight: 800;
+      font-size: 42px;
+      line-height: 0.92;
+      color: #ff47b6;
+      -webkit-text-stroke: 1.3px #8a0052;
+      text-shadow: 
+        0 2px 0 #66003d,
+        0 4px 0 #3d0024,
+        0 0 14px rgba(255, 20, 147, 0.95),
+        0 0 26px rgba(230, 0, 255, 0.75);
+      letter-spacing: -0.5px;
+    }
+
+    .hero-sub-pill {
+      margin-top: 6px;
+      width: 100%;
+      padding: 5px 8px;
+      background: rgba(5, 10, 28, 0.92);
+      border-radius: 10px;
+      border: 1.8px solid #00f3ff;
+      box-shadow: 
+        0 0 10px rgba(0, 243, 255, 0.65),
+        -3px 2px 10px rgba(255, 136, 0, 0.55),
+        inset 0 0 8px rgba(0, 243, 255, 0.25);
+      text-align: center;
+      transform: rotate(-1.5deg);
+    }
+
+    /* SVG Neon Glow Filters */
+    .svg-glow-cyan {
+      filter: drop-shadow(0 0 5px rgba(0, 243, 255, 0.9)) drop-shadow(0 0 10px rgba(0, 170, 255, 0.6));
+    }
+    .svg-glow-pink {
+      filter: drop-shadow(0 0 5px rgba(255, 20, 147, 0.9)) drop-shadow(0 0 10px rgba(255, 0, 128, 0.6));
+    }
+    .svg-glow-orange {
+      filter: drop-shadow(0 0 5px rgba(255, 153, 0, 0.95)) drop-shadow(0 0 10px rgba(255, 102, 0, 0.65));
+    }
+    .svg-glow-purple {
+      filter: drop-shadow(0 0 5px rgba(204, 51, 255, 0.9)) drop-shadow(0 0 10px rgba(153, 0, 255, 0.6));
+    }
+
+    /* =================================================================
+       RIGHT COLUMN PRICING TABLE (FITS CLEANLY IN 240px)
+       ================================================================= */
+    .pricing-table-card {
+      background: rgba(5, 8, 22, 0.9);
+      border-radius: 12px;
+      border: 1.8px solid #4deeea;
+      box-shadow: 
+        0 0 10px rgba(0, 243, 255, 0.55),
+        0 0 16px rgba(230, 0, 255, 0.4),
+        inset 0 0 12px rgba(15, 25, 65, 0.6);
+      overflow: hidden;
+      width: 100%;
+    }
+
+    .pricing-table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+      text-align: center;
+    }
+
+    .pricing-table th {
+      padding: 7px 1px;
+      font-size: 12px;
+      font-weight: 700;
+      border-bottom: 1.5px solid rgba(0, 243, 255, 0.45);
+      background: rgba(12, 18, 45, 0.75);
+      white-space: nowrap;
+    }
+
+    .pricing-table td {
+      padding: 6.5px 1px;
+      font-size: 12.5px;
+      font-weight: 700;
+      border-bottom: 1px solid rgba(0, 243, 255, 0.25);
+      white-space: nowrap;
+      letter-spacing: -0.3px;
+    }
+
+    .pricing-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Vertical glowing grid dividers */
+    .pricing-table th:not(:last-child),
+    .pricing-table td:not(:last-child) {
+      border-right: 1px solid rgba(180, 120, 255, 0.35);
+    }
+
+    .pricing-table tbody tr:hover {
+      background: rgba(0, 243, 255, 0.08);
+    }
+
+    /* Column specific widths for 240px container */
+    .col-transfer { width: 22%; }
+    .col-chat     { width: 25%; }
+    .col-days     { width: 18%; }
+    .col-combo    { width: 35%; }
+  </style>
+</head>
+<body>
+
+  <!-- Background Layer: Neon Brick Wall + Laser Beams + Reflective Floor -->
+  <div class="cyber-bg" aria-hidden="true">
+    <div class="brick-wall"></div>
+    <div class="wall-ambient"></div>
+    <div class="side-beams-left"></div>
+    <div class="side-beams-right"></div>
+    <div class="cyber-floor"></div>
+  </div>
+
+  <!-- Main 3-Section Layout: Left (250px) | Open Center | Right (240px) -->
+  <main class="page-wrapper">
+
+    <!-- ==================== LEFT SIDEBAR (250px) ==================== -->
+    <aside class="left-column">
+      
+      <!-- Top Title Banner -->
+      <div class="hero-title-box">
+        <div class="hero-main-row">
+          <!-- Speech Bubble + Orange Star -->
+          <div class="flex flex-col items-center justify-center shrink-0">
+            <svg class="w-12 h-11 svg-glow-cyan" viewBox="0 0 64 58" fill="none">
+              <path d="M12 10H52C55.3137 10 58 12.6863 58 16V38C58 41.3137 55.3137 44 52 44H24L13 52V44H12C8.68629 44 6 41.3137 6 38V16C6 12.6863 8.68629 10 12 10Z" fill="rgba(0, 160, 255, 0.25)" stroke="#4df7ff" stroke-width="3.5" stroke-linejoin="round"/>
+              <circle cx="22" cy="27" r="3" fill="#ffffff"/>
+              <circle cx="32" cy="27" r="3" fill="#ffffff"/>
+              <circle cx="42" cy="27" r="3" fill="#ffffff"/>
+            </svg>
+            <svg class="w-5 h-5 -mt-1 ml-4 svg-glow-orange" viewBox="0 0 24 24" fill="none">
+              <path d="M12 2L14.9 8.6L22 9.3L16.6 14L18.2 21L12 17.3L5.8 21L7.4 14L2 9.3L9.1 8.6L12 2Z" stroke="#ff9900" stroke-width="2.2" fill="rgba(255,153,0,0.2)"/>
+            </svg>
+          </div>
+
+          <!-- 3D Neon Text: ขายวันแชท -->
+          <div class="flex flex-col items-center leading-none select-none">
+            <span class="title-3d-cyan">ขายวัน</span>
+            <span class="title-3d-pink">แชท</span>
+          </div>
+
+          <!-- Right Cyan Star -->
+          <svg class="w-5 h-5 shrink-0 self-center mt-4 svg-glow-cyan" viewBox="0 0 24 24" fill="none">
+            <path d="M12 2L14.9 8.6L22 9.3L16.6 14L18.2 21L12 17.3L5.8 21L7.4 14L2 9.3L9.1 8.6L12 2Z" stroke="#4df7ff" stroke-width="2.2" fill="rgba(0,243,255,0.2)"/>
+          </svg>
+        </div>
+
+        <!-- Sub-banner: ราคาถูก คุ้มค่า คุ้มราคา -->
+        <div class="hero-sub-pill">
+          <span class="text-[14px] font-extrabold tracking-tight text-glow-yellow">
+            ราคาถูก คุ้มค่า คุ้มราคา
+          </span>
+        </div>
+      </div>
+
+      <!-- Card 1: ขายวันแชท ราคาถูกที่สุด -->
+      <div class="neon-card border-cyan-pink px-3 py-2.5 flex items-center gap-3">
+        <div class="w-10 h-10 shrink-0 flex items-center justify-center">
+          <svg class="w-9 h-9 svg-glow-pink" viewBox="0 0 40 40" fill="none">
+            <rect x="6" y="8" width="28" height="26" rx="4" stroke="#ff33a8" stroke-width="2.5" fill="rgba(255,20,147,0.12)"/>
+            <path d="M6 15H34" stroke="#ff33a8" stroke-width="2.5"/>
+            <path d="M13 5V10M27 5V10" stroke="#ff33a8" stroke-width="2.5" stroke-linecap="round"/>
+            <rect x="11" y="19" width="3.5" height="3.5" rx="0.8" fill="#ff66c4"/>
+            <rect x="18.25" y="19" width="3.5" height="3.5" rx="0.8" fill="#ff66c4"/>
+            <rect x="25.5" y="19" width="3.5" height="3.5" rx="0.8" fill="#ff66c4"/>
+            <rect x="11" y="25.5" width="3.5" height="3.5" rx="0.8" fill="#ff66c4"/>
+            <rect x="18.25" y="25.5" width="3.5" height="3.5" rx="0.8" fill="#ff66c4"/>
+            <rect x="25.5" y="25.5" width="3.5" height="3.5" rx="0.8" fill="#ff66c4"/>
+          </svg>
+        </div>
+        <div class="flex flex-col leading-tight">
+          <span class="text-[16px] font-bold text-glow-pink">ขายวันแชท</span>
+          <span class="text-[12.5px] font-semibold text-glow-white mt-0.5">ราคาถูกที่สุด</span>
+        </div>
+      </div>
+
+      <!-- Card 2: ปลอดภัย 100% ไม่โดนแบน ไม่เสี่ยง -->
+      <div class="neon-card border-cyan px-3 py-2.5 flex items-center gap-3">
+        <div class="w-10 h-10 shrink-0 flex items-center justify-center">
+          <svg class="w-9 h-9 svg-glow-cyan" viewBox="0 0 40 40" fill="none">
+            <path d="M20 5L32 10V19C32 26.8 26.9 33.8 20 36C13.1 33.8 8 26.8 8 19V10L20 5Z" stroke="#4df7ff" stroke-width="2.5" fill="rgba(0,243,255,0.12)" stroke-linejoin="round"/>
+            <path d="M14.5 20.5L18.2 24.2L26 16.5" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="flex flex-col leading-tight">
+          <span class="text-[16px] font-bold text-glow-cyan">ปลอดภัย 100%</span>
+          <span class="text-[12.5px] font-semibold text-glow-white mt-0.5">ไม่โดนแบน ไม่เสี่ยง</span>
+        </div>
+      </div>
+
+      <!-- Card 3: เติมไว ทันที ไม่ต้องรอนาน -->
+      <div class="neon-card border-blue-orange px-3 py-2.5 flex items-center gap-3">
+        <div class="w-10 h-10 shrink-0 flex items-center justify-center">
+          <svg class="w-9 h-9 svg-glow-orange" viewBox="0 0 40 40" fill="none">
+            <path d="M22 5L10 22H20L18 35L30 18H20L22 5Z" stroke="#ff9900" stroke-width="2.5" fill="rgba(255,153,0,0.15)" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="flex flex-col leading-tight">
+          <span class="text-[16px] font-bold text-glow-yellow">เติมไว ทันที</span>
+          <span class="text-[12.5px] font-semibold text-glow-white mt-0.5">ไม่ต้องรอนาน</span>
+        </div>
+      </div>
+
+      <!-- Card 4: คุ้มค่า คุ้มราคา บริการดี ประทับใจ -->
+      <div class="neon-card border-blue-purple px-3 py-2.5 flex items-center gap-3">
+        <div class="w-10 h-10 shrink-0 flex items-center justify-center">
+          <svg class="w-9 h-9 svg-glow-purple" viewBox="0 0 40 40" fill="none">
+            <path d="M14 18V32H9C7.9 32 7 31.1 7 30V20C7 18.9 7.9 18 9 18H14ZM14 18L19.5 8.5C20.3 7.2 22.2 7.5 22.6 9L23.2 15H30.5C32.3 15 33.6 16.7 33.2 18.4L30.6 29.4C30.2 30.9 28.9 32 27.3 32H14" stroke="#d94dff" stroke-width="2.4" fill="rgba(204,51,255,0.14)" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="flex flex-col leading-tight">
+          <span class="text-[15.5px] font-bold text-glow-pink">คุ้มค่า คุ้มราคา</span>
+          <span class="text-[12.5px] font-semibold text-glow-white mt-0.5">บริการดี ประทับใจ</span>
+        </div>
+      </div>
+
+      <!-- Card 5: บริการด้วยใจ ลูกค้าไว้ใจเราเสมอ -->
+      <div class="neon-card border-magenta-orange px-2.5 py-2.5 flex items-center justify-between gap-1.5">
+        <div class="w-8 h-8 shrink-0 flex items-center justify-center">
+          <svg class="w-8 h-8 svg-glow-orange" viewBox="0 0 36 36" fill="none">
+            <path d="M6 25L4 11L12.5 17.5L18 8L23.5 17.5L32 11L30 25H6Z" stroke="#ff9900" stroke-width="2.3" fill="rgba(255,153,0,0.16)" stroke-linejoin="round"/>
+            <path d="M6 28.5H30" stroke="#ff9900" stroke-width="2.3" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="flex flex-col items-center text-center leading-tight">
+          <span class="text-[15px] font-bold text-glow-yellow">บริการด้วยใจ</span>
+          <span class="text-[11.5px] font-semibold text-glow-white mt-0.5">ลูกค้าไว้ใจเราเสมอ</span>
+        </div>
+        <div class="w-8 h-8 shrink-0 flex items-center justify-center">
+          <svg class="w-8 h-8 svg-glow-pink" viewBox="0 0 36 36" fill="none">
+            <path d="M18 30C18 30 6 22.2 6 13.5C6 9.8 8.9 7 12.4 7C14.7 7 16.8 8.2 18 10.1C19.2 8.2 21.3 7 23.6 7C27.1 7 30 9.8 30 13.5C30 22.2 18 30 18 30Z" stroke="#ff2a9d" stroke-width="2.4" fill="rgba(255,20,147,0.18)" stroke-linejoin="round"/>
+          </svg>
+        </div>
+      </div>
+
+    </aside>
+
+    <!-- ==================== CENTER EMPTY SPACE (NO CHAT) ==================== -->
+    <div class="center-open-space" aria-hidden="true"></div>
+
+    <!-- ==================== RIGHT SIDEBAR (240px) ==================== -->
+    <aside class="right-column">
+      
+      <!-- Right Header Banner: แพ็ควันแชท มีให้เลือกหลายแพ็ค -->
+      <div class="neon-card border-purple-header px-2 py-2 flex items-center justify-between">
+        <svg class="w-5 h-5 shrink-0 svg-glow-orange" viewBox="0 0 24 24" fill="none">
+          <path d="M12 2L14.9 8.6L22 9.3L16.6 14L18.2 21L12 17.3L5.8 21L7.4 14L2 9.3L9.1 8.6L12 2Z" stroke="#ff9900" stroke-width="2.2" fill="rgba(255,153,0,0.2)"/>
+        </svg>
+        <div class="flex flex-col items-center text-center leading-tight">
+          <span class="text-[19px] font-extrabold text-glow-cyan tracking-tight">แพ็ควันแชท</span>
+          <span class="text-[12px] font-bold text-glow-yellow mt-0.5">มีให้เลือกหลายแพ็ค</span>
+        </div>
+        <svg class="w-5 h-5 shrink-0 svg-glow-orange" viewBox="0 0 24 24" fill="none">
+          <path d="M12 2L14.9 8.6L22 9.3L16.6 14L18.2 21L12 17.3L5.8 21L7.4 14L2 9.3L9.1 8.6L12 2Z" stroke="#ff9900" stroke-width="2.2" fill="rgba(255,153,0,0.2)"/>
+        </svg>
+      </div>
+
+      <!-- Pricing Table (All 6 Rows Preserved) -->
+      <div class="pricing-table-card">
+        <table class="pricing-table">
+          <thead>
+            <tr>
+              <th class="col-transfer text-glow-cyan">เงินโอน</th>
+              <th class="col-chat text-glow-pink">แชท</th>
+              <th class="col-days text-glow-yellow">วัน</th>
+              <th class="col-combo text-glow-magenta">แชท+วัน</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="text-glow-cyan">50</td>
+              <td class="text-glow-white">500</td>
+              <td class="text-glow-yellow">33</td>
+              <td class="text-glow-white">350 + 10</td>
+            </tr>
+            <tr>
+              <td class="text-glow-cyan">100</td>
+              <td class="text-glow-white">1,000</td>
+              <td class="text-glow-yellow">66</td>
+              <td class="text-glow-white">700 + 20</td>
+            </tr>
+            <tr>
+              <td class="text-glow-cyan">150</td>
+              <td class="text-glow-white">1,500</td>
+              <td class="text-glow-yellow">100</td>
+              <td class="text-glow-white">1,050 + 30</td>
+            </tr>
+            <tr>
+              <td class="text-glow-cyan">300</td>
+              <td class="text-glow-white">3,000</td>
+              <td class="text-glow-yellow">200</td>
+              <td class="text-glow-white">2,550 + 30</td>
+            </tr>
+            <tr>
+              <td class="text-glow-cyan">500</td>
+              <td class="text-glow-white">5,000</td>
+              <td class="text-glow-yellow">330</td>
+              <td class="text-glow-white">4,550 + 30</td>
+            </tr>
+            <tr>
+              <td class="text-glow-cyan">1,000</td>
+              <td class="text-glow-white">10,000</td>
+              <td class="text-glow-yellow">670</td>
+              <td class="text-glow-white">9,550 + 30</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Guarantee Card: รับประกัน ซื้อไปใช้ได้แน่นอน 100% -->
+      <div class="neon-card border-cyan px-2.5 py-2 flex items-center gap-2">
+        <div class="w-9 h-9 shrink-0 flex items-center justify-center">
+          <svg class="w-9 h-9 svg-glow-cyan" viewBox="0 0 40 40" fill="none">
+            <path d="M20 5L32 10V19C32 26.8 26.9 33.8 20 36C13.1 33.8 8 26.8 8 19V10L20 5Z" stroke="#4df7ff" stroke-width="2.5" fill="rgba(0,243,255,0.12)" stroke-linejoin="round"/>
+            <path d="M14.5 20.5L18.2 24.2L26 16.5" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="flex flex-col items-center text-center flex-1 leading-tight">
+          <span class="text-[16px] font-bold text-glow-cyan">รับประกัน</span>
+          <span class="text-[12px] font-semibold text-glow-white mt-0.5">ซื้อไปใช้ได้แน่นอน</span>
+          <span class="text-[15px] font-extrabold text-glow-white">100%</span>
+        </div>
+      </div>
+
+      <!-- Call-to-Action Card: สนใจทักเลย! ตอบไว บริการดี -->
+      <div class="neon-card border-magenta-orange px-2.5 py-2.5 flex items-center gap-2">
+        <div class="w-9 h-9 shrink-0 flex items-center justify-center">
+          <svg class="w-8 h-8 svg-glow-purple" viewBox="0 0 36 36" fill="none">
+            <path d="M4 7H8L11.5 22.5H27.5L31 11H9.5" stroke="#d94dff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="13" cy="28" r="2.2" stroke="#d94dff" stroke-width="2"/>
+            <circle cx="26" cy="28" r="2.2" stroke="#d94dff" stroke-width="2"/>
+          </svg>
+        </div>
+        <div class="flex flex-col items-center text-center flex-1 leading-tight">
+          <span class="text-[16.5px] font-extrabold text-glow-yellow">สนใจทักเลย!</span>
+          <span class="text-[12.5px] font-bold text-glow-pink mt-0.5">ตอบไว บริการดี</span>
+        </div>
+      </div>
+
+    </aside>
+
+  </main>
+
+</body>
+</html>
