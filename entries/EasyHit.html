@@ -36,39 +36,51 @@
             pointer-events: none;
         }
 
-        /* ปรับระยะห่างด้านบนประมาณ 25px และดัน z-index ให้อยู่เหนือเลเยอร์ว่าง */
+        /* ปรับระยะห่างด้านบน 60px และชิดซ้ายมากขึ้นเพื่อไม่บังปุ่มห้องแชท */
         .xat-split-wrapper {
             position: fixed;
             inset: 0;
-            z-index: 9999;
+            z-index: 50;
             width: 100%;
             height: 100%;
             display: flex;
             justify-content: space-between;
-            padding: 55px 12px 14px 12px;
+            padding: 60px 6px 12px 4px;
             pointer-events: none; /* พื้นที่ว่างตรงกลางคลิกทะลุเข้าห้องแชทได้ */
         }
 
-        /* คอลัมน์ฝั่งซ้าย และ ฝั่งขวา */
-        .side-column {
-            width: 260px;
+        /* คอลัมน์ฝั่งซ้าย (กระชับชิดขอบซ้าย ไม่ทับปุ่มไอคอนแชท) */
+        .left-column {
+            width: 215px;
             height: 100%;
             display: flex;
             flex-direction: column;
-            gap: 8px;
-            pointer-events: auto; /* เปิดให้กดปุ่มทุกปุ่มได้เต็มที่ */
+            gap: 7px;
+            pointer-events: auto;
             position: relative;
-            z-index: 10000;
+            z-index: 60;
+        }
+
+        /* คอลัมน์ฝั่งขวา */
+        .right-column {
+            width: 255px;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+            pointer-events: auto;
+            position: relative;
+            z-index: 60;
         }
 
         /* สไตล์กระจกใสโปร่งแสง */
         .glass-box {
             background: rgba(13, 28, 64, 0.48);
-            backdrop-filter: blur(18px) saturate(150%);
-            -webkit-backdrop-filter: blur(18px) saturate(150%);
+            backdrop-filter: blur(16px) saturate(150%);
+            -webkit-backdrop-filter: blur(16px) saturate(150%);
             border: 1px solid rgba(125, 211, 252, 0.35);
-            border-radius: 18px;
-            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45), inset 0 1px 1px rgba(255, 255, 255, 0.22);
+            border-radius: 16px;
+            box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45), inset 0 1px 1px rgba(255, 255, 255, 0.22);
         }
 
         .glass-card {
@@ -85,10 +97,10 @@
 
         /* ==================== แผงปุ่มควบคุมด้านบน ==================== */
         .top-control-dock {
-            padding: 8px 11px;
+            padding: 7px 9px;
             display: flex;
             flex-direction: column;
-            gap: 6px;
+            gap: 5px;
             flex-shrink: 0;
         }
 
@@ -96,12 +108,12 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 5px;
+            gap: 4px;
         }
 
         .ctrl-btn {
-            width: 32px;
-            height: 32px;
+            width: 28px;
+            height: 28px;
             border-radius: 50%;
             border: 1px solid rgba(255, 255, 255, 0.25);
             background: rgba(15, 23, 42, 0.72);
@@ -110,7 +122,7 @@
             align-items: center;
             justify-content: center;
             cursor: pointer;
-            font-size: 11px;
+            font-size: 10px;
             transition: all 0.18s ease;
         }
 
@@ -126,20 +138,19 @@
             background: rgba(251, 191, 36, 0.18);
         }
 
-        /* ปุ่ม Play / Pause วงกลมใหญ่ */
         .play-main-btn {
-            width: 40px;
-            height: 40px;
+            width: 36px;
+            height: 36px;
             border-radius: 50%;
             border: 1.5px solid rgba(255, 255, 255, 0.7);
             background: linear-gradient(135deg, #22d3ee 0%, #7dd3fc 50%, #fde68a 100%);
             color: #060d1f;
-            font-size: 15px;
+            font-size: 13px;
             display: flex;
             align-items: center;
             justify-content: center;
             cursor: pointer;
-            box-shadow: 0 0 16px rgba(0, 229, 255, 0.5);
+            box-shadow: 0 0 14px rgba(0, 229, 255, 0.5);
             transition: transform 0.15s ease;
         }
 
@@ -147,21 +158,16 @@
             transform: scale(1.08);
         }
 
-        .play-main-btn:active {
-            transform: scale(0.95);
-        }
-
-        /* แถบปรับระดับเสียง */
         .volume-bar-top {
             display: flex;
             align-items: center;
-            gap: 8px;
+            gap: 6px;
             padding: 0 2px;
         }
 
         .volume-bar-top i {
             color: #38bdf8;
-            font-size: 11px;
+            font-size: 10px;
             cursor: pointer;
         }
 
@@ -177,8 +183,8 @@
 
         .volume-bar-top input[type="range"]::-webkit-slider-thumb {
             -webkit-appearance: none;
-            width: 12px;
-            height: 12px;
+            width: 11px;
+            height: 11px;
             border-radius: 50%;
             background: #00e5ff;
             border: 2px solid #ffffff;
@@ -186,48 +192,48 @@
         }
 
         .vol-text {
-            font-size: 10px;
+            font-size: 9px;
             color: #cbd5e1;
-            width: 26px;
+            width: 24px;
             text-align: right;
         }
 
         /* ==================== กล่องฝั่งซ้าย (หน้าจอวิดีโอ + ชื่อเพลง + ปุ่มลิงก์) ==================== */
         .left-player-body {
-            padding: 10px;
+            padding: 8px;
             display: flex;
             flex-direction: column;
-            gap: 8px;
+            gap: 6px;
         }
 
         .station-header {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 6px;
+            gap: 4px;
         }
 
         .station-title-wrap {
             display: flex;
             align-items: center;
-            gap: 7px;
+            gap: 6px;
             min-width: 0;
         }
 
         .station-icon {
-            width: 28px;
-            height: 28px;
-            border-radius: 8px;
+            width: 24px;
+            height: 24px;
+            border-radius: 7px;
             background: linear-gradient(135deg, #22d3ee, #1d4ed8);
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 12px;
+            font-size: 11px;
             flex-shrink: 0;
         }
 
         .station-name {
-            font-size: 11px;
+            font-size: 10px;
             font-weight: 700;
             white-space: nowrap;
             overflow: hidden;
@@ -235,11 +241,11 @@
         }
 
         .station-sub {
-            font-size: 9px;
+            font-size: 8px;
             color: #fcd34d;
             display: flex;
             align-items: center;
-            gap: 4px;
+            gap: 3px;
         }
 
         .dot-live {
@@ -250,9 +256,9 @@
         }
 
         .badge-pill {
-            font-size: 9px;
+            font-size: 8px;
             font-weight: 700;
-            padding: 2px 6px;
+            padding: 2px 5px;
             border-radius: 99px;
             background: rgba(244, 63, 94, 0.28);
             border: 1px solid rgba(251, 113, 133, 0.5);
@@ -264,9 +270,9 @@
         .video-screen {
             width: 100%;
             aspect-ratio: 16 / 9;
-            border-radius: 12px;
+            border-radius: 10px;
             overflow: hidden;
-            background: rgba(0, 0, 0, 0.75);
+            background: rgba(0, 0, 0, 0.8);
             border: 1px solid rgba(56, 189, 248, 0.45);
             position: relative;
         }
@@ -277,22 +283,23 @@
             width: 100%;
             height: 100%;
             object-fit: cover;
-            z-index: 2;
+            z-index: 3;
             cursor: pointer;
-            transition: opacity 0.25s ease;
+            transition: opacity 0.2s ease;
         }
 
-        .video-screen img.hidden-cover {
+        .video-screen img.is-hidden {
             opacity: 0;
             pointer-events: none;
         }
 
-        #yt-api-player {
+        #yt-direct-player {
             position: absolute;
             inset: 0;
             width: 100%;
             height: 100%;
-            z-index: 1;
+            border: none;
+            z-index: 2;
         }
 
         .track-meta {
@@ -301,17 +308,17 @@
 
         .track-tag {
             display: inline-block;
-            font-size: 9px;
+            font-size: 8px;
             color: #fde68a;
             background: rgba(251, 191, 36, 0.16);
             border: 1px solid rgba(251, 191, 36, 0.35);
-            padding: 1px 8px;
+            padding: 1px 7px;
             border-radius: 99px;
-            margin-bottom: 3px;
+            margin-bottom: 2px;
         }
 
         .track-title {
-            font-size: 11px;
+            font-size: 10px;
             font-weight: 600;
             color: #ffffff;
             white-space: nowrap;
@@ -320,23 +327,23 @@
         }
 
         .track-artist {
-            font-size: 10px;
+            font-size: 9px;
             color: #7dd3fc;
         }
 
         /* ปุ่มลิงก์ 4 ปุ่มด้านล่างฝั่งซ้าย */
         .quick-links {
             margin-top: auto;
-            padding: 8px;
+            padding: 7px;
             display: grid;
             grid-template-columns: 1fr 1fr;
             gap: 5px;
         }
 
         .q-btn {
-            padding: 6px 5px;
-            border-radius: 9px;
-            font-size: 10px;
+            padding: 5px 4px;
+            border-radius: 8px;
+            font-size: 9px;
             color: #f8fafc;
             text-decoration: none;
             display: flex;
@@ -348,7 +355,7 @@
         /* ==================== กล่องฝั่งขวา (รายชื่อเพลง 8 เพลง + นาฬิกา) ==================== */
         .right-playlist-box {
             flex: 1;
-            padding: 10px;
+            padding: 9px;
             display: flex;
             flex-direction: column;
             overflow: hidden;
@@ -368,7 +375,7 @@
         }
 
         .pl-header-left h3 {
-            font-size: 12px;
+            font-size: 11px;
             font-weight: 700;
             color: #ffffff;
         }
@@ -383,34 +390,33 @@
         }
 
         .add-btn {
-            font-size: 10px;
-            padding: 4px 8px;
-            border-radius: 9px;
+            font-size: 9px;
+            padding: 3px 7px;
+            border-radius: 8px;
             border: 1px solid rgba(0, 229, 255, 0.45);
             background: linear-gradient(90deg, rgba(0, 229, 255, 0.22), rgba(251, 191, 36, 0.22));
             color: #e0f2fe;
             cursor: pointer;
             display: flex;
             align-items: center;
-            gap: 4px;
+            gap: 3px;
         }
 
         .add-btn:hover {
             filter: brightness(1.2);
         }
 
-        /* รายการเพลงเลื่อนขึ้นลงได้ */
         .playlist-scroll {
             flex: 1;
             overflow-y: auto;
             display: flex;
             flex-direction: column;
             gap: 5px;
-            padding-right: 3px;
+            padding-right: 2px;
         }
 
         .playlist-scroll::-webkit-scrollbar {
-            width: 4px;
+            width: 3px;
         }
         .playlist-scroll::-webkit-scrollbar-thumb {
             background: rgba(125, 211, 252, 0.4);
@@ -418,8 +424,8 @@
         }
 
         .track-item {
-            border-radius: 12px;
-            padding: 6px 8px;
+            border-radius: 11px;
+            padding: 5px 7px;
             display: flex;
             align-items: center;
             gap: 7px;
@@ -433,9 +439,9 @@
         }
 
         .thumb-wrap {
-            width: 34px;
-            height: 34px;
-            border-radius: 8px;
+            width: 32px;
+            height: 32px;
+            border-radius: 7px;
             overflow: hidden;
             flex-shrink: 0;
             position: relative;
@@ -454,7 +460,7 @@
         }
 
         .track-item-title {
-            font-size: 11px;
+            font-size: 10px;
             font-weight: 600;
             color: #f8fafc;
             white-space: nowrap;
@@ -471,24 +477,23 @@
         }
 
         .yt-badge {
-            font-size: 9px;
+            font-size: 8px;
             padding: 2px 5px;
-            border-radius: 6px;
+            border-radius: 5px;
             background: rgba(244, 63, 94, 0.22);
             border: 1px solid rgba(251, 113, 133, 0.4);
             color: #fecdd3;
             flex-shrink: 0;
         }
 
-        /* แถบด้านล่างสุดของฝั่งขวา (สถานะ + นาฬิกา) */
         .pl-footer {
             margin-top: 6px;
-            padding-top: 6px;
+            padding-top: 5px;
             border-top: 1px solid rgba(255, 255, 255, 0.14);
             display: flex;
             justify-content: space-between;
             align-items: center;
-            font-size: 10px;
+            font-size: 9px;
         }
 
         .status-label {
@@ -503,15 +508,15 @@
         .clock-right .time {
             font-weight: 700;
             color: #fde68a;
-            font-size: 11px;
+            font-size: 10px;
         }
 
         .clock-right .date {
             color: #cbd5e1;
-            font-size: 9px;
+            font-size: 8px;
         }
 
-        /* หน้าต่างเพิ่มเพลงเอง (Modal) */
+        /* หน้าต่างเพิ่มเพลงเอง */
         .modal-backdrop {
             position: fixed;
             inset: 0;
@@ -520,37 +525,37 @@
             display: none;
             align-items: center;
             justify-content: center;
-            z-index: 20000;
+            z-index: 99999;
             pointer-events: auto;
         }
 
         .modal-card {
-            width: 320px;
-            padding: 18px;
+            width: 310px;
+            padding: 16px;
         }
 
         .modal-card h4 {
-            font-size: 14px;
-            margin-bottom: 10px;
+            font-size: 13px;
+            margin-bottom: 8px;
             color: #7dd3fc;
         }
 
         .modal-card input {
             width: 100%;
-            padding: 8px 10px;
-            margin-bottom: 8px;
-            border-radius: 10px;
+            padding: 7px 9px;
+            margin-bottom: 7px;
+            border-radius: 9px;
             border: 1px solid rgba(125, 211, 252, 0.35);
             background: rgba(15, 23, 42, 0.75);
             color: #fff;
-            font-size: 12px;
+            font-size: 11px;
         }
 
         .modal-actions {
             display: flex;
             justify-content: flex-end;
-            gap: 8px;
-            margin-top: 6px;
+            gap: 7px;
+            margin-top: 5px;
         }
 
         .btn-save {
@@ -558,9 +563,9 @@
             color: #060d1f;
             font-weight: 700;
             border: none;
-            padding: 6px 14px;
-            border-radius: 10px;
-            font-size: 12px;
+            padding: 5px 12px;
+            border-radius: 9px;
+            font-size: 11px;
             cursor: pointer;
         }
 
@@ -568,9 +573,9 @@
             background: rgba(255, 255, 255, 0.12);
             color: #fff;
             border: none;
-            padding: 6px 12px;
-            border-radius: 10px;
-            font-size: 12px;
+            padding: 5px 10px;
+            border-radius: 9px;
+            font-size: 11px;
             cursor: pointer;
         }
     </style>
@@ -582,8 +587,8 @@
 
     <div class="xat-split-wrapper">
 
-        <!-- ==================== ฝั่งซ้าย ==================== -->
-        <div class="side-column">
+        <!-- ==================== ฝั่งซ้าย (ชิดขอบซ้าย ไม่ทับปุ่มห้องแชท) ==================== -->
+        <div class="left-column">
             <!-- 1. แผงปุ่มควบคุม -->
             <div class="glass-box top-control-dock">
                 <div class="controls-row">
@@ -628,7 +633,12 @@
                 <!-- กรอบแสดงภาพปก และ วิดีโอ YouTube -->
                 <div class="video-screen">
                     <img id="coverImage" src="https://i.ytimg.com/vi/RZskjmVKkzA/hqdefault.jpg" alt="EasyHit" onclick="playTrack()">
-                    <div id="yt-api-player"></div>
+                    <iframe id="yt-direct-player"
+                            src=""
+                            title="YouTube video player"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                            referrerpolicy="strict-origin-when-cross-origin"
+                            allowfullscreen></iframe>
                 </div>
 
                 <div class="track-meta">
@@ -656,7 +666,7 @@
         </div>
 
         <!-- ==================== ฝั่งขวา ==================== -->
-        <div class="side-column">
+        <div class="right-column">
             <!-- 1. แผงปุ่มควบคุมฝั่งขวา -->
             <div class="glass-box top-control-dock">
                 <div class="controls-row">
@@ -682,7 +692,7 @@
             <div class="glass-box right-playlist-box">
                 <div class="pl-header">
                     <div class="pl-header-left">
-                        <i class="fa-solid fa-music" style="color:#fbbf24; font-size:11px;"></i>
+                        <i class="fa-solid fa-music" style="color:#fbbf24; font-size:10px;"></i>
                         <h3>รายชื่อเพลงแนะนำ</h3>
                     </div>
                     <span class="count-pill" id="countBadge">8 เพลง</span>
@@ -720,8 +730,6 @@
         </div>
     </div>
 
-    <!-- โหลด YouTube IFrame API -->
-    <script src="https://www.youtube.com/iframe_api"></script>
     <script>
         const playlist = [
             {
@@ -788,52 +796,15 @@
         let isShuffle = false;
         let currentVolume = 80;
         let isMuted = false;
-        let ytPlayer = null;
-        let ytApiReady = false;
-        let pendingPlay = false;
 
-        function onYouTubeIframeAPIReady() {
-            ytPlayer = new YT.Player('yt-api-player', {
-                height: '100%',
-                width: '100%',
-                videoId: playlist[0].videoId,
-                playerVars: {
-                    autoplay: 0,
-                    controls: 1,
-                    rel: 0,
-                    modestbranding: 1,
-                    playsinline: 1,
-                    origin: window.location.origin
-                },
-                events: {
-                    onReady: function () {
-                        ytApiReady = true;
-                        ytPlayer.setVolume(currentVolume);
-                        if (pendingPlay) {
-                            pendingPlay = false;
-                            playTrack();
-                        }
-                    },
-                    onStateChange: onPlayerStateChange
-                }
-            });
-        }
+        const coverImg = document.getElementById('coverImage');
+        const ytIframe = document.getElementById('yt-direct-player');
 
-        function onPlayerStateChange(event) {
-            if (event.data === YT.PlayerState.PLAYING) {
-                isPlaying = true;
-                document.getElementById('coverImage').classList.add('hidden-cover');
-                updateUIState();
-            } else if (event.data === YT.PlayerState.PAUSED) {
-                isPlaying = false;
-                updateUIState();
-            } else if (event.data === YT.PlayerState.ENDED) {
-                if (isLoopAll) {
-                    nextTrack();
-                } else {
-                    stopTrack();
-                }
-            }
+        function buildEmbedUrl(song, autoPlay) {
+            const muteVal = isMuted ? 1 : 0;
+            const startParam = song.start > 0 ? `&start=${song.start}` : '';
+            const loopParam = isLoopAll ? `&loop=1&playlist=${song.videoId}` : '';
+            return `https://www.youtube.com/embed/${song.videoId}?autoplay=${autoPlay ? 1 : 0}&mute=${muteVal}&rel=0&playsinline=1${loopParam}${startParam}`;
         }
 
         function renderPlaylist() {
@@ -864,7 +835,7 @@
             currentIndex = (index + playlist.length) % playlist.length;
             const song = playlist[currentIndex];
 
-            document.getElementById('coverImage').src = `https://i.ytimg.com/vi/${song.videoId}/hqdefault.jpg`;
+            coverImg.src = `https://i.ytimg.com/vi/${song.videoId}/hqdefault.jpg`;
             document.getElementById('trackTitle').textContent = song.title;
             document.getElementById('trackArtist').textContent = song.artist;
             document.getElementById('trackTag').textContent = song.tag;
@@ -879,47 +850,27 @@
 
         function playTrack() {
             const song = playlist[currentIndex];
-            document.getElementById('coverImage').classList.add('hidden-cover');
-
-            if (ytApiReady && ytPlayer && typeof ytPlayer.loadVideoById === 'function') {
-                const currentVid = ytPlayer.getVideoData ? ytPlayer.getVideoData().video_id : '';
-                if (currentVid === song.videoId && ytPlayer.getPlayerState() === YT.PlayerState.PAUSED) {
-                    ytPlayer.playVideo();
-                } else {
-                    ytPlayer.loadVideoById({
-                        videoId: song.videoId,
-                        startSeconds: song.start || 0
-                    });
-                }
-                ytPlayer.setVolume(isMuted ? 0 : currentVolume);
-                isPlaying = true;
-                updateUIState();
-            } else {
-                pendingPlay = true;
-                document.getElementById('statusText').innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> กำลังโหลด...';
-            }
+            coverImg.classList.add('is-hidden');
+            ytIframe.src = buildEmbedUrl(song, true);
+            isPlaying = true;
+            updateUIState();
         }
 
         function pauseTrack() {
-            if (ytApiReady && ytPlayer && typeof ytPlayer.pauseVideo === 'function') {
-                ytPlayer.pauseVideo();
-            }
             isPlaying = false;
             updateUIState();
         }
 
         function stopTrack() {
-            if (ytApiReady && ytPlayer && typeof ytPlayer.stopVideo === 'function') {
-                ytPlayer.stopVideo();
-            }
-            document.getElementById('coverImage').classList.remove('hidden-cover');
+            ytIframe.src = '';
+            coverImg.classList.remove('is-hidden');
             isPlaying = false;
             updateUIState();
         }
 
         function togglePlay() {
             if (isPlaying) {
-                pauseTrack();
+                stopTrack();
             } else {
                 playTrack();
             }
@@ -952,19 +903,15 @@
             currentVolume = Number(val);
             isMuted = currentVolume === 0;
             document.getElementById('volLabel').textContent = `${currentVolume}%`;
-            if (ytApiReady && ytPlayer && typeof ytPlayer.setVolume === 'function') {
-                ytPlayer.setVolume(currentVolume);
-            }
             updateVolIcon();
         }
 
         function toggleMute() {
             isMuted = !isMuted;
-            if (ytApiReady && ytPlayer) {
-                if (isMuted) ytPlayer.mute();
-                else ytPlayer.unMute();
-            }
             updateVolIcon();
+            if (isPlaying) {
+                ytIframe.src = buildEmbedUrl(playlist[currentIndex], true);
+            }
         }
 
         function updateVolIcon() {
