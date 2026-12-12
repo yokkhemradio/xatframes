@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
     <meta charset="UTF-8">
-    <title>Request_Radio เพลงเพราะ + สนุกเกอร์ 22 ลูก</title>
+    <title>หยกเข้มเรดิโอ</title>
     <style>
         * {
             box-sizing: border-box;
@@ -31,64 +31,126 @@
             pointer-events: none;
         }
 
-        /* 📻 วิทยุ Plathong ด้านล่างซ้าย โชว์ทั้งหมดไม่ถูกตัดขอบ */
+        /* 📻 วิทยุ Plathong ด้านบนซ้ายมือ ขนาด 300x200 */
         .left-radio-raw {
             position: fixed;
-            bottom: 8px;
+            top: 10px;
             left: 20px;
-            width: 340px;
-            max-width: calc(100vw - 40px);
-            height: 185px;
+            width: 300px;
+            height: 200px;
             border: 0;
             z-index: 2147483647;
             pointer-events: auto;
         }
 
-        /* 🖼️ คอลัมน์ฝั่งซ้าย: ปรับความสูงและระดับให้เท่ากับโต๊ะสนุกเกอร์ฝั่งขวา และไม่ชนวิทยุตัวล่าง */
-        .left-column-wrapper {
+        /* 🖼️ กรอบเครื่องเล่นเพลง + รูปภาพ + ปุ่มลิงก์ด้านซ้ายมือ (ต่อท้ายใต้กล่องวิทยุ top: 220px) */
+        .left-media-container {
             position: fixed;
-            top: 72px;
-            left: 55px;
-            width: 248px;
-            height: calc(100vh - 275px);
-            min-height: 310px;
-            max-height: 410px;
-            display: flex;
-            flex-direction: column;
-            gap: 6px;
+            top: 220px;
+            left: 20px;
+            width: 245px;
+            background: rgba(2, 6, 23, 0.45);
+            border: 1.5px solid rgba(56, 189, 248, 0.75);
+            border-radius: 12px;
+            padding: 10px 12px;
             z-index: 2147483647;
+            pointer-events: auto;
+            touch-action: manipulation;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.65);
+            text-shadow: 0 1px 4px rgba(0, 0, 0, 0.95);
+        }
+
+        /* รูปภาพอยู่ใต้ปุ่มเพลงและตัววิ่ง */
+        .left-cover-img {
+            width: 100%;
+            height: 115px;
+            display: block;
+            border-radius: 8px;
+            border: 1px solid rgba(56, 189, 248, 0.45);
+            object-fit: cover;
+            margin-top: 8px;
+            transition: opacity 0.2s ease;
+        }
+
+        /* 🔗 แถบปุ่มลิงก์ 4 ปุ่มด้านซ้ายมือ */
+        .left-links-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 5px;
+            margin-top: 8px;
+        }
+
+        .btn-site-link {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            padding: 5px 6px;
+            font-size: 10px;
+            font-weight: 700;
+            color: #e0f2fe;
+            text-decoration: none;
+            background: rgba(15, 23, 42, 0.75);
+            border: 1px solid rgba(56, 189, 248, 0.55);
+            border-radius: 6px;
+            cursor: pointer;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            transition: background 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
             pointer-events: auto;
             touch-action: manipulation;
         }
 
-        /* กล่องเครื่องเล่นเพลง + รูปภาพด้านซ้าย */
-        .left-media-container {
-            width: 100%;
-            background: rgba(2, 6, 23, 0.58);
-            border: 1.5px solid rgba(56, 189, 248, 0.8);
+        .btn-site-link:hover {
+            background: rgba(2, 132, 199, 0.75);
+            border-color: #7dd3fc;
+            color: #ffffff;
+            transform: translateY(-1px);
+        }
+
+        .btn-site-link:active {
+            transform: scale(0.97);
+        }
+
+        /* 📌 กล่องเพลง (ตัวเล่นวิทยุ) ด้านบนขวา */
+        .player-container {
+            position: fixed;
+            top: 10px;
+            right: 10px;
+            width: 245px;
+            background: rgba(2, 6, 23, 0.45);
+            border: 1.5px solid rgba(56, 189, 248, 0.75);
             border-radius: 12px;
-            padding: 7px 9px;
-            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.65);
+            padding: 10px 12px;
+            z-index: 2147483647;
+            pointer-events: auto;
+            touch-action: manipulation;
             text-shadow: 0 1px 4px rgba(0, 0, 0, 0.95);
-            flex-shrink: 0;
         }
 
         .player-header {
             font-size: 11px;
             font-weight: bold;
             color: #38bdf8;
-            margin-bottom: 3px;
+            margin-bottom: 5px;
             display: flex;
             justify-content: space-between;
             align-items: center;
             gap: 4px;
         }
 
+        .player-header-title {
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
         .live-badge {
             background: rgba(239, 68, 68, 0.92);
             color: #fff;
             font-size: 9px;
-            padding: 1px 6px;
+            padding: 2px 6px;
             border-radius: 8px;
             font-weight: bold;
             flex-shrink: 0;
@@ -98,7 +160,7 @@
             font-size: 11px;
             font-weight: bold;
             color: #ffffff;
-            margin-bottom: 5px;
+            margin-bottom: 10px;
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
@@ -110,12 +172,12 @@
             align-items: center;
             justify-content: space-between;
             gap: 4px;
-            margin-bottom: 5px;
+            margin-bottom: 10px;
         }
 
         .btn-ctrl {
-            width: 31px;
-            height: 31px;
+            width: 36px;
+            height: 36px;
             border-radius: 50%;
             border: 1.5px solid rgba(255,255,255,0.4);
             cursor: pointer;
@@ -137,8 +199,8 @@
         .btn-ctrl:hover { transform: scale(1.08); }
         .btn-ctrl:active { transform: scale(0.94); }
         .btn-ctrl svg {
-            width: 13px;
-            height: 13px;
+            width: 15px;
+            height: 15px;
             fill: currentColor;
             pointer-events: none;
         }
@@ -147,9 +209,9 @@
         .marquee-box {
             width: 100%;
             overflow: hidden;
-            background: rgba(15, 23, 42, 0.68);
+            background: rgba(15, 23, 42, 0.65);
             border: 1px solid rgba(56, 189, 248, 0.6);
-            padding: 3px 8px;
+            padding: 5px 8px;
             border-radius: 20px;
             position: relative;
         }
@@ -157,7 +219,7 @@
         .marquee-text {
             display: block;
             white-space: nowrap;
-            font-size: 10px;
+            font-size: 11px;
             font-weight: bold;
             color: #fde047;
             padding-left: 100%;
@@ -174,68 +236,30 @@
             100% { transform: translateX(-100%); }
         }
 
-        /* กรอบห่อรูปภาพ + เอฟเฟกต์ละมุน */
-        .left-cover-frame {
-            position: relative;
-            width: 100%;
-            height: 64px;
-            margin-top: 5px;
-            border-radius: 8px;
-            overflow: hidden;
-            border: 1px solid rgba(186, 230, 253, 0.55);
-            box-shadow: 0 0 16px rgba(56, 189, 248, 0.25), inset 0 0 14px rgba(255, 255, 255, 0.12);
-            animation: softGlowBreath 4.5s ease-in-out infinite alternate;
-        }
-
-        .left-cover-img {
-            width: 100%;
-            height: 100%;
-            display: block;
-            object-fit: cover;
-            filter: saturate(1.08) contrast(0.98) brightness(1.03);
-            opacity: 1;
-            transform: scale(1.02);
-            transition: opacity 0.55s ease, transform 0.8s ease;
-        }
-
-        .left-cover-img.is-fading {
-            opacity: 0.15;
-            transform: scale(1.06);
-        }
-
-        .left-cover-frame::after {
-            content: "";
-            position: absolute;
-            inset: 0;
-            background: radial-gradient(circle at 25% 20%, rgba(255, 255, 255, 0.18), transparent 55%),
-                        linear-gradient(to top, rgba(2, 6, 23, 0.35), transparent 45%);
-            pointer-events: none;
-        }
-
-        @keyframes softGlowBreath {
-            0% { box-shadow: 0 0 12px rgba(56, 189, 248, 0.22), 0 4px 14px rgba(0, 0, 0, 0.45); }
-            100% { box-shadow: 0 0 22px rgba(186, 230, 253, 0.42), 0 6px 18px rgba(0, 0, 0, 0.55); }
-        }
-
-        /* 📌 กรอบรายชื่อเพลง ใต้รูปภาพฝั่งซ้าย */
+        /* 📌 กรอบรายชื่อเพลง ใต้กล่องเพลงขวา */
         .playlist-container {
-            width: 100%;
-            background: rgba(2, 6, 23, 0.58);
+            position: fixed;
+            top: 170px;
+            right: 10px;
+            width: 245px;
+            background: rgba(2, 6, 23, 0.45);
             border: 1.5px solid rgba(56, 189, 248, 0.85);
             border-radius: 12px;
-            padding: 6px 9px;
-            flex: 1;
-            min-height: 95px;
+            padding: 10px 12px;
+            max-height: calc(100vh - 182px);
             display: flex;
             flex-direction: column;
+            z-index: 2147483647;
+            pointer-events: auto;
+            touch-action: manipulation;
             overflow: hidden;
-            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.65);
             text-shadow: 0 1px 3px #000, 0 0 8px #000;
         }
 
         .playlist-content {
             position: relative;
             z-index: 2;
+            pointer-events: auto;
             display: flex;
             flex-direction: column;
             height: 100%;
@@ -243,11 +267,11 @@
         }
 
         .playlist-title {
-            font-size: 11px;
+            font-size: 12px;
             font-weight: 800;
-            margin-bottom: 4px;
+            margin-bottom: 6px;
             border-bottom: 1px solid rgba(255, 255, 255, 0.35);
-            padding-bottom: 3px;
+            padding-bottom: 5px;
             color: #7dd3fc;
             display: flex;
             justify-content: space-between;
@@ -259,11 +283,12 @@
             position: relative;
             z-index: 3;
             flex: 1;
-            min-height: 50px;
+            min-height: 95px;
+            max-height: 240px;
             overflow-y: auto;
             display: flex;
             flex-direction: column;
-            gap: 3px;
+            gap: 4px;
             padding-right: 2px;
             pointer-events: auto;
             touch-action: manipulation;
@@ -281,14 +306,16 @@
         .song-row {
             position: relative;
             z-index: 4;
-            padding: 4px 7px;
-            background: rgba(2, 6, 23, 0.58);
+            padding: 5px 8px;
+            background: rgba(2, 6, 23, 0.55);
             border: 1px solid rgba(255, 255, 255, 0.25);
             border-left: 3px solid transparent;
             border-radius: 5px;
             cursor: pointer;
             transition: 0.15s;
-            font-size: 10.5px;
+            font-size: 11px;
+            pointer-events: auto;
+            touch-action: manipulation;
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -323,16 +350,16 @@
         }
 
         .song-tag {
-            font-size: 8.5px;
+            font-size: 9px;
             font-weight: bold;
             color: #7dd3fc;
             flex-shrink: 0;
             pointer-events: none;
         }
 
-        .left-footer-widget {
-            margin-top: 4px;
-            padding-top: 4px;
+        .right-footer-widget {
+            margin-top: 7px;
+            padding-top: 7px;
             border-top: 1px solid rgba(255, 255, 255, 0.3);
             display: flex;
             justify-content: space-between;
@@ -345,7 +372,7 @@
             display: flex;
             align-items: flex-end;
             gap: 3px;
-            height: 14px;
+            height: 16px;
         }
 
         .eq-bar {
@@ -371,265 +398,137 @@
         .clock-box {
             text-align: right;
             font-size: 10px;
-            line-height: 1.2;
+            line-height: 1.3;
         }
 
         .clock-time {
             font-family: monospace;
-            font-size: 10.5px;
+            font-size: 11px;
             font-weight: bold;
             color: #ffffff;
         }
 
         .clock-date {
-            font-size: 8.5px;
+            font-size: 9px;
             font-weight: bold;
             color: #7dd3fc;
-        }
-
-        /* 🎱 โต๊ะสนุกเกอร์แนวตั้ง 22 ลูก ด้านขวามือ (ความสูงและระดับสมดุลเท่ากับฝั่งซ้าย) */
-        .snooker-right-panel {
-            position: fixed;
-            top: 72px;
-            right: 12px;
-            width: 248px;
-            height: calc(100vh - 275px);
-            min-height: 310px;
-            max-height: 410px;
-            background: rgba(2, 6, 23, 0.68);
-            border: 1.5px solid rgba(56, 189, 248, 0.8);
-            border-radius: 14px;
-            padding: 7px 9px;
-            z-index: 2147483647;
-            pointer-events: auto;
-            touch-action: none;
-            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.75);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: space-between;
-            user-select: none;
-        }
-
-        .snooker-topbar {
-            width: 100%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 4px;
-            font-size: 11px;
-            font-weight: 800;
-            color: #fde047;
-            text-shadow: 0 1px 3px #000;
-            flex-shrink: 0;
-        }
-
-        .snooker-score-badge {
-            background: rgba(16, 185, 129, 0.25);
-            border: 1px solid #34d399;
-            color: #a7f3d0;
-            padding: 1px 7px;
-            border-radius: 10px;
-            font-size: 9.5px;
-        }
-
-        .snooker-table-wrap {
-            position: relative;
-            width: 100%;
-            flex: 1;
-            min-height: 190px;
-            border-radius: 12px;
-            overflow: hidden;
-            box-shadow: inset 0 0 12px rgba(0,0,0,0.85), 0 4px 14px rgba(0,0,0,0.7);
-            border: 2px solid #92400e;
-        }
-
-        #snooker-canvas {
-            display: block;
-            width: 100%;
-            height: 100%;
-            cursor: crosshair;
-            touch-action: none;
-        }
-
-        .snooker-power-row {
-            width: 100%;
-            margin-top: 4px;
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            flex-shrink: 0;
-        }
-
-        .power-label {
-            font-size: 9.5px;
-            font-weight: bold;
-            color: #fde047;
-            white-space: nowrap;
-        }
-
-        .power-track {
-            flex: 1;
-            height: 7px;
-            background: rgba(15, 23, 42, 0.85);
-            border: 1px solid rgba(125, 211, 252, 0.45);
-            border-radius: 99px;
-            overflow: hidden;
-        }
-
-        .power-fill {
-            width: 35%;
-            height: 100%;
-            background: linear-gradient(90deg, #22c55e, #facc15, #ef4444);
-            transition: width 0.06s linear;
-        }
-
-        .power-val {
-            font-family: monospace;
-            font-size: 9.5px;
-            font-weight: bold;
-            color: #a7f3d0;
-            min-width: 30px;
-            text-align: right;
-        }
-
-        .snooker-controls {
-            width: 100%;
-            margin-top: 4px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 6px;
-            flex-shrink: 0;
-        }
-
-        .snooker-hint {
-            font-size: 9.5px;
-            color: #bae6fd;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-        }
-
-        .btn-snooker-reset {
-            background: linear-gradient(135deg, #0284c7, #0369a1);
-            color: #fff;
-            border: 1px solid rgba(186, 230, 253, 0.6);
-            border-radius: 8px;
-            padding: 2px 8px;
-            font-size: 9.5px;
-            font-weight: bold;
-            cursor: pointer;
-            flex-shrink: 0;
-            transition: transform 0.15s;
-        }
-
-        .btn-snooker-reset:hover {
-            transform: scale(1.05);
-            background: #0ea5e9;
         }
     </style>
 </head>
 <body>
 
     <!-- 🌌 วิดีโอพื้นหลัง Background -->
-    <video id="bg-video" class="bg-video" src="https://xatimg.com/image/D1np4C9cNnmd.png" autoplay loop muted playsinline preload="auto"></video>
+    <video id="bg-video" class="bg-video" src="https://ia600109.us.archive.org/29/items/ez1_20261209/ez1.mp4" autoplay loop muted playsinline preload="auto"></video>
 
-    <!-- 🎧 คอลัมน์ฝั่งซ้าย: เครื่องเล่นเพลง + รูปภาพ + รายชื่อเพลง -->
-    <div class="left-column-wrapper">
-        <div class="left-media-container" id="left-media-box">
-            <div class="player-header">
-                <span>🎧 Request_Radio</span>
-                <span class="live-badge" id="left-status-badge">LOOP</span>
-            </div>
-            <div class="track-title" id="left-current-title">🎵 Cover🔥มาลีฮวนน่า</div>
+    <!-- 📻 วิทยุ Plathong ด้านบนซ้ายมือ (300x200) -->
+    <iframe class="left-radio-raw" src="https://radio.plathong.net/main/player/?server=radio14&port=7056" width="300" height="200" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
 
-            <div class="control-panel">
-                <button type="button" class="btn-ctrl btn-nav" id="left-btn-prev" title="เพลงก่อนหน้า (Prev)">
-                    <svg viewBox="0 0 24 24"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg>
-                </button>
-                <button type="button" class="btn-ctrl btn-play" id="left-btn-play" title="เล่น (Play)">
-                    <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-                </button>
-                <button type="button" class="btn-ctrl btn-pause" id="left-btn-pause" title="พักชั่วคราว (Pause)">
-                    <svg viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
-                </button>
-                <button type="button" class="btn-ctrl btn-stop" id="left-btn-stop" title="หยุดเล่น (Stop)">
-                    <svg viewBox="0 0 24 24"><path d="M6 6h12v12H6z"/></svg>
-                </button>
-                <button type="button" class="btn-ctrl btn-nav" id="left-btn-next" title="เพลงถัดไป (Next)">
-                    <svg viewBox="0 0 24 24"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg>
-                </button>
-            </div>
+    <!-- 🎧 กล่องเครื่องเล่นเพลง 5 ปุ่ม + รูปภาพสลับตามเพลง + ปุ่มลิงก์ 4 เว็บ (ต่อท้ายด้านล่างวิทยุฝั่งซ้าย) -->
+    <div class="left-media-container" id="left-media-box">
+        <div class="player-header">
+            <span class="player-header-title">🎧 หยกเข้มเรดิโอ</span>
+            <span class="live-badge" id="left-status-badge">LOOP</span>
+        </div>
+        <div class="track-title" id="left-current-title">🎵 สตริงใหม่ล่าสุด</div>
 
-            <!-- ✨ ตัววิ่งชื่อเพลงฝั่งซ้าย -->
-            <div class="marquee-box running" id="left-marquee-box">
-                <div class="marquee-text" id="left-marquee-text">🎶 พร้อมเล่น: Cover🔥 มาลีฮวนน่า • Request_Radio 🎶</div>
-            </div>
-
-            <!-- 🖼️ รูปภาพสลับตามเพลง -->
-            <div class="left-cover-frame">
-                <img id="left-cover-img" src="https://xatimg.com/image/gpePkJ3awHBD.png" alt="Request_Radio" class="left-cover-img">
-            </div>
+        <div class="control-panel">
+            <button type="button" class="btn-ctrl btn-nav" id="left-btn-prev" title="เพลงก่อนหน้า (Prev)">
+                <svg viewBox="0 0 24 24"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg>
+            </button>
+            <button type="button" class="btn-ctrl btn-play" id="left-btn-play" title="เล่น (Play)">
+                <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+            </button>
+            <button type="button" class="btn-ctrl btn-pause" id="left-btn-pause" title="พักชั่วคราว (Pause)">
+                <svg viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+            </button>
+            <button type="button" class="btn-ctrl btn-stop" id="left-btn-stop" title="หยุดเล่น (Stop)">
+                <svg viewBox="0 0 24 24"><path d="M6 6h12v12H6z"/></svg>
+            </button>
+            <button type="button" class="btn-ctrl btn-nav" id="left-btn-next" title="เพลงถัดไป (Next)">
+                <svg viewBox="0 0 24 24"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg>
+            </button>
         </div>
 
-        <!-- 📻 กล่องรายชื่อเพลง ใต้รูปภาพฝั่งซ้าย -->
-        <div class="playlist-container" id="left-playlist">
-            <div class="playlist-content">
-                <div class="playlist-title">
-                    <span>รายชื่อเพลง</span>
-                    <span style="font-size: 9.5px;" id="song-count-label">7 เพลง</span>
-                </div>
+        <!-- ✨ ตัววิ่งชื่อเพลงฝั่งซ้าย -->
+        <div class="marquee-box running" id="left-marquee-box">
+            <div class="marquee-text" id="left-marquee-text">🎶 พร้อมเล่น: สตริงใหม่ล่าสุด • หยกเข้มเรดิโอ 🎶</div>
+        </div>
 
-                <div class="song-list" id="song-list"></div>
+        <!-- 🖼️ รูปภาพสลับตามเพลงอยู่ใต้ปุ่มเพลง -->
+        <img id="left-cover-img" src="https://xatimg.com/image/6pMTLZqEDOrR.png" alt="หยกเข้มเรดิโอ" class="left-cover-img">
 
-                <!-- 📊 EQ + นาฬิกาและวันที่ -->
-                <div class="left-footer-widget">
-                    <div class="eq-box" id="eq-box">
-                        <div class="eq-bar"></div>
-                        <div class="eq-bar"></div>
-                        <div class="eq-bar"></div>
-                        <div class="eq-bar"></div>
-                        <div class="eq-bar"></div>
-                    </div>
-                    <div class="clock-box">
-                        <div class="clock-time" id="clock-time">00:00:00</div>
-                        <div class="clock-date" id="clock-date">00/00/0000</div>
-                    </div>
-                </div>
-            </div>
+        <!-- 🔗 ปุ่มลิงก์ 4 เว็บไซต์ด้านซ้ายมือ -->
+        <div class="left-links-grid" id="left-site-links">
+            <a href="https://easyhitradio.blogspot.com/" target="_blank" rel="noopener noreferrer" class="btn-site-link" title="เวบไซต์ EasyHit Radio">🌐 เวบไซต์</a>
+            <a href="https://xatimg.com/" target="_blank" rel="noopener noreferrer" class="btn-site-link" title="ฝากภาพ xatimg">🖼️ ฝากภาพ</a>
+            <a href="https://xatradio.com/gallery" target="_blank" rel="noopener noreferrer" class="btn-site-link" title="แกลเลอรี xatradio">🎨 เวบ Gallery</a>
+            <a href="https://github.com/yokkhemradio/xatframes/tree/main/entries" target="_blank" rel="noopener noreferrer" class="btn-site-link" title="xatframes entries บน GitHub">📂 xatframes</a>
         </div>
     </div>
 
-    <!-- 📻 วิทยุ Plathong ตัวล่างซ้าย โชว์ทั้งหมด -->
-    <iframe class="left-radio-raw" src="https://radio.plathong.net/main/player/?server=radio9&port=7264" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+    <!-- 🎧 กล่องเพลง (ตัวเล่นวิทยุ) ด้านบนขวา -->
+    <div class="player-container" id="radio-player">
+        <div class="player-header">
+            <span class="player-header-title">🎧 หยกเข้มเรดิโอ</span>
+            <span class="live-badge" id="status-badge">LOOP</span>
+        </div>
+        <div class="track-title" id="current-title">🎵 สตริงใหม่ล่าสุด</div>
 
-    <!-- 🎱 โต๊ะสนุกเกอร์แนวตั้ง 22 ลูก ด้านขวามือ -->
-    <div class="snooker-right-panel" id="snooker-panel">
-        <div class="snooker-topbar">
-            <span>🎱 สนุกเกอร์ 22 ลูก</span>
-            <span class="snooker-score-badge" id="snooker-score">แต้ม: 0 | เหลือ: 21</span>
+        <div class="control-panel">
+            <button type="button" class="btn-ctrl btn-nav" id="btn-prev" title="เพลงก่อนหน้า (Prev)">
+                <svg viewBox="0 0 24 24"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg>
+            </button>
+            <button type="button" class="btn-ctrl btn-play" id="btn-play" title="เล่น (Play)">
+                <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+            </button>
+            <button type="button" class="btn-ctrl btn-pause" id="btn-pause" title="พักชั่วคราว (Pause)">
+                <svg viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+            </button>
+            <button type="button" class="btn-ctrl btn-stop" id="btn-stop" title="หยุดเล่น (Stop)">
+                <svg viewBox="0 0 24 24"><path d="M6 6h12v12H6z"/></svg>
+            </button>
+            <button type="button" class="btn-ctrl btn-nav" id="btn-next" title="เพลงถัดไป (Next)">
+                <svg viewBox="0 0 24 24"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg>
+            </button>
         </div>
-        <div class="snooker-table-wrap">
-            <canvas id="snooker-canvas" width="230" height="300"></canvas>
+
+        <!-- ✨ ตัววิ่งชื่อเพลงฝั่งขวา -->
+        <div class="marquee-box running" id="marquee-box">
+            <div class="marquee-text" id="marquee-text">🎶 พร้อมเล่น: สตริงใหม่ล่าสุด • หยกเข้มเรดิโอ 🎶</div>
         </div>
-        <div class="snooker-power-row">
-            <span class="power-label">กำลังยิง</span>
-            <div class="power-track">
-                <div class="power-fill" id="snooker-power-fill"></div>
+    </div>
+
+    <!-- 📻 กล่องรายชื่อเพลง ใต้กล่องเพลงขวา -->
+    <div class="playlist-container" id="right-playlist">
+        <div class="playlist-content">
+            <div class="playlist-title">
+                <span>รายชื่อเพลง</span>
+                <span style="font-size: 10px;" id="song-count-label">8 เพลง</span>
             </div>
-            <span class="power-val" id="snooker-power-val">35%</span>
-        </div>
-        <div class="snooker-controls">
-            <span class="snooker-hint" id="snooker-status">เล็งไปทางลูกด้านบนแล้วกด/ปล่อยยิง</span>
-            <button type="button" class="btn-snooker-reset" id="btn-snooker-reset">ตั้งลูกใหม่</button>
+
+            <div class="song-list" id="song-list"></div>
+
+            <!-- 📊 EQ + นาฬิกาและวันที่ -->
+            <div class="right-footer-widget">
+                <div class="eq-box" id="eq-box">
+                    <div class="eq-bar"></div>
+                    <div class="eq-bar"></div>
+                    <div class="eq-bar"></div>
+                    <div class="eq-bar"></div>
+                    <div class="eq-bar"></div>
+                </div>
+                <div class="clock-box">
+                    <div class="clock-time" id="clock-time">00:00:00</div>
+                    <div class="clock-date" id="clock-date">00/00/0000</div>
+                </div>
+            </div>
         </div>
     </div>
 
     <audio id="audio-player" preload="none"></audio>
 
     <script>
-        /* 🌌 วิดีโอพื้นหลังปิดเสียงวนลูป */
+        const ROOM_NAME = 'หยกเข้มเรดิโอ';
         const bgVideo = document.getElementById('bg-video');
         function keepVideoSilentLoop() {
             if (!bgVideo) return;
@@ -645,7 +544,7 @@
         }
         document.addEventListener('click', keepVideoSilentLoop, { once: true });
 
-        /* 🎯 ผูกอีเวนต์กันกดเบิ้ลใน iframe xat */
+        /* 🎯 ผูกอีเวนต์แบบกันเบิ้ลใน 350ms รองรับทั้ง click และ touch/pointer ใน iframe ของ xat */
         function bindAction(el, fn) {
             if (!el) return;
             let lastFired = 0;
@@ -660,68 +559,96 @@
             el.addEventListener('touchend', trigger, { passive: true });
         }
 
-        /* 🖼️ 7 ภาพสลับตามเพลง */
+        /* 🖼️ 8 ภาพสลับตามเพลงครบทั้ง 8 เพลง */
         const coverImages = [
-            'https://xatimg.com/image/gpePkJ3awHBD.png',
-            'https://xatimg.com/image/kgwPiLw21YvI.png',
-            'https://xatimg.com/image/Qo3yzQcpf92L.png',
-            'https://xatimg.com/image/zzjEK7uS1BJK.png',
-            'https://xatimg.com/image/LzaXly6N4ych.png',
-            'https://xatimg.com/image/s38Q9Vb2EWVj.png',
-            'https://xatimg.com/image/rAgthrWOoKqU.png'
+            'https://xatimg.com/image/6pMTLZqEDOrR.png',
+            'https://xatimg.com/image/xOV5SGmAs0fj.png',
+            'https://xatimg.com/image/8MHLvXx6Nz7g.png',
+            'https://xatimg.com/image/kn1FrpIcJyBj.png',
+            'https://xatimg.com/image/qIfpj3ds1rm5.png',
+            'https://xatimg.com/image/8e9F5qhTYJV0.png',
+            'https://xatimg.com/image/UCrpiKY40W1t.png',
+            'https://xatimg.com/image/8rGGC9od2alS.png'
         ];
 
+        /* 📻 ระบบวิทยุที่ใช้ร่วมกันทั้งฝั่งซ้ายและฝั่งขวา + ผูกภาพครบ 8 เพลง */
         const tracks = [
-            { title: 'Cover🔥มาลีฮวนน่า', url: 'https://files.catbox.moe/gmfhha.mp3', cover: coverImages[0] },
-            { title: '🔥รวมเพลงเพราะๆ - นิว พงศกร', url: 'https://ia601807.us.archive.org/9/items/newtig/newtig.mp3', cover: coverImages[1] },
-            { title: 'เพลงฮิต 🔥เพลง tiktok ', url: 'https://files.catbox.moe/f2ngzy.mp3', cover: coverImages[2] },
-            { title: '🔥สตริงเพลงเพราะ', url: 'https://ia601906.us.archive.org/3/items/radio_202607/1.radio.mp3', cover: coverImages[3] },
-            { title: '✨️รวมเพลงฮิตติดกระแส', url: 'https://ia601501.us.archive.org/2/items/thaistation-v.-1/thaistation%20v.1.mp3', cover: coverImages[4] },
-            { title: '🎵 เพลงฟังต่อเนื่อง ฟังสบายๆ ', url: 'https://files.catbox.moe/kaunbh.mp3', cover: coverImages[5] },
-            { title: '✨️เพลงใต้แนวเพราะ', url: 'https://files.catbox.moe/k4dtxi.mp3', cover: coverImages[6] }
+            { title: 'สตริงใหม่ล่าสุด', url: 'https://ia600607.us.archive.org/28/items/sting-new/sting%20new.mp3', cover: coverImages[0] },
+            { title: 'เพลงฮิต tiktok ติดกระแส', url: 'https://files.catbox.moe/f2ngzy.mp3', cover: coverImages[1] },
+            { title: 'สตริงเพราะซึ้งกินใจ', url: 'https://ia601906.us.archive.org/3/items/radio_202607/1.radio.mp3', cover: coverImages[2] },
+            { title: 'สตริงเพราะต่อเนื่อง', url: 'https://ia601501.us.archive.org/2/items/thaistation-v.-1/thaistation%20v.1.mp3', cover: coverImages[3] },
+            { title: 'เพลงลูกทุ่งฟังสบาย', url: 'https://ia600903.us.archive.org/29/items/luk-thung-music/Luk%20Thung%20music.mp3', cover: coverImages[4] },
+            { title: 'รวมฮิตเพลงใต้', url: 'https://ia601609.us.archive.org/27/items/plangtai2/plangtai2.mp3', cover: coverImages[5] },
+            { title: 'เพลงใต้ ติดกระแส', url: 'https://files.catbox.moe/k4dtxi.mp3', cover: coverImages[6] },
+            { title: 'ไลฟ์สดเพลงเพราะ', url: 'https://radio9.plathong.net/7264/;stream.mp3?type=http', cover: coverImages[7] }
         ];
 
         let currentIndex = 0;
         let isPaused = false;
         const player = document.getElementById('audio-player');
         const leftCoverImg = document.getElementById('left-cover-img');
+
+        // องค์ประกอบฝั่งขวา
+        const titleElement = document.getElementById('current-title');
+        const statusBadge = document.getElementById('status-badge');
+        const marqueeBox = document.getElementById('marquee-box');
+        const marqueeText = document.getElementById('marquee-text');
+
+        // องค์ประกอบฝั่งซ้าย
         const leftTitleElement = document.getElementById('left-current-title');
         const leftStatusBadge = document.getElementById('left-status-badge');
         const leftMarqueeBox = document.getElementById('left-marquee-box');
         const leftMarqueeText = document.getElementById('left-marquee-text');
+
         const eqBox = document.getElementById('eq-box');
         const songListEl = document.getElementById('song-list');
 
         document.getElementById('song-count-label').innerText = `${tracks.length} เพลง`;
 
-        let coverFadeTimer = null;
+        // สลับรูปภาพด้านซ้ายตามเพลง
         function syncCoverImage(index) {
             const track = tracks[index] || tracks[0];
-            if (!leftCoverImg || !track || !track.cover) return;
-            if (leftCoverImg.src === track.cover) {
-                leftCoverImg.alt = track.title;
-                return;
-            }
-            if (coverFadeTimer) clearTimeout(coverFadeTimer);
-            leftCoverImg.classList.add('is-fading');
-            coverFadeTimer = setTimeout(() => {
+            if (leftCoverImg && track && track.cover) {
                 leftCoverImg.src = track.cover;
                 leftCoverImg.alt = track.title;
-                requestAnimationFrame(() => {
-                    leftCoverImg.classList.remove('is-fading');
-                });
-            }, 220);
+            }
         }
 
-        function updatePlayerUI({ title, marquee, badgeText, badgeColor, isPlaying }) {
-            if (title !== undefined) leftTitleElement.innerText = title;
-            if (marquee !== undefined) leftMarqueeText.innerText = marquee;
-            if (badgeText !== undefined) leftStatusBadge.innerText = badgeText;
-            if (badgeColor !== undefined) leftStatusBadge.style.background = badgeColor;
-            if (isPlaying !== undefined) {
-                eqBox.classList.toggle('playing', isPlaying);
-                leftMarqueeBox.classList.toggle('running', isPlaying);
+        // อัปเดตสถานะทั้ง 2 ฝั่งให้ตรงกัน
+        function updateBothPlayersUI({ title, marquee, badgeText, badgeColor, isPlaying }) {
+            if (title !== undefined) {
+                titleElement.innerText = title;
+                leftTitleElement.innerText = title;
             }
+            if (marquee !== undefined) {
+                marqueeText.innerText = marquee;
+                leftMarqueeText.innerText = marquee;
+            }
+            if (badgeText !== undefined) {
+                statusBadge.innerText = badgeText;
+                leftStatusBadge.innerText = badgeText;
+            }
+            if (badgeColor !== undefined) {
+                statusBadge.style.background = badgeColor;
+                leftStatusBadge.style.background = badgeColor;
+            }
+            if (isPlaying !== undefined) {
+                if (isPlaying) {
+                    eqBox.classList.add('playing');
+                    marqueeBox.classList.add('running');
+                    leftMarqueeBox.classList.add('running');
+                } else {
+                    eqBox.classList.remove('playing');
+                    marqueeBox.classList.remove('running');
+                    leftMarqueeBox.classList.remove('running');
+                }
+            }
+        }
+
+        function syncMarqueeTitle(track, prefix = 'กำลังเล่น') {
+            const text = `🎶 ${prefix}: ${track.title} • ${ROOM_NAME} 🎶`;
+            marqueeText.innerText = text;
+            leftMarqueeText.innerText = text;
         }
 
         function highlightSong(index, autoScroll = false) {
@@ -731,7 +658,9 @@
             }
             if (autoScroll) {
                 const activeRow = document.getElementById('song-' + index);
-                if (activeRow) activeRow.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+                if (activeRow) {
+                    activeRow.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+                }
             }
         }
 
@@ -766,7 +695,9 @@
             lastSongClick = now;
             e.stopPropagation();
             const idx = Number(row.dataset.index);
-            if (!Number.isNaN(idx)) startPlaylist(idx);
+            if (!Number.isNaN(idx)) {
+                startPlaylist(idx);
+            }
         }
 
         songListEl.addEventListener('click', handleSongListTrigger);
@@ -775,6 +706,7 @@
         function startPlaylist(index = 0) {
             currentIndex = (index + tracks.length) % tracks.length;
             isPaused = false;
+
             syncCoverImage(currentIndex);
 
             player.pause();
@@ -783,9 +715,9 @@
             player.src = tracks[currentIndex].url;
             player.load();
 
-            updatePlayerUI({
+            updateBothPlayersUI({
                 title: `🎵 ${tracks[currentIndex].title}`,
-                marquee: `🎶 กำลังเล่น: ${tracks[currentIndex].title} • Request_Radio 🎶`,
+                marquee: `🎶 กำลังเล่น: ${tracks[currentIndex].title} • ${ROOM_NAME} 🎶`,
                 badgeText: "LOOP",
                 badgeColor: "#10b981",
                 isPlaying: true
@@ -795,7 +727,7 @@
             const p = player.play();
             if (p !== undefined) {
                 p.catch(() => {
-                    updatePlayerUI({
+                    updateBothPlayersUI({
                         badgeText: "ERR/TAP",
                         badgeColor: "#ef4444",
                         isPlaying: false
@@ -804,8 +736,13 @@
             }
         }
 
-        function handlePrev() { startPlaylist(currentIndex - 1); }
-        function handleNext() { startPlaylist(currentIndex + 1); }
+        function handlePrev() {
+            startPlaylist(currentIndex - 1);
+        }
+
+        function handleNext() {
+            startPlaylist(currentIndex + 1);
+        }
 
         function handlePlay() {
             syncCoverImage(currentIndex);
@@ -813,15 +750,19 @@
                 isPaused = false;
                 player.muted = false;
                 player.volume = 1;
-                updatePlayerUI({
+                updateBothPlayersUI({
                     title: `🎵 ${tracks[currentIndex].title}`,
-                    marquee: `🎶 กำลังเล่น: ${tracks[currentIndex].title} • Request_Radio 🎶`,
+                    marquee: `🎶 กำลังเล่น: ${tracks[currentIndex].title} • ${ROOM_NAME} 🎶`,
                     badgeText: "LOOP",
                     badgeColor: "#10b981",
                     isPlaying: true
                 });
                 player.play().catch(() => {
-                    updatePlayerUI({ badgeText: "ERR/TAP", badgeColor: "#ef4444", isPlaying: false });
+                    updateBothPlayersUI({
+                        badgeText: "ERR/TAP",
+                        badgeColor: "#ef4444",
+                        isPlaying: false
+                    });
                 });
             } else {
                 startPlaylist(currentIndex);
@@ -831,9 +772,9 @@
         function handlePause() {
             player.pause();
             isPaused = true;
-            updatePlayerUI({
+            updateBothPlayersUI({
                 title: `พัก: ${tracks[currentIndex].title}`,
-                marquee: `🎶 พักชั่วคราว: ${tracks[currentIndex].title} • Request_Radio 🎶`,
+                marquee: `🎶 พักชั่วคราว: ${tracks[currentIndex].title} • ${ROOM_NAME} 🎶`,
                 badgeText: "PAUSED",
                 badgeColor: "#f59e0b",
                 isPlaying: false
@@ -850,9 +791,9 @@
             isPaused = false;
             currentIndex = 0;
             syncCoverImage(0);
-            updatePlayerUI({
+            updateBothPlayersUI({
                 title: "หยุดเล่นเพลงแล้ว",
-                marquee: "🎶 หยุดเล่นเพลงแล้ว • Request_Radio 🎶",
+                marquee: `🎶 หยุดเล่นเพลงแล้ว • ${ROOM_NAME} 🎶`,
                 badgeText: "STOPPED",
                 badgeColor: "#ef4444",
                 isPlaying: false
@@ -862,15 +803,30 @@
 
         player.addEventListener('error', () => {
             if (player.getAttribute('src')) {
-                updatePlayerUI({ badgeText: "LINK ERR", badgeColor: "#ef4444", isPlaying: false });
+                updateBothPlayersUI({
+                    badgeText: "LINK ERR",
+                    badgeColor: "#ef4444",
+                    isPlaying: false
+                });
             }
         });
-        player.addEventListener('ended', () => { startPlaylist(currentIndex + 1); });
+
+        player.addEventListener('ended', () => {
+            startPlaylist(currentIndex + 1);
+        });
 
         renderSongList();
         syncCoverImage(0);
-        leftMarqueeText.innerText = `🎶 พร้อมเล่น: ${tracks[0].title} • Request_Radio 🎶`;
+        syncMarqueeTitle(tracks[0], 'พร้อมเล่น');
 
+        // ผูกปุ่มควบคุมฝั่งขวา
+        bindAction(document.getElementById('btn-prev'), handlePrev);
+        bindAction(document.getElementById('btn-next'), handleNext);
+        bindAction(document.getElementById('btn-play'), handlePlay);
+        bindAction(document.getElementById('btn-pause'), handlePause);
+        bindAction(document.getElementById('btn-stop'), handleStop);
+
+        // ผูกปุ่มควบคุมฝั่งซ้าย (ใช้ฟังก์ชันเดียวกับฝั่งขวาทั้งหมด)
         bindAction(document.getElementById('left-btn-prev'), handlePrev);
         bindAction(document.getElementById('left-btn-next'), handleNext);
         bindAction(document.getElementById('left-btn-play'), handlePlay);
@@ -891,432 +847,6 @@
         }
         setInterval(updateClock, 1000);
         updateClock();
-
-        /* =========================================================
-           🎱 ระบบเกมสนุกเกอร์แนวตั้ง 22 ลูก ด้านขวามือ
-           - เล็งไปทางจุดที่ชี้/ลาก (ชี้ขึ้นบนที่มีลูกได้ตรงทิศทาง)
-           - มีตัวเล็ง + เกจกำลังยิง (Power Gauge)
-           ========================================================= */
-        (function initSnooker22() {
-            const canvas = document.getElementById('snooker-canvas');
-            const ctx = canvas.getContext('2d');
-            const scoreEl = document.getElementById('snooker-score');
-            const statusEl = document.getElementById('snooker-status');
-            const resetBtn = document.getElementById('btn-snooker-reset');
-            const powerFillEl = document.getElementById('snooker-power-fill');
-            const powerValEl = document.getElementById('snooker-power-val');
-
-            const W = canvas.width;
-            const H = canvas.height;
-            const RAIL = 11;
-            const R = 4.6;
-            const POCKET_R = 10;
-
-            const pockets = [
-                { x: RAIL + 2, y: RAIL + 2 },
-                { x: W - RAIL - 2, y: RAIL + 2 },
-                { x: RAIL + 1, y: H / 2 },
-                { x: W - RAIL - 1, y: H / 2 },
-                { x: RAIL + 2, y: H - RAIL - 2 },
-                { x: W - RAIL - 2, y: H - RAIL - 2 }
-            ];
-
-            let balls = [];
-            let score = 0;
-            let isAiming = false;
-            let pointerX = W / 2;
-            let pointerY = 95; // เริ่มต้นเล็งขึ้นด้านบนที่มีลูกแดง
-            let currentPowerRatio = 0.45; // 0.15 - 1.00
-            let chargeDir = 1;
-
-            function makeBall(id, type, color, highlight, points, x, y) {
-                return { id, type, color, highlight, points, x, y, vx: 0, vy: 0, pocketed: false, spotX: x, spotY: y };
-            }
-
-            function setupRack() {
-                balls = [];
-                score = 0;
-                currentPowerRatio = 0.45;
-                chargeDir = 1;
-                pointerX = W / 2;
-                pointerY = 95;
-
-                const cx = W / 2;
-                const baulkY = H - 56;
-                const dRadius = 22;
-
-                balls.push(makeBall('cue', 'cue', '#ffffff', '#e2e8f0', 0, cx, baulkY + 10));
-                balls.push(makeBall('yellow', 'color', '#facc15', '#fef08a', 2, cx + dRadius, baulkY));
-                balls.push(makeBall('brown', 'color', '#92400e', '#d97706', 4, cx, baulkY));
-                balls.push(makeBall('green', 'color', '#16a34a', '#86efac', 3, cx - dRadius, baulkY));
-                balls.push(makeBall('blue', 'color', '#2563eb', '#93c5fd', 5, cx, H / 2));
-
-                const pinkY = 98;
-                balls.push(makeBall('pink', 'color', '#f472b6', '#fbcfe8', 6, cx, pinkY));
-
-                const startRedY = pinkY - (R * 2 + 2);
-                const rowStepY = R * 1.72;
-                const colStepX = R * 2.04;
-                let redCount = 0;
-                for (let row = 0; row < 5; row++) {
-                    const countInRow = row + 1;
-                    const y = startRedY - row * rowStepY;
-                    const startX = cx - ((countInRow - 1) * colStepX) / 2;
-                    for (let col = 0; col < countInRow; col++) {
-                        redCount++;
-                        balls.push(makeBall('red_' + redCount, 'red', '#dc2626', '#fca5a5', 1, startX + col * colStepX, y));
-                    }
-                }
-
-                balls.push(makeBall('black', 'color', '#111827', '#6b7280', 7, cx, 28));
-
-                updateScoreUI();
-                updatePowerUI(currentPowerRatio);
-                statusEl.innerText = 'เล็งไปทางลูกด้านบนแล้วกด/ปล่อยยิง';
-            }
-
-            function getCueBall() { return balls[0]; }
-            function redsRemaining() { return balls.filter(b => b.type === 'red' && !b.pocketed).length; }
-            function totalTargetsRemaining() { return balls.filter(b => b.type !== 'cue' && !b.pocketed).length; }
-
-            function updateScoreUI() {
-                scoreEl.innerText = `แต้ม: ${score} | เหลือ: ${totalTargetsRemaining()}`;
-            }
-
-            function updatePowerUI(ratio) {
-                const pct = Math.round(ratio * 100);
-                powerFillEl.style.width = `${pct}%`;
-                powerValEl.innerText = `${pct}%`;
-            }
-
-            function allStopped() {
-                return balls.every(b => b.pocketed || (Math.abs(b.vx) < 0.03 && Math.abs(b.vy) < 0.03));
-            }
-
-            function getCanvasPos(e) {
-                const rect = canvas.getBoundingClientRect();
-                const clientX = e.touches ? e.touches[0].clientX : e.clientX;
-                const clientY = e.touches ? e.touches[0].clientY : e.clientY;
-                return {
-                    x: (clientX - rect.left) * (W / rect.width),
-                    y: (clientY - rect.top) * (H / rect.height)
-                };
-            }
-
-            // เล็งตรงไปทางตำแหน่งที่ชี้/ลาก (หากชี้ใกล้ลูกขาวเกินไปให้ชี้ขึ้นด้านบนตามค่าเริ่มต้น)
-            function getAimInfo(cue) {
-                let dx = pointerX - cue.x;
-                let dy = pointerY - cue.y;
-                const dist = Math.hypot(dx, dy);
-                if (dist < 4) {
-                    dx = 0;
-                    dy = -1;
-                }
-                const angle = Math.atan2(dy, dx);
-                // คำนวณแรงจากระยะห่างระหว่างลูกขาวกับจุดเล็ง ผสมกับเกจกำลังยิง
-                const distRatio = Math.min(Math.max(dist / 130, 0.2), 1.0);
-                const powerRatio = isAiming ? Math.max(currentPowerRatio, distRatio * 0.65) : currentPowerRatio;
-                return { angle, powerRatio: Math.min(powerRatio, 1.0) };
-            }
-
-            function onPointerDown(e) {
-                e.stopPropagation();
-                if (!allStopped()) return;
-                const cue = getCueBall();
-                if (!cue || cue.pocketed) return;
-                const pos = getCanvasPos(e);
-                pointerX = pos.x;
-                pointerY = pos.y;
-                isAiming = true;
-                currentPowerRatio = 0.25;
-                chargeDir = 1;
-                statusEl.innerText = 'กำลังชาร์จกำลังยิง... ปล่อยเพื่อยิง';
-            }
-
-            function onPointerMove(e) {
-                if (!allStopped()) return;
-                const pos = getCanvasPos(e);
-                pointerX = pos.x;
-                pointerY = pos.y;
-                if (isAiming) {
-                    e.stopPropagation();
-                }
-            }
-
-            function onPointerUp(e) {
-                if (!isAiming) return;
-                e.stopPropagation();
-                isAiming = false;
-                const cue = getCueBall();
-                if (!cue || cue.pocketed) return;
-
-                const aim = getAimInfo(cue);
-                const speed = 2.5 + aim.powerRatio * 12.5;
-                cue.vx = Math.cos(aim.angle) * speed;
-                cue.vy = Math.sin(aim.angle) * speed;
-                statusEl.innerText = `ยิงด้วยกำลัง ${Math.round(aim.powerRatio * 100)}%`;
-            }
-
-            canvas.addEventListener('mousedown', onPointerDown);
-            window.addEventListener('mousemove', onPointerMove);
-            window.addEventListener('mouseup', onPointerUp);
-
-            canvas.addEventListener('touchstart', (e) => { e.preventDefault(); onPointerDown(e); }, { passive: false });
-            canvas.addEventListener('touchmove', (e) => { e.preventDefault(); onPointerMove(e); }, { passive: false });
-            canvas.addEventListener('touchend', (e) => { e.preventDefault(); onPointerUp(e); }, { passive: false });
-
-            bindAction(resetBtn, setupRack);
-
-            function updatePhysics() {
-                // ชาร์จ/แกว่งกำลังยิงตอนกดค้างเล็ง
-                if (isAiming && allStopped()) {
-                    currentPowerRatio += chargeDir * 0.022;
-                    if (currentPowerRatio >= 1.0) {
-                        currentPowerRatio = 1.0;
-                        chargeDir = -1;
-                    } else if (currentPowerRatio <= 0.15) {
-                        currentPowerRatio = 0.15;
-                        chargeDir = 1;
-                    }
-                    updatePowerUI(currentPowerRatio);
-                }
-
-                const subSteps = 3;
-                for (let step = 0; step < subSteps; step++) {
-                    for (let i = 0; i < balls.length; i++) {
-                        const b = balls[i];
-                        if (b.pocketed) continue;
-
-                        b.x += b.vx / subSteps;
-                        b.y += b.vy / subSteps;
-
-                        if (b.x - R < RAIL) {
-                            b.x = RAIL + R;
-                            b.vx = -b.vx * 0.86;
-                        } else if (b.x + R > W - RAIL) {
-                            b.x = W - RAIL - R;
-                            b.vx = -b.vx * 0.86;
-                        }
-
-                        if (b.y - R < RAIL) {
-                            b.y = RAIL + R;
-                            b.vy = -b.vy * 0.86;
-                        } else if (b.y + R > H - RAIL) {
-                            b.y = H - RAIL - R;
-                            b.vy = -b.vy * 0.86;
-                        }
-
-                        for (let p = 0; p < pockets.length; p++) {
-                            const pk = pockets[p];
-                            if (Math.hypot(b.x - pk.x, b.y - pk.y) < POCKET_R) {
-                                b.vx = 0;
-                                b.vy = 0;
-                                if (b.type === 'cue') {
-                                    b.x = W / 2;
-                                    b.y = H - 46;
-                                    score = Math.max(0, score - 4);
-                                    statusEl.innerText = 'ฟาวล์! ลูกขาวลงหลุม (-4)';
-                                } else {
-                                    score += b.points;
-                                    if (b.type === 'color' && redsRemaining() > 0) {
-                                        b.x = b.spotX;
-                                        b.y = b.spotY;
-                                        statusEl.innerText = `ลงหลุม +${b.points} แต้ม (ตั้งลูกสีคืนจุด)`;
-                                    } else {
-                                        b.pocketed = true;
-                                        statusEl.innerText = `เยี่ยม! ลงหลุม +${b.points} แต้ม`;
-                                    }
-                                }
-                                updateScoreUI();
-                                break;
-                            }
-                        }
-                    }
-
-                    for (let i = 0; i < balls.length; i++) {
-                        for (let j = i + 1; j < balls.length; j++) {
-                            const b1 = balls[i];
-                            const b2 = balls[j];
-                            if (b1.pocketed || b2.pocketed) continue;
-
-                            const dx = b2.x - b1.x;
-                            const dy = b2.y - b1.y;
-                            const dist = Math.hypot(dx, dy);
-                            const minDist = R * 2;
-
-                            if (dist > 0 && dist < minDist) {
-                                const nx = dx / dist;
-                                const ny = dy / dist;
-                                const overlap = (minDist - dist) / 2;
-                                b1.x -= nx * overlap;
-                                b1.y -= ny * overlap;
-                                b2.x += nx * overlap;
-                                b2.y += ny * overlap;
-
-                                const dvx = b2.vx - b1.vx;
-                                const dvy = b2.vy - b1.vy;
-                                const velAlongNormal = dvx * nx + dvy * ny;
-
-                                if (velAlongNormal < 0) {
-                                    const restitution = 0.93;
-                                    const impulse = -(1 + restitution) * velAlongNormal / 2;
-                                    b1.vx -= impulse * nx;
-                                    b1.vy -= impulse * ny;
-                                    b2.vx += impulse * nx;
-                                    b2.vy += impulse * ny;
-                                }
-                            }
-                        }
-                    }
-                }
-
-                let moving = false;
-                for (let i = 0; i < balls.length; i++) {
-                    const b = balls[i];
-                    if (b.pocketed) continue;
-                    b.vx *= 0.985;
-                    b.vy *= 0.985;
-                    if (Math.abs(b.vx) < 0.03) b.vx = 0;
-                    if (Math.abs(b.vy) < 0.03) b.vy = 0;
-                    if (b.vx !== 0 || b.vy !== 0) moving = true;
-                }
-
-                if (!moving && !isAiming && totalTargetsRemaining() === 0) {
-                    statusEl.innerText = `เคลียร์โต๊ะ! รวม ${score} แต้ม`;
-                }
-            }
-
-            function drawAimSystem(cue) {
-                const { angle, powerRatio } = getAimInfo(cue);
-                const aimLen = 36 + powerRatio * 85;
-                const tipX = cue.x + Math.cos(angle) * aimLen;
-                const tipY = cue.y + Math.sin(angle) * aimLen;
-
-                ctx.save();
-
-                // 1. เส้นเล็งไปทางเป้าหมาย (ชี้ขึ้นด้านบนตามจุดเล็ง)
-                ctx.beginPath();
-                ctx.setLineDash([5, 4]);
-                ctx.strokeStyle = '#fde047';
-                ctx.lineWidth = 1.8;
-                ctx.moveTo(cue.x, cue.y);
-                ctx.lineTo(tipX, tipY);
-                ctx.stroke();
-                ctx.setLineDash([]);
-
-                // 2. หัวลูกศรชี้ปลายทาง
-                const headLen = 9;
-                const headAngle = Math.PI / 6;
-                ctx.beginPath();
-                ctx.moveTo(tipX, tipY);
-                ctx.lineTo(
-                    tipX - headLen * Math.cos(angle - headAngle),
-                    tipY - headLen * Math.sin(angle - headAngle)
-                );
-                ctx.moveTo(tipX, tipY);
-                ctx.lineTo(
-                    tipX - headLen * Math.cos(angle + headAngle),
-                    tipY - headLen * Math.sin(angle + headAngle)
-                );
-                ctx.strokeStyle = '#fef08a';
-                ctx.lineWidth = 2.2;
-                ctx.stroke();
-
-                // 3. วงกลมตัวเล็ง + เกจกำลังยิงรอบตัวเล็ง
-                ctx.beginPath();
-                ctx.arc(tipX, tipY, 5.5, 0, Math.PI * 2);
-                ctx.strokeStyle = '#38bdf8';
-                ctx.lineWidth = 1.5;
-                ctx.stroke();
-
-                ctx.beginPath();
-                ctx.arc(tipX, tipY, 8.5, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * powerRatio);
-                ctx.strokeStyle = powerRatio > 0.75 ? '#ef4444' : '#22c55e';
-                ctx.lineWidth = 2.2;
-                ctx.stroke();
-
-                // 4. ไม้คิวด้านหลังลูกขาว ถอยตามกำลังยิง
-                const pullBack = powerRatio * 24;
-                const stickStart = R + 4 + pullBack;
-                const stickEnd = stickStart + 58;
-                ctx.beginPath();
-                ctx.moveTo(cue.x - Math.cos(angle) * stickStart, cue.y - Math.sin(angle) * stickStart);
-                ctx.lineTo(cue.x - Math.cos(angle) * stickEnd, cue.y - Math.sin(angle) * stickEnd);
-                ctx.strokeStyle = '#f59e0b';
-                ctx.lineWidth = 3;
-                ctx.lineCap = 'round';
-                ctx.stroke();
-
-                ctx.restore();
-            }
-
-            function drawTable() {
-                ctx.fillStyle = '#5c2d16';
-                ctx.fillRect(0, 0, W, H);
-
-                const grad = ctx.createRadialGradient(W / 2, H / 2, 16, W / 2, H / 2, 190);
-                grad.addColorStop(0, '#15803d');
-                grad.addColorStop(1, '#064e3b');
-                ctx.fillStyle = grad;
-                ctx.fillRect(RAIL, RAIL, W - RAIL * 2, H - RAIL * 2);
-
-                const baulkY = H - 56;
-                ctx.strokeStyle = 'rgba(255, 255, 255, 0.35)';
-                ctx.lineWidth = 1;
-                ctx.beginPath();
-                ctx.moveTo(RAIL, baulkY);
-                ctx.lineTo(W - RAIL, baulkY);
-                ctx.stroke();
-
-                ctx.beginPath();
-                ctx.arc(W / 2, baulkY, 22, 0, Math.PI, false);
-                ctx.stroke();
-
-                pockets.forEach(pk => {
-                    ctx.beginPath();
-                    ctx.arc(pk.x, pk.y, POCKET_R, 0, Math.PI * 2);
-                    ctx.fillStyle = '#090d16';
-                    ctx.fill();
-                    ctx.lineWidth = 1.4;
-                    ctx.strokeStyle = '#d97706';
-                    ctx.stroke();
-                });
-
-                const cue = getCueBall();
-                if (cue && !cue.pocketed && (isAiming || allStopped())) {
-                    drawAimSystem(cue);
-                }
-
-                balls.forEach(b => {
-                    if (b.pocketed) return;
-                    ctx.save();
-                    ctx.beginPath();
-                    ctx.arc(b.x + 1.1, b.y + 1.4, R, 0, Math.PI * 2);
-                    ctx.fillStyle = 'rgba(0, 0, 0, 0.45)';
-                    ctx.fill();
-
-                    const ballGrad = ctx.createRadialGradient(b.x - R * 0.35, b.y - R * 0.35, 1, b.x, b.y, R);
-                    ballGrad.addColorStop(0, b.highlight);
-                    ballGrad.addColorStop(0.45, b.color);
-                    ballGrad.addColorStop(1, '#020617');
-
-                    ctx.beginPath();
-                    ctx.arc(b.x, b.y, R, 0, Math.PI * 2);
-                    ctx.fillStyle = ballGrad;
-                    ctx.fill();
-                    ctx.restore();
-                });
-            }
-
-            function loop() {
-                updatePhysics();
-                drawTable();
-                requestAnimationFrame(loop);
-            }
-
-            setupRack();
-            loop();
-        })();
     </script>
 </body>
 </html>
