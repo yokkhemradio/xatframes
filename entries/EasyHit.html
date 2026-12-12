@@ -36,7 +36,7 @@
             pointer-events: none;
         }
 
-        /* ระยะห่าง 85px พอดีใต้แถบเมนูบนของ xat และดัน z-index ให้อยู่เหนือเลเยอร์ว่างของ xat */
+        /* ปรับระยะห่างด้านบนประมาณ 25px และดัน z-index ให้อยู่เหนือเลเยอร์ว่าง */
         .xat-split-wrapper {
             position: fixed;
             inset: 0;
@@ -45,7 +45,7 @@
             height: 100%;
             display: flex;
             justify-content: space-between;
-            padding: 85px 12px 14px 12px;
+            padding: 25px 12px 14px 12px;
             pointer-events: none; /* พื้นที่ว่างตรงกลางคลิกทะลุเข้าห้องแชทได้ */
         }
 
@@ -260,7 +260,7 @@
             flex-shrink: 0;
         }
 
-        /* กรอบวิดีโอ YouTube / ปกอัลบั้ม (ให้ YT Player โหลดรอไว้ตลอด ไม่ใช้ display:none) */
+        /* กรอบวิดีโอ YouTube / ปกอัลบั้ม */
         .video-screen {
             width: 100%;
             aspect-ratio: 16 / 9;
