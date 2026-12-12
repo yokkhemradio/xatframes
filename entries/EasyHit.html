@@ -36,7 +36,7 @@
             pointer-events: none;
         }
 
-        /* โครงสร้างแยกซ้าย-ขวา เว้นพื้นที่ตรงกลางให้ห้องแชท xat */
+        /* เลื่อนลงมาจากขอบบน 88px เพื่อหลบแถบเมนูด้านบนของ xat ให้กดปุ่มได้ทั้งหมด */
         .xat-split-wrapper {
             position: relative;
             z-index: 10;
@@ -44,69 +44,70 @@
             height: 100%;
             display: flex;
             justify-content: space-between;
-            padding: 12px 14px 16px 14px;
+            padding: 88px 14px 14px 14px;
             pointer-events: none; /* คลิกทะลุพื้นที่ว่างตรงกลางเข้าแชทได้ */
         }
 
         /* คอลัมน์ฝั่งซ้าย และ ฝั่งขวา */
         .side-column {
-            width: 270px;
+            width: 265px;
             height: 100%;
             display: flex;
             flex-direction: column;
-            gap: 10px;
+            gap: 8px;
             pointer-events: auto; /* เปิดให้กดปุ่มต่างๆ ได้เต็มที่ */
         }
 
-        /* สไตล์กระจกใสโปร่งแสงตามภาพตัวอย่าง */
+        /* สไตล์กระจกใสโปร่งแสง */
         .glass-box {
-            background: rgba(13, 28, 64, 0.42);
+            background: rgba(13, 28, 64, 0.45);
             backdrop-filter: blur(18px) saturate(150%);
             -webkit-backdrop-filter: blur(18px) saturate(150%);
             border: 1px solid rgba(125, 211, 252, 0.32);
-            border-radius: 20px;
-            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45), inset 0 1px 1px rgba(255, 255, 255, 0.22);
+            border-radius: 18px;
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45), inset 0 1px 1px rgba(255, 255, 255, 0.22);
         }
 
         .glass-card {
-            background: rgba(10, 22, 52, 0.42);
+            background: rgba(10, 22, 52, 0.45);
             border: 1px solid rgba(255, 255, 255, 0.14);
             transition: all 0.2s ease;
         }
 
         .glass-card:hover {
-            background: rgba(14, 165, 233, 0.24);
+            background: rgba(14, 165, 233, 0.26);
             border-color: rgba(125, 211, 252, 0.55);
             transform: translateY(-1px);
         }
 
-        /* ==================== แผงปุ่มควบคุมด้านบนสุด (กดง่าย) ==================== */
+        /* ==================== แผงปุ่มควบคุมด้านบน (เลื่อนลงมาพ้นแถบ xat แล้ว) ==================== */
         .top-control-dock {
-            padding: 10px 12px;
+            padding: 8px 11px;
             display: flex;
             flex-direction: column;
-            gap: 8px;
+            gap: 6px;
+            flex-shrink: 0;
         }
 
         .controls-row {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 6px;
+            gap: 5px;
         }
 
         .ctrl-btn {
-            width: 34px;
-            height: 34px;
+            width: 32px;
+            height: 32px;
             border-radius: 50%;
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            background: rgba(15, 23, 42, 0.65);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            background: rgba(15, 23, 42, 0.68);
             color: #e2e8f0;
             display: flex;
             align-items: center;
             justify-content: center;
             cursor: pointer;
-            font-size: 12px;
+            font-size: 11px;
             transition: all 0.18s ease;
         }
 
@@ -119,23 +120,23 @@
         .ctrl-btn.active-mode {
             color: #fbbf24;
             border-color: rgba(251, 191, 36, 0.65);
-            background: rgba(251, 191, 36, 0.15);
+            background: rgba(251, 191, 36, 0.16);
         }
 
-        /* ปุ่ม Play / Pause วงกลมใหญ่ตรงกลางด้านบน */
+        /* ปุ่ม Play / Pause วงกลมใหญ่ */
         .play-main-btn {
-            width: 44px;
-            height: 44px;
+            width: 40px;
+            height: 40px;
             border-radius: 50%;
-            border: 1.5px solid rgba(255, 255, 255, 0.6);
+            border: 1.5px solid rgba(255, 255, 255, 0.65);
             background: linear-gradient(135deg, #22d3ee 0%, #7dd3fc 50%, #fde68a 100%);
             color: #060d1f;
-            font-size: 16px;
+            font-size: 15px;
             display: flex;
             align-items: center;
             justify-content: center;
             cursor: pointer;
-            box-shadow: 0 0 18px rgba(0, 229, 255, 0.45);
+            box-shadow: 0 0 16px rgba(0, 229, 255, 0.45);
             transition: transform 0.15s ease;
         }
 
@@ -147,17 +148,17 @@
             transform: scale(0.95);
         }
 
-        /* แถบปรับระดับเสียงด้านบน */
+        /* แถบปรับระดับเสียง */
         .volume-bar-top {
             display: flex;
             align-items: center;
             gap: 8px;
-            padding: 0 4px;
+            padding: 0 2px;
         }
 
         .volume-bar-top i {
             color: #38bdf8;
-            font-size: 12px;
+            font-size: 11px;
             cursor: pointer;
         }
 
@@ -165,7 +166,7 @@
             flex: 1;
             -webkit-appearance: none;
             appearance: none;
-            height: 5px;
+            height: 4px;
             border-radius: 99px;
             background: rgba(255, 255, 255, 0.25);
             cursor: pointer;
@@ -173,8 +174,8 @@
 
         .volume-bar-top input[type="range"]::-webkit-slider-thumb {
             -webkit-appearance: none;
-            width: 13px;
-            height: 13px;
+            width: 12px;
+            height: 12px;
             border-radius: 50%;
             background: #00e5ff;
             border: 2px solid #ffffff;
@@ -184,16 +185,16 @@
         .vol-text {
             font-size: 10px;
             color: #cbd5e1;
-            width: 28px;
+            width: 26px;
             text-align: right;
         }
 
         /* ==================== กล่องฝั่งซ้าย (หน้าจอวิดีโอ + ชื่อเพลง + ปุ่มลิงก์) ==================== */
         .left-player-body {
-            padding: 12px;
+            padding: 10px;
             display: flex;
             flex-direction: column;
-            gap: 10px;
+            gap: 8px;
         }
 
         .station-header {
@@ -206,24 +207,24 @@
         .station-title-wrap {
             display: flex;
             align-items: center;
-            gap: 8px;
+            gap: 7px;
             min-width: 0;
         }
 
         .station-icon {
-            width: 32px;
-            height: 32px;
-            border-radius: 10px;
+            width: 28px;
+            height: 28px;
+            border-radius: 8px;
             background: linear-gradient(135deg, #22d3ee, #1d4ed8);
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 14px;
+            font-size: 12px;
             flex-shrink: 0;
         }
 
         .station-name {
-            font-size: 12px;
+            font-size: 11px;
             font-weight: 700;
             white-space: nowrap;
             overflow: hidden;
@@ -231,7 +232,7 @@
         }
 
         .station-sub {
-            font-size: 10px;
+            font-size: 9px;
             color: #fcd34d;
             display: flex;
             align-items: center;
@@ -239,8 +240,8 @@
         }
 
         .dot-live {
-            width: 6px;
-            height: 6px;
+            width: 5px;
+            height: 5px;
             border-radius: 50%;
             background: #34d399;
         }
@@ -248,7 +249,7 @@
         .badge-pill {
             font-size: 9px;
             font-weight: 700;
-            padding: 2px 7px;
+            padding: 2px 6px;
             border-radius: 99px;
             background: rgba(244, 63, 94, 0.25);
             border: 1px solid rgba(251, 113, 133, 0.45);
@@ -260,7 +261,7 @@
         .video-screen {
             width: 100%;
             aspect-ratio: 16 / 9;
-            border-radius: 14px;
+            border-radius: 12px;
             overflow: hidden;
             background: rgba(0, 0, 0, 0.65);
             border: 1px solid rgba(56, 189, 248, 0.4);
@@ -286,17 +287,17 @@
 
         .track-tag {
             display: inline-block;
-            font-size: 10px;
+            font-size: 9px;
             color: #fde68a;
             background: rgba(251, 191, 36, 0.16);
             border: 1px solid rgba(251, 191, 36, 0.35);
-            padding: 1px 10px;
+            padding: 1px 8px;
             border-radius: 99px;
-            margin-bottom: 4px;
+            margin-bottom: 3px;
         }
 
         .track-title {
-            font-size: 12px;
+            font-size: 11px;
             font-weight: 600;
             color: #ffffff;
             white-space: nowrap;
@@ -305,35 +306,35 @@
         }
 
         .track-artist {
-            font-size: 11px;
+            font-size: 10px;
             color: #7dd3fc;
         }
 
         /* ปุ่มลิงก์ 4 ปุ่มด้านล่างฝั่งซ้าย */
         .quick-links {
             margin-top: auto;
-            padding: 10px;
+            padding: 8px;
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 6px;
+            gap: 5px;
         }
 
         .q-btn {
-            padding: 7px 6px;
-            border-radius: 10px;
-            font-size: 11px;
+            padding: 6px 5px;
+            border-radius: 9px;
+            font-size: 10px;
             color: #f8fafc;
             text-decoration: none;
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 5px;
+            gap: 4px;
         }
 
         /* ==================== กล่องฝั่งขวา (รายชื่อเพลง 8 เพลง + นาฬิกา) ==================== */
         .right-playlist-box {
             flex: 1;
-            padding: 12px;
+            padding: 10px;
             display: flex;
             flex-direction: column;
             overflow: hidden;
@@ -343,24 +344,24 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
-            margin-bottom: 8px;
+            margin-bottom: 6px;
         }
 
         .pl-header-left {
             display: flex;
             align-items: center;
-            gap: 6px;
+            gap: 5px;
         }
 
         .pl-header-left h3 {
-            font-size: 13px;
+            font-size: 12px;
             font-weight: 700;
             color: #ffffff;
         }
 
         .count-pill {
-            font-size: 10px;
-            padding: 1px 7px;
+            font-size: 9px;
+            padding: 1px 6px;
             border-radius: 99px;
             background: rgba(0, 229, 255, 0.2);
             color: #7dd3fc;
@@ -369,8 +370,8 @@
 
         .add-btn {
             font-size: 10px;
-            padding: 4px 9px;
-            border-radius: 10px;
+            padding: 4px 8px;
+            border-radius: 9px;
             border: 1px solid rgba(0, 229, 255, 0.45);
             background: linear-gradient(90deg, rgba(0, 229, 255, 0.22), rgba(251, 191, 36, 0.22));
             color: #e0f2fe;
@@ -390,7 +391,7 @@
             overflow-y: auto;
             display: flex;
             flex-direction: column;
-            gap: 7px;
+            gap: 5px;
             padding-right: 3px;
         }
 
@@ -403,24 +404,24 @@
         }
 
         .track-item {
-            border-radius: 14px;
-            padding: 7px 9px;
+            border-radius: 12px;
+            padding: 6px 8px;
             display: flex;
             align-items: center;
-            gap: 8px;
+            gap: 7px;
             cursor: pointer;
         }
 
         .track-item.active {
             background: linear-gradient(90deg, rgba(0, 229, 255, 0.28) 0%, rgba(251, 191, 36, 0.18) 100%);
             border-color: #00e5ff;
-            box-shadow: 0 0 14px rgba(0, 229, 255, 0.25);
+            box-shadow: 0 0 12px rgba(0, 229, 255, 0.25);
         }
 
         .thumb-wrap {
-            width: 38px;
-            height: 38px;
-            border-radius: 10px;
+            width: 34px;
+            height: 34px;
+            border-radius: 8px;
             overflow: hidden;
             flex-shrink: 0;
             position: relative;
@@ -448,7 +449,7 @@
         }
 
         .track-item-sub {
-            font-size: 10px;
+            font-size: 9px;
             color: #94a3b8;
             white-space: nowrap;
             overflow: hidden;
@@ -457,7 +458,7 @@
 
         .yt-badge {
             font-size: 9px;
-            padding: 2px 6px;
+            padding: 2px 5px;
             border-radius: 6px;
             background: rgba(244, 63, 94, 0.22);
             border: 1px solid rgba(251, 113, 133, 0.4);
@@ -467,8 +468,8 @@
 
         /* แถบด้านล่างสุดของฝั่งขวา (สถานะ + นาฬิกา) */
         .pl-footer {
-            margin-top: 8px;
-            padding-top: 7px;
+            margin-top: 6px;
+            padding-top: 6px;
             border-top: 1px solid rgba(255, 255, 255, 0.14);
             display: flex;
             justify-content: space-between;
@@ -482,7 +483,7 @@
 
         .clock-right {
             text-align: right;
-            line-height: 1.2;
+            line-height: 1.15;
         }
 
         .clock-right .time {
@@ -569,7 +570,7 @@
 
         <!-- ==================== ฝั่งซ้าย ==================== -->
         <div class="side-column">
-            <!-- 1. แผงปุ่มควบคุมด้านบนสุด (กดได้ง่าย) -->
+            <!-- 1. แผงปุ่มควบคุม (เลื่อนลงมาพ้นแถบ xat ด้านบนแล้ว) -->
             <div class="glass-box top-control-dock">
                 <div class="controls-row">
                     <button class="ctrl-btn" id="btnShuffle" onclick="toggleShuffle()" title="สุ่มเพลง">
@@ -642,7 +643,7 @@
 
         <!-- ==================== ฝั่งขวา ==================== -->
         <div class="side-column">
-            <!-- 1. แผงปุ่มควบคุมด้านบนสุดฝั่งขวา (กดง่ายเช่นกัน) -->
+            <!-- 1. แผงปุ่มควบคุมฝั่งขวา (เลื่อนลงมาพ้นแถบเมนู xat ด้านบนแล้ว) -->
             <div class="glass-box top-control-dock">
                 <div class="controls-row">
                     <button class="ctrl-btn" onclick="prevTrack()" title="เพลงก่อนหน้า">
@@ -667,7 +668,7 @@
             <div class="glass-box right-playlist-box">
                 <div class="pl-header">
                     <div class="pl-header-left">
-                        <i class="fa-solid fa-music" style="color:#fbbf24; font-size:12px;"></i>
+                        <i class="fa-solid fa-music" style="color:#fbbf24; font-size:11px;"></i>
                         <h3>รายชื่อเพลงแนะนำ</h3>
                     </div>
                     <span class="count-pill" id="countBadge">8 เพลง</span>
@@ -705,7 +706,7 @@
         </div>
     </div>
 
-    <!-- โหลด YouTube IFrame API เพื่อป้องกัน Error 153 และควบคุมเสียง/เล่นหยุดได้จริง -->
+    <!-- โหลด YouTube IFrame API -->
     <script src="https://www.youtube.com/iframe_api"></script>
     <script>
         const playlist = [
@@ -776,7 +777,6 @@
         let ytPlayer = null;
         let ytApiReady = false;
 
-        // สร้าง YouTube Player ผ่าน API อย่างเป็นทางการ (แก้ Error 153)
         function onYouTubeIframeAPIReady() {
             ytApiReady = true;
             ytPlayer = new YT.Player('yt-api-player', {
@@ -969,7 +969,6 @@
             renderPlaylist();
         }
 
-        // ระบบเพิ่มเพลงเอง
         function openModal() {
             document.getElementById('addModal').style.display = 'flex';
         }
@@ -1006,7 +1005,6 @@
             selectTrack(playlist.length - 1, true);
         }
 
-        // นาฬิกาเรียลไทม์
         function updateClock() {
             const now = new Date();
             const hh = String(now.getHours()).padStart(2, '0');
