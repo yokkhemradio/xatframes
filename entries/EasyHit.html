@@ -36,29 +36,28 @@
             pointer-events: none;
         }
 
-        /* ด้านบนห่าง 60px และเพิ่ม padding-left เพื่อขยับฝั่งซ้ายเข้ามาใกล้ห้องแชท */
+        /* ด้านบนห่าง 60px และเลื่อนฝั่งซ้ายเข้ามาใกล้ห้องแชท (พ้นแถบไอคอนซ้ายสุด ไม่บังปุ่มห้องแชท) */
         .xat-split-wrapper {
             position: fixed;
             inset: 0;
-            z-index: 50;
+            z-index: 60;
             width: 100%;
             height: 100%;
             display: flex;
             justify-content: space-between;
             padding: 60px 8px 12px 72px;
-            pointer-events: none; /* พื้นที่ว่างตรงกลางคลิกทะลุเข้าห้องแชทได้ */
+            pointer-events: none;
         }
 
-        /* คอลัมน์ฝั่งซ้าย */
+        /* คอลัมน์ฝั่งซ้าย (จัดตามภาพ 77.jpg) */
         .left-column {
-            width: 225px;
+            width: 224px;
             height: 100%;
             display: flex;
             flex-direction: column;
-            gap: 7px;
             pointer-events: auto;
             position: relative;
-            z-index: 60;
+            z-index: 70;
         }
 
         /* คอลัมน์ฝั่งขวา */
@@ -70,171 +69,88 @@
             gap: 7px;
             pointer-events: auto;
             position: relative;
-            z-index: 60;
+            z-index: 70;
         }
 
-        /* สไตล์กระจกใสโปร่งแสง */
-        .glass-box {
-            background: rgba(13, 28, 64, 0.48);
-            backdrop-filter: blur(16px) saturate(150%);
-            -webkit-backdrop-filter: blur(16px) saturate(150%);
-            border: 1px solid rgba(125, 211, 252, 0.35);
-            border-radius: 16px;
-            box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45), inset 0 1px 1px rgba(255, 255, 255, 0.22);
+        .glass-panel {
+            background: rgba(13, 28, 64, 0.44);
+            backdrop-filter: blur(20px) saturate(155%);
+            -webkit-backdrop-filter: blur(20px) saturate(155%);
+            border: 1px solid rgba(125, 211, 252, 0.32);
+            box-shadow:
+                0 18px 42px rgba(0, 0, 0, 0.48),
+                inset 0 1px 1px rgba(255, 255, 255, 0.22);
         }
 
         .glass-card {
-            background: rgba(10, 22, 52, 0.48);
-            border: 1px solid rgba(255, 255, 255, 0.15);
+            background: rgba(10, 22, 52, 0.42);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.14);
             transition: all 0.2s ease;
         }
 
         .glass-card:hover {
-            background: rgba(14, 165, 233, 0.28);
-            border-color: rgba(125, 211, 252, 0.6);
-            transform: translateY(-1px);
+            background: rgba(14, 165, 233, 0.22);
+            border-color: rgba(125, 211, 252, 0.5);
         }
 
-        /* ==================== แผงปุ่มควบคุมด้านบน ==================== */
-        .top-control-dock {
-            padding: 7px 9px;
+        .active-track {
+            background: linear-gradient(90deg, rgba(0, 229, 255, 0.24) 0%, rgba(251, 191, 36, 0.15) 100%);
+            border-color: rgba(0, 229, 255, 0.72);
+            box-shadow: 0 0 14px rgba(0, 229, 255, 0.22);
+        }
+
+        /* ==================== ฝั่งซ้ายตามแบบภาพ 77.jpg ==================== */
+        .left-main-card {
+            border-radius: 18px;
+            padding: 10px;
             display: flex;
             flex-direction: column;
-            gap: 5px;
-            flex-shrink: 0;
+            gap: 8px;
+            height: 100%;
+            overflow-y: auto;
         }
 
-        .controls-row {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 4px;
+        .left-main-card::-webkit-scrollbar {
+            width: 3px;
         }
-
-        .ctrl-btn {
-            width: 28px;
-            height: 28px;
-            border-radius: 50%;
-            border: 1px solid rgba(255, 255, 255, 0.25);
-            background: rgba(15, 23, 42, 0.72);
-            color: #e2e8f0;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            font-size: 10px;
-            transition: all 0.18s ease;
-        }
-
-        .ctrl-btn:hover {
-            color: #00e5ff;
-            border-color: #00e5ff;
-            transform: scale(1.08);
-        }
-
-        .ctrl-btn.active-mode {
-            color: #fbbf24;
-            border-color: rgba(251, 191, 36, 0.7);
-            background: rgba(251, 191, 36, 0.18);
-        }
-
-        .play-main-btn {
-            width: 36px;
-            height: 36px;
-            border-radius: 50%;
-            border: 1.5px solid rgba(255, 255, 255, 0.7);
-            background: linear-gradient(135deg, #22d3ee 0%, #7dd3fc 50%, #fde68a 100%);
-            color: #060d1f;
-            font-size: 13px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            box-shadow: 0 0 14px rgba(0, 229, 255, 0.5);
-            transition: transform 0.15s ease;
-        }
-
-        .play-main-btn:hover {
-            transform: scale(1.08);
-        }
-
-        .volume-bar-top {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            padding: 0 2px;
-        }
-
-        .volume-bar-top i {
-            color: #38bdf8;
-            font-size: 10px;
-            cursor: pointer;
-        }
-
-        .volume-bar-top input[type="range"] {
-            flex: 1;
-            -webkit-appearance: none;
-            appearance: none;
-            height: 4px;
+        .left-main-card::-webkit-scrollbar-thumb {
+            background: rgba(125, 211, 252, 0.35);
             border-radius: 99px;
-            background: rgba(255, 255, 255, 0.25);
-            cursor: pointer;
         }
 
-        .volume-bar-top input[type="range"]::-webkit-slider-thumb {
-            -webkit-appearance: none;
-            width: 11px;
-            height: 11px;
-            border-radius: 50%;
-            background: #00e5ff;
-            border: 2px solid #ffffff;
-            box-shadow: 0 0 8px #00e5ff;
-        }
-
-        .vol-text {
-            font-size: 9px;
-            color: #cbd5e1;
-            width: 24px;
-            text-align: right;
-        }
-
-        /* ==================== กล่องฝั่งซ้าย (หน้าจอวิดีโอ + ชื่อเพลง + ปุ่มลิงก์) ==================== */
-        .left-player-body {
-            padding: 8px;
+        .station-top {
             display: flex;
-            flex-direction: column;
-            gap: 6px;
-        }
-
-        .station-header {
-            display: flex;
-            align-items: center;
+            align-items: flex-start;
             justify-content: space-between;
-            gap: 4px;
+            gap: 5px;
         }
 
-        .station-title-wrap {
+        .station-left {
             display: flex;
             align-items: center;
             gap: 6px;
             min-width: 0;
         }
 
-        .station-icon {
-            width: 24px;
-            height: 24px;
-            border-radius: 7px;
+        .station-avatar {
+            width: 26px;
+            height: 26px;
+            border-radius: 9px;
             background: linear-gradient(135deg, #22d3ee, #1d4ed8);
             display: flex;
             align-items: center;
             justify-content: center;
             font-size: 11px;
             flex-shrink: 0;
+            border: 1px solid rgba(255, 255, 255, 0.25);
         }
 
-        .station-name {
+        .station-title {
             font-size: 10px;
             font-weight: 700;
+            color: #ffffff;
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
@@ -246,38 +162,58 @@
             display: flex;
             align-items: center;
             gap: 3px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
         }
 
-        .dot-live {
+        .live-dot {
             width: 5px;
             height: 5px;
             border-radius: 50%;
             background: #34d399;
-        }
-
-        .badge-pill {
-            font-size: 8px;
-            font-weight: 700;
-            padding: 2px 5px;
-            border-radius: 99px;
-            background: rgba(244, 63, 94, 0.28);
-            border: 1px solid rgba(251, 113, 133, 0.5);
-            color: #fecdd3;
             flex-shrink: 0;
         }
 
-        /* กรอบวิดีโอ YouTube / ปกอัลบั้ม */
-        .video-screen {
+        .top-badges {
+            display: flex;
+            align-items: center;
+            gap: 3px;
+            flex-shrink: 0;
+        }
+
+        .badge-onair {
+            font-size: 7.5px;
+            font-weight: 700;
+            padding: 2px 5px;
+            border-radius: 999px;
+            background: rgba(244, 63, 94, 0.25);
+            color: #fecdd3;
+            border: 1px solid rgba(251, 113, 133, 0.45);
+        }
+
+        .badge-loop {
+            font-size: 7.5px;
+            font-weight: 700;
+            padding: 2px 5px;
+            border-radius: 999px;
+            background: rgba(34, 211, 238, 0.2);
+            color: #a5f3fc;
+            border: 1px solid rgba(103, 232, 249, 0.4);
+        }
+
+        /* กรอบจอวิดีโอ / ปกด้านซ้าย */
+        .media-stage {
             width: 100%;
-            aspect-ratio: 16 / 9;
-            border-radius: 10px;
+            aspect-ratio: 16 / 10;
+            border-radius: 12px;
             overflow: hidden;
-            background: rgba(0, 0, 0, 0.8);
-            border: 1px solid rgba(56, 189, 248, 0.45);
+            background: rgba(2, 6, 23, 0.88);
+            border: 1px solid rgba(251, 113, 133, 0.35);
             position: relative;
         }
 
-        .video-screen img {
+        .cover-overlay {
             position: absolute;
             inset: 0;
             width: 100%;
@@ -285,15 +221,15 @@
             object-fit: cover;
             z-index: 3;
             cursor: pointer;
-            transition: opacity 0.2s ease;
+            transition: opacity 0.22s ease;
         }
 
-        .video-screen img.is-hidden {
+        .cover-overlay.is-hidden {
             opacity: 0;
             pointer-events: none;
         }
 
-        #yt-direct-player {
+        #yt-frame {
             position: absolute;
             inset: 0;
             width: 100%;
@@ -302,99 +238,225 @@
             z-index: 2;
         }
 
-        .track-meta {
-            text-align: center;
-        }
-
-        .track-tag {
-            display: inline-block;
+        .yt-ext-link {
+            position: absolute;
+            right: 6px;
+            bottom: 6px;
+            z-index: 4;
             font-size: 8px;
-            color: #fde68a;
-            background: rgba(251, 191, 36, 0.16);
-            border: 1px solid rgba(251, 191, 36, 0.35);
-            padding: 1px 7px;
-            border-radius: 99px;
-            margin-bottom: 2px;
+            padding: 2px 6px;
+            border-radius: 6px;
+            background: rgba(15, 23, 42, 0.82);
+            color: #e2e8f0;
+            text-decoration: none;
+            border: 1px solid rgba(255, 255, 255, 0.22);
         }
 
-        .track-title {
-            font-size: 10px;
+        .yt-ext-link:hover {
+            color: #00e5ff;
+            border-color: #00e5ff;
+        }
+
+        /* ข้อมูลเพลงตรงกลางตามภาพ 77.jpg */
+        .song-meta-center {
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 3px;
+        }
+
+        .vol-pill {
+            font-size: 8.5px;
             font-weight: 600;
+            color: #fde68a;
+            background: rgba(251, 191, 36, 0.14);
+            border: 1px solid rgba(251, 191, 36, 0.35);
+            padding: 1px 8px;
+            border-radius: 999px;
+        }
+
+        .song-main-title {
+            width: 100%;
+            font-size: 10.5px;
+            font-weight: 700;
             color: #ffffff;
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
         }
 
-        .track-artist {
+        .song-sub-artist {
+            width: 100%;
             font-size: 9px;
             color: #7dd3fc;
-        }
-
-        /* ปุ่มลิงก์ 4 ปุ่มด้านล่างฝั่งซ้าย */
-        .quick-links {
-            margin-top: auto;
-            padding: 7px;
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 5px;
-        }
-
-        .q-btn {
-            padding: 5px 4px;
-            border-radius: 8px;
-            font-size: 9px;
-            color: #f8fafc;
-            text-decoration: none;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 4px;
-        }
-
-        /* ==================== กล่องฝั่งขวา (รายชื่อเพลง 8 เพลง + นาฬิกา) ==================== */
-        .right-playlist-box {
-            flex: 1;
-            padding: 9px;
-            display: flex;
-            flex-direction: column;
+            white-space: nowrap;
             overflow: hidden;
+            text-overflow: ellipsis;
         }
 
-        .pl-header {
+        /* แถบคำแนะนำตรงกลางตามภาพ 77.jpg */
+        .tip-banner {
+            width: 100%;
+            padding: 5px 6px;
+            border-radius: 9px;
+            background: rgba(244, 63, 94, 0.16);
+            border: 1px solid rgba(251, 113, 133, 0.35);
+            font-size: 8px;
+            color: #fecdd3;
+            text-align: center;
+            line-height: 1.35;
+        }
+
+        /* แถบปุ่มควบคุมด้านล่างฝั่งซ้ายตามภาพ 77.jpg */
+        .left-transport-row {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            margin-bottom: 6px;
+            gap: 3px;
+            padding-top: 2px;
         }
 
-        .pl-header-left {
+        .icon-btn {
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            background: rgba(15, 23, 42, 0.65);
+            color: #e2e8f0;
             display: flex;
             align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 9.5px;
+            transition: all 0.15s ease;
+        }
+
+        .icon-btn:hover {
+            color: #00e5ff;
+            border-color: #00e5ff;
+        }
+
+        .icon-btn.is-active {
+            color: #00e5ff;
+            border-color: rgba(0, 229, 255, 0.65);
+            background: rgba(0, 229, 255, 0.16);
+        }
+
+        .center-play-btn {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            border: 1.5px solid rgba(255, 255, 255, 0.65);
+            background: linear-gradient(135deg, #22d3ee 0%, #7dd3fc 55%, #fde68a 100%);
+            color: #060d1f;
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 0 14px rgba(0, 229, 255, 0.45);
+        }
+
+        /* แถบเสียงและปุ่มโหมดกรอบแชทด้านล่างสุด */
+        .left-bottom-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
             gap: 5px;
+            padding-top: 2px;
         }
 
-        .pl-header-left h3 {
-            font-size: 11px;
-            font-weight: 700;
-            color: #ffffff;
+        .vol-wrap {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            flex: 1;
+            min-width: 0;
         }
 
-        .count-pill {
+        .vol-wrap i {
+            font-size: 9.5px;
+            color: #38bdf8;
+            cursor: pointer;
+        }
+
+        input[type="range"] {
+            -webkit-appearance: none;
+            appearance: none;
+            background: transparent;
+            cursor: pointer;
+        }
+
+        input[type="range"]::-webkit-slider-runnable-track {
+            height: 4px;
+            border-radius: 999px;
+            background: rgba(226, 232, 240, 0.25);
+        }
+
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #00e5ff;
+            border: 1.5px solid #ffffff;
+            margin-top: -3px;
+            box-shadow: 0 0 8px #00e5ff;
+        }
+
+        .vol-num {
+            font-size: 8.5px;
+            color: #cbd5e1;
+            font-family: monospace;
+        }
+
+        .chat-mode-btn {
+            font-size: 8px;
+            padding: 3px 6px;
+            border-radius: 8px;
+            border: 1px solid rgba(251, 191, 36, 0.35);
+            background: rgba(15, 23, 42, 0.65);
+            color: #fde68a;
+            cursor: pointer;
+            white-space: nowrap;
+            display: flex;
+            align-items: center;
+            gap: 3px;
+        }
+
+        /* ==================== ฝั่งขวา ==================== */
+        .right-top-dock {
+            padding: 7px 9px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 4px;
+            flex-shrink: 0;
+        }
+
+        .right-play-btn {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            border: 1.5px solid rgba(255, 255, 255, 0.65);
+            background: linear-gradient(135deg, #22d3ee 0%, #7dd3fc 55%, #fde68a 100%);
+            color: #060d1f;
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        .add-track-btn {
             font-size: 9px;
-            padding: 1px 6px;
-            border-radius: 99px;
-            background: rgba(0, 229, 255, 0.2);
-            color: #7dd3fc;
-            border: 1px solid rgba(0, 229, 255, 0.35);
-        }
-
-        .add-btn {
-            font-size: 9px;
-            padding: 3px 7px;
+            padding: 4px 7px;
             border-radius: 8px;
             border: 1px solid rgba(0, 229, 255, 0.45);
-            background: linear-gradient(90deg, rgba(0, 229, 255, 0.22), rgba(251, 191, 36, 0.22));
+            background: linear-gradient(90deg, rgba(0, 229, 255, 0.2), rgba(251, 191, 36, 0.2));
             color: #e0f2fe;
             cursor: pointer;
             display: flex;
@@ -402,11 +464,41 @@
             gap: 3px;
         }
 
-        .add-btn:hover {
-            filter: brightness(1.2);
+        .right-list-card {
+            flex: 1;
+            border-radius: 16px;
+            padding: 9px;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
         }
 
-        .playlist-scroll {
+        .list-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 6px;
+        }
+
+        .list-title {
+            font-size: 11px;
+            font-weight: 700;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .list-count {
+            font-size: 8.5px;
+            padding: 1px 6px;
+            border-radius: 999px;
+            background: rgba(34, 211, 238, 0.18);
+            color: #a5f3fc;
+            border: 1px solid rgba(103, 232, 249, 0.35);
+        }
+
+        .list-scroll {
             flex: 1;
             overflow-y: auto;
             display: flex;
@@ -415,15 +507,15 @@
             padding-right: 2px;
         }
 
-        .playlist-scroll::-webkit-scrollbar {
+        .list-scroll::-webkit-scrollbar {
             width: 3px;
         }
-        .playlist-scroll::-webkit-scrollbar-thumb {
-            background: rgba(125, 211, 252, 0.4);
-            border-radius: 10px;
+        .list-scroll::-webkit-scrollbar-thumb {
+            background: rgba(125, 211, 252, 0.35);
+            border-radius: 99px;
         }
 
-        .track-item {
+        .song-row {
             border-radius: 11px;
             padding: 5px 7px;
             display: flex;
@@ -432,34 +524,27 @@
             cursor: pointer;
         }
 
-        .track-item.active {
-            background: linear-gradient(90deg, rgba(0, 229, 255, 0.28) 0%, rgba(251, 191, 36, 0.18) 100%);
-            border-color: #00e5ff;
-            box-shadow: 0 0 12px rgba(0, 229, 255, 0.25);
-        }
-
-        .thumb-wrap {
+        .song-thumb {
             width: 32px;
             height: 32px;
             border-radius: 7px;
             overflow: hidden;
             flex-shrink: 0;
-            position: relative;
-            border: 1px solid rgba(255, 255, 255, 0.18);
+            border: 1px solid rgba(255, 255, 255, 0.15);
         }
 
-        .thumb-wrap img {
+        .song-thumb img {
             width: 100%;
             height: 100%;
             object-fit: cover;
         }
 
-        .track-info-col {
+        .song-row-info {
             flex: 1;
             min-width: 0;
         }
 
-        .track-item-title {
+        .song-row-title {
             font-size: 10px;
             font-weight: 600;
             color: #f8fafc;
@@ -468,59 +553,59 @@
             text-overflow: ellipsis;
         }
 
-        .track-item-sub {
-            font-size: 9px;
+        .song-row-sub {
+            font-size: 8.5px;
             color: #94a3b8;
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
         }
 
-        .yt-badge {
+        .yt-chip {
             font-size: 8px;
             padding: 2px 5px;
-            border-radius: 5px;
+            border-radius: 6px;
             background: rgba(244, 63, 94, 0.22);
-            border: 1px solid rgba(251, 113, 133, 0.4);
             color: #fecdd3;
+            border: 1px solid rgba(251, 113, 133, 0.4);
             flex-shrink: 0;
         }
 
-        .pl-footer {
+        .list-footer {
             margin-top: 6px;
             padding-top: 5px;
             border-top: 1px solid rgba(255, 255, 255, 0.14);
             display: flex;
-            justify-content: space-between;
             align-items: center;
-            font-size: 9px;
+            justify-content: space-between;
+            font-size: 8.5px;
         }
 
-        .status-label {
+        .status-msg {
             color: #7dd3fc;
         }
 
-        .clock-right {
+        .clock-box {
             text-align: right;
             line-height: 1.15;
         }
 
-        .clock-right .time {
+        .clock-box .t {
             font-weight: 700;
             color: #fde68a;
             font-size: 10px;
         }
 
-        .clock-right .date {
+        .clock-box .d {
             color: #cbd5e1;
             font-size: 8px;
         }
 
-        /* หน้าต่างเพิ่มเพลงเอง */
-        .modal-backdrop {
+        /* หน้าต่างเพิ่มเพลง */
+        .modal-bg {
             position: fixed;
             inset: 0;
-            background: rgba(3, 7, 18, 0.65);
+            background: rgba(2, 6, 23, 0.7);
             backdrop-filter: blur(6px);
             display: none;
             align-items: center;
@@ -529,52 +614,53 @@
             pointer-events: auto;
         }
 
-        .modal-card {
+        .modal-box {
             width: 310px;
             padding: 16px;
+            border-radius: 18px;
         }
 
-        .modal-card h4 {
+        .modal-box h4 {
             font-size: 13px;
-            margin-bottom: 8px;
             color: #7dd3fc;
+            margin-bottom: 8px;
         }
 
-        .modal-card input {
+        .modal-box input {
             width: 100%;
             padding: 7px 9px;
             margin-bottom: 7px;
             border-radius: 9px;
             border: 1px solid rgba(125, 211, 252, 0.35);
-            background: rgba(15, 23, 42, 0.75);
+            background: rgba(15, 23, 42, 0.8);
             color: #fff;
             font-size: 11px;
         }
 
-        .modal-actions {
+        .modal-btns {
             display: flex;
             justify-content: flex-end;
-            gap: 7px;
-            margin-top: 5px;
+            gap: 6px;
+            margin-top: 4px;
         }
 
-        .btn-save {
+        .btn-ok {
             background: linear-gradient(90deg, #22d3ee, #3b82f6);
             color: #060d1f;
             font-weight: 700;
             border: none;
             padding: 5px 12px;
-            border-radius: 9px;
+            border-radius: 8px;
             font-size: 11px;
             cursor: pointer;
         }
 
-        .btn-cancel {
-            background: rgba(255, 255, 255, 0.12);
+        .btn-no {
+            background: rgba(255, 255, 255, 0.14);
             color: #fff;
             border: none;
             padding: 5px 10px;
-            border-radius: 9px;
+            border-radius: 8px;
             font-size: 11px;
             cursor: pointer;
         }
@@ -582,133 +668,126 @@
 </head>
 <body>
 
-    <!-- วิดีโอพื้นหลัง -->
     <video id="bg-video" class="bg-video" src="https://ia600109.us.archive.org/29/items/ez1_20261209/ez1.mp4" autoplay loop muted playsinline preload="auto"></video>
 
     <div class="xat-split-wrapper">
 
-        <!-- ==================== ฝั่งซ้าย (ขยับเข้าหาห้องแชทมากขึ้น) ==================== -->
+        <!-- ==================== ฝั่งซ้าย (จัดตามภาพ 77.jpg) ==================== -->
         <div class="left-column">
-            <!-- 1. แผงปุ่มควบคุม -->
-            <div class="glass-box top-control-dock">
-                <div class="controls-row">
-                    <button type="button" class="ctrl-btn" id="btnShuffle" onclick="toggleShuffle()" title="สุ่มเพลง">
-                        <i class="fa-solid fa-shuffle"></i>
-                    </button>
-                    <button type="button" class="ctrl-btn" onclick="prevTrack()" title="เพลงก่อนหน้า">
-                        <i class="fa-solid fa-backward-step"></i>
-                    </button>
-                    <button type="button" class="play-main-btn" onclick="togglePlay()" title="เล่น / หยุด">
-                        <i id="playIconLeft" class="fa-solid fa-play" style="margin-left:2px;"></i>
-                    </button>
-                    <button type="button" class="ctrl-btn" onclick="nextTrack()" title="เพลงถัดไป">
-                        <i class="fa-solid fa-forward-step"></i>
-                    </button>
-                    <button type="button" class="ctrl-btn active-mode" id="btnLoop" onclick="toggleLoop()" title="โหมดเล่นวนซ้ำ">
-                        <i class="fa-solid fa-repeat"></i>
-                    </button>
-                </div>
-                <div class="volume-bar-top">
-                    <i id="volIcon" class="fa-solid fa-volume-high" onclick="toggleMute()"></i>
-                    <input type="range" id="volSlider" min="0" max="100" value="80" oninput="setVolume(this.value)">
-                    <span id="volLabel" class="vol-text">80%</span>
-                </div>
-            </div>
-
-            <!-- 2. หน้าจอแสดงผลเพลง & วิดีโอ YouTube -->
-            <div class="glass-box left-player-body">
-                <div class="station-header">
-                    <div class="station-title-wrap">
-                        <div class="station-icon">
+            <div class="glass-panel left-main-card">
+                <!-- 1. หัวข้อสถานี + ป้าย ON AIR / LOOP ALL -->
+                <div class="station-top">
+                    <div class="station-left">
+                        <div class="station-avatar">
                             <i class="fa-solid fa-headphones-simple"></i>
                         </div>
                         <div style="min-width:0;">
-                            <div class="station-name">EasyHit <span style="color:#7dd3fc; font-weight:400;">ห้องเพลงฮิต</span></div>
-                            <div class="station-sub"><span class="dot-live"></span> ฟังสบายๆ 24 ชม.</div>
+                            <div class="station-title">EasyHit <span style="color:#7dd3fc; font-weight:400;">ห้องเพลงฮิตฟัง...</span></div>
+                            <div class="station-sub"><span class="live-dot"></span> สถานีเพลงสตริงเพราะคัดพิเศษ 24 ชม.</div>
                         </div>
                     </div>
-                    <span class="badge-pill" id="onAirTag">ON AIR</span>
+                    <div class="top-badges">
+                        <span class="badge-onair">ON AIR</span>
+                        <span class="badge-loop" id="loopPill">LOOP ALL</span>
+                    </div>
                 </div>
 
-                <!-- กรอบแสดงภาพปก และ วิดีโอ YouTube -->
-                <div class="video-screen">
-                    <img id="coverImage" src="https://i.ytimg.com/vi/RZskjmVKkzA/hqdefault.jpg" alt="EasyHit" onclick="playTrack()">
-                    <iframe id="yt-direct-player"
+                <!-- 2. หน้าจอวิดีโอ / รูปปก -->
+                <div class="media-stage">
+                    <img id="leftCover" class="cover-overlay" src="https://i.ytimg.com/vi/i0CGjpSJ5fQ/hqdefault.jpg" alt="EasyHit" onclick="playCurrent()">
+                    <iframe id="yt-frame"
                             src=""
                             title="YouTube video player"
                             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                             referrerpolicy="strict-origin-when-cross-origin"
                             allowfullscreen></iframe>
+                    <a id="ytWatchLink" class="yt-ext-link" href="https://www.youtube.com/watch?v=i0CGjpSJ5fQ" target="_blank">
+                        <i class="fa-brands fa-youtube" style="color:#fb7185;"></i> YouTube
+                    </a>
                 </div>
 
-                <div class="track-meta">
-                    <div class="track-tag" id="trackTag">Vol.1 • เพลงใหม่ล่าสุด 2026</div>
-                    <div class="track-title" id="trackTitle">[NEW] เพลงใหม่ล่าสุด 2026 ฟังยาวๆ | รวมเพลงฮิตในTikTok | เพลงเพราะๆ ฟังสบายๆ 2026 Vol.1</div>
-                    <div class="track-artist" id="trackArtist">EasyHit YouTube Mix</div>
+                <!-- 3. แท็กเพลง + ชื่อเพลง + ศิลปิน -->
+                <div class="song-meta-center">
+                    <div class="vol-pill" id="leftTag">Vol.198 • TikTok Hits 2026</div>
+                    <div class="song-main-title" id="leftTitle">รวมเพลงฮิตในTikTok 2026 ฟังยาวๆ | เพลงใหม่ล่าสุด | เพลงเพราะๆ ฟังสบายๆ 2026 Vol.198</div>
+                    <div class="song-sub-artist" id="leftArtist">EasyHit YouTube Mix</div>
                 </div>
-            </div>
 
-            <!-- 3. ปุ่มลิงก์ 4 ปุ่มด้านล่างฝั่งซ้าย -->
-            <div class="glass-box quick-links">
-                <a href="https://xat.com/EasyHit" target="_blank" class="glass-card q-btn">
-                    <i class="fa-solid fa-globe" style="color:#38bdf8;"></i> เว็บไซต์
-                </a>
-                <a href="https://imgbb.com/" target="_blank" class="glass-card q-btn">
-                    <i class="fa-regular fa-image" style="color:#fbbf24;"></i> ฝากภาพ
-                </a>
-                <a href="https://xat.com/EasyHit" target="_blank" class="glass-card q-btn">
-                    <i class="fa-solid fa-images" style="color:#f472b6;"></i> เวบ Gallery
-                </a>
-                <a href="https://xat.com/EasyHit" target="_blank" class="glass-card q-btn">
-                    <i class="fa-solid fa-display" style="color:#60a5fa;"></i> xatframes
-                </a>
+                <!-- 4. แถบคำแนะนำการใช้งาน -->
+                <div class="tip-banner">
+                    <i class="fa-brands fa-youtube" style="color:#fb7185;"></i>
+                    กดปุ่ม Play ที่หน้าจอวิดีโอด้านบนเพื่อเริ่มเล่น / ปรับเสียงได้โดยตรง
+                </div>
+
+                <!-- 5. แถบปุ่มควบคุม 5 ปุ่ม -->
+                <div class="left-transport-row">
+                    <button type="button" class="icon-btn" id="shuffleBtn" onclick="toggleShuffle()" title="สุ่มเพลง">
+                        <i class="fa-solid fa-shuffle"></i>
+                    </button>
+                    <button type="button" class="icon-btn" onclick="prevSong()" title="เพลงก่อนหน้า">
+                        <i class="fa-solid fa-backward-step"></i>
+                    </button>
+                    <button type="button" class="center-play-btn" onclick="togglePlayPause()" title="เล่น / หยุด">
+                        <i id="playIconL" class="fa-solid fa-play" style="margin-left:2px;"></i>
+                    </button>
+                    <button type="button" class="icon-btn" onclick="nextSong()" title="เพลงถัดไป">
+                        <i class="fa-solid fa-forward-step"></i>
+                    </button>
+                    <button type="button" class="icon-btn is-active" id="loopBtn" onclick="toggleLoop()" title="เล่นวนซ้ำ">
+                        <i class="fa-solid fa-repeat"></i>
+                    </button>
+                </div>
+
+                <!-- 6. แถบระดับเสียง + โหมดกรอบแชท -->
+                <div class="left-bottom-bar">
+                    <div class="vol-wrap">
+                        <i id="volIcon" class="fa-solid fa-volume-high" onclick="toggleMute()"></i>
+                        <input type="range" id="volRange" min="0" max="100" value="75" style="width:76px;" oninput="changeVolume(this.value)">
+                        <span class="vol-num" id="volNum">75%</span>
+                    </div>
+                    <button type="button" class="chat-mode-btn" onclick="toggleCompactLeft()" title="โหมดกรอบแชท">
+                        <i class="fa-solid fa-compress"></i> โหมดกรอบแชท
+                    </button>
+                </div>
             </div>
         </div>
 
         <!-- ==================== ฝั่งขวา ==================== -->
         <div class="right-column">
-            <!-- 1. แผงปุ่มควบคุมฝั่งขวา -->
-            <div class="glass-box top-control-dock">
-                <div class="controls-row">
-                    <button type="button" class="ctrl-btn" onclick="prevTrack()" title="เพลงก่อนหน้า">
-                        <i class="fa-solid fa-backward-step"></i>
-                    </button>
-                    <button type="button" class="play-main-btn" onclick="togglePlay()" title="เล่น / หยุด">
-                        <i id="playIconRight" class="fa-solid fa-play" style="margin-left:2px;"></i>
-                    </button>
-                    <button type="button" class="ctrl-btn" onclick="stopTrack()" title="หยุดเพลง">
-                        <i class="fa-solid fa-stop"></i>
-                    </button>
-                    <button type="button" class="ctrl-btn" onclick="nextTrack()" title="เพลงถัดไป">
-                        <i class="fa-solid fa-forward-step"></i>
-                    </button>
-                    <button type="button" class="add-btn" onclick="openModal()" title="เพิ่มเพลงเอง">
-                        <i class="fa-solid fa-plus" style="color:#fbbf24;"></i> เพิ่มเพลง
-                    </button>
-                </div>
+            <div class="glass-panel right-top-dock">
+                <button type="button" class="icon-btn" onclick="prevSong()" title="เพลงก่อนหน้า">
+                    <i class="fa-solid fa-backward-step"></i>
+                </button>
+                <button type="button" class="right-play-btn" onclick="togglePlayPause()" title="เล่น / หยุด">
+                    <i id="playIconR" class="fa-solid fa-play" style="margin-left:2px;"></i>
+                </button>
+                <button type="button" class="icon-btn" onclick="stopSong()" title="หยุดเล่น">
+                    <i class="fa-solid fa-stop"></i>
+                </button>
+                <button type="button" class="icon-btn" onclick="nextSong()" title="เพลงถัดไป">
+                    <i class="fa-solid fa-forward-step"></i>
+                </button>
+                <button type="button" class="add-track-btn" onclick="openAddModal()">
+                    <i class="fa-solid fa-plus" style="color:#fbbf24;"></i> เพิ่มเพลง
+                </button>
             </div>
 
-            <!-- 2. กล่องรายชื่อเพลง 8 เพลง & นาฬิกา -->
-            <div class="glass-box right-playlist-box">
-                <div class="pl-header">
-                    <div class="pl-header-left">
+            <div class="glass-panel right-list-card">
+                <div class="list-header">
+                    <div class="list-title">
                         <i class="fa-solid fa-music" style="color:#fbbf24; font-size:10px;"></i>
-                        <h3>รายชื่อเพลงแนะนำ</h3>
+                        <span>รายชื่อเพลงแนะนำ</span>
                     </div>
-                    <span class="count-pill" id="countBadge">8 เพลง</span>
+                    <span class="list-count" id="songCount">8 เพลง</span>
                 </div>
 
-                <div class="playlist-scroll" id="playlistContainer">
-                    <!-- รายการเพลงถูกสร้างอัตโนมัติ -->
-                </div>
+                <div class="list-scroll" id="songList"></div>
 
-                <div class="pl-footer">
-                    <div class="status-label" id="statusText">
-                        <i class="fa-solid fa-wave-square"></i> พร้อมเล่น
-                    </div>
-                    <div class="clock-right">
-                        <div class="time" id="clockTime">00:00:00</div>
-                        <div class="date" id="clockDate">12/12/2026</div>
+                <div class="list-footer">
+                    <span class="status-msg" id="statusLabel"><i class="fa-solid fa-wave-square"></i> พร้อมเล่น</span>
+                    <div class="clock-box">
+                        <div class="t" id="clockT">00:00:00</div>
+                        <div class="d" id="clockD">12/12/2026</div>
                     </div>
                 </div>
             </div>
@@ -716,273 +795,277 @@
 
     </div>
 
-    <!-- หน้าต่างเพิ่มเพลงเอง -->
-    <div class="modal-backdrop" id="addModal">
-        <div class="glass-box modal-card">
-            <h4><i class="fa-solid fa-circle-plus" style="color:#fbbf24;"></i> เพิ่มเพลง YouTube เข้าเพลย์ลิสต์</h4>
-            <input type="text" id="newTitle" placeholder="ชื่อเพลง เช่น รวมเพลงฮิต 2026">
-            <input type="text" id="newArtist" placeholder="ชื่อศิลปิน / หมวดหมู่">
-            <input type="url" id="newUrl" placeholder="วางลิงก์ YouTube เช่น https://www.youtube.com/watch?v=...">
-            <div class="modal-actions">
-                <button type="button" class="btn-cancel" onclick="closeModal()">ยกเลิก</button>
-                <button type="button" class="btn-save" onclick="addNewSong()">บันทึกเพลง</button>
+    <!-- หน้าต่างเพิ่มเพลง -->
+    <div class="modal-bg" id="addModal">
+        <div class="glass-panel modal-box">
+            <h4><i class="fa-solid fa-circle-plus" style="color:#fbbf24;"></i> เพิ่มเพลง YouTube</h4>
+            <input type="text" id="mTitle" placeholder="ชื่อเพลง">
+            <input type="text" id="mArtist" placeholder="ชื่อศิลปิน / หมวดหมู่">
+            <input type="url" id="mUrl" placeholder="ลิงก์ YouTube">
+            <div class="modal-btns">
+                <button type="button" class="btn-no" onclick="closeAddModal()">ยกเลิก</button>
+                <button type="button" class="btn-ok" onclick="saveNewSong()">บันทึก</button>
             </div>
         </div>
     </div>
 
     <script>
-        const playlist = [
+        const songs = [
             {
-                title: "[NEW] เพลงใหม่ล่าสุด 2026 ฟังยาวๆ | รวมเพลงฮิตในTikTok | เพลงเพราะๆ ฟังสบายๆ 2026 Vol.1",
+                title: "รวมเพลงฮิตในTikTok 2026 ฟังยาวๆ | เพลงใหม่ล่าสุด | เพลงเพราะๆ ฟังสบายๆ 2026 Vol.198",
                 artist: "EasyHit YouTube Mix",
-                tag: "Vol.1 • เพลงใหม่ล่าสุด 2026",
-                videoId: "RZskjmVKkzA",
+                tag: "Vol.198 • TikTok Hits 2026",
+                videoId: "i0CGjpSJ5fQ",
+                watchUrl: "https://www.youtube.com/watch?v=i0CGjpSJ5fQ",
                 start: 0
             },
             {
-                title: "[NEW] เพลงใหม่ล่าสุด 2026 ฟังยาวๆ | รวมเพลงฮิต Vol.160",
+                title: "[NEW] เพลงใหม่ล่าสุด 2026 ฟังยาวๆ | รวมเพลงฮิตในTikTok | เพลงเพราะๆ ฟังสบายๆ 2026 Vol.160",
                 artist: "EasyHit YouTube Mix",
-                tag: "Vol.160 • เพลงใหม่ล่าสุด 2026",
+                tag: "Vol.160 • เพลงใหม่ 2026",
                 videoId: "Ut62HARki2w",
+                watchUrl: "https://www.youtube.com/watch?v=Ut62HARki2w",
                 start: 0
             },
             {
-                title: "[NEW] เพลงใหม่ล่าสุด 2026 ฟังยาวๆ | ฟังสบายๆ Vol.160 (ชุด 2)",
+                title: "[NEW] เพลงใหม่ล่าสุด 2026 ฟังยาวๆ | รวมเพลงฮิตในTikTok | เพลงเพราะๆ ฟังสบายๆ 2026 Vol.160 (ชุด 2)",
                 artist: "EasyHit YouTube Mix",
                 tag: "Vol.160 • ฟังสบายๆ",
                 videoId: "Ut62HARki2w",
+                watchUrl: "https://www.youtube.com/watch?v=Ut62HARki2w",
                 start: 0
             },
             {
-                title: "[NEW] เพลงใหม่ล่าสุด 2026 ฟังยาวๆ | รวมเพลงฮิต Vol.159",
+                title: "[NEW] เพลงใหม่ล่าสุด 2026 ฟังยาวๆ | รวมเพลงฮิตในTikTok | เพลงเพราะๆ ฟังสบายๆ 2026 Vol.159",
                 artist: "EasyHit YouTube Mix",
                 tag: "Vol.159 • TikTok Hits 2026",
                 videoId: "lz-1W01OyW0",
+                watchUrl: "https://www.youtube.com/watch?v=lz-1W01OyW0",
                 start: 0
             },
             {
-                title: "เพลงใต้🔥รวมเพลงใต้ใหม่ล่าสุด เพลงเพราะๆ ฟังสบายๆ ติดชาร์ท",
+                title: "เพลงใต้🔥รวมเพลงใต้ เพลงใต้ เพลงใต้ใหม่ล่าสุด 🎵 เพลงเพราะๆ ฟังสบายๆ เพลงฮิตติดชาร์ท ✨️",
                 artist: "รวมเพลงใต้ฮิตติดชาร์ต",
                 tag: "เพลงใต้ใหม่ล่าสุด",
                 videoId: "PtNZYCLFYCo",
+                watchUrl: "https://www.youtube.com/watch?v=PtNZYCLFYCo&t=31s",
                 start: 31
             },
             {
-                title: "[NEW] เพลงใหม่ล่าสุด 2026 ฟังยาวๆ | รวมเพลงฮิต Vol.164",
+                title: "[NEW] เพลงใหม่ล่าสุด 2026 ฟังยาวๆ | รวมเพลงฮิตในTikTok | เพลงเพราะๆ ฟังสบายๆ 2026 Vol.164",
                 artist: "EasyHit YouTube Mix",
                 tag: "Vol.164 • เพลงใหม่ 2026",
                 videoId: "94Pk4NoHh-A",
+                watchUrl: "https://www.youtube.com/watch?v=94Pk4NoHh-A",
                 start: 0
             },
             {
-                title: "[NEW] เพลงใหม่ล่าสุด 2026 ฟังยาวๆ | รวมเพลงฮิต Vol.115",
+                title: "[NEW] เพลงใหม่ล่าสุด 2026 ฟังยาวๆ | รวมเพลงฮิตในTikTok | เพลงเพราะๆ ฟังสบายๆ 2026 Vol.115",
                 artist: "EasyHit YouTube Mix",
                 tag: "Vol.115 • ฟังสบายๆ",
                 videoId: "zEzTPoco5Fk",
+                watchUrl: "https://www.youtube.com/watch?v=zEzTPoco5Fk",
                 start: 0
             },
             {
-                title: "[NEW] เพลงใหม่ล่าสุด 2026 ฟังยาวๆ | รวมเพลงฮิต Vol.157",
+                title: "[NEW] เพลงใหม่ล่าสุด 2026 ฟังยาวๆ | รวมเพลงฮิตในTikTok | เพลงเพราะๆ ฟังสบายๆ 2026 Vol.157",
                 artist: "EasyHit YouTube Mix",
                 tag: "Vol.157 • TikTok Hits 2026",
                 videoId: "rpEgq61mUQc",
+                watchUrl: "https://www.youtube.com/watch?v=rpEgq61mUQc",
                 start: 0
             }
         ];
 
-        let currentIndex = 0;
-        let isPlaying = false;
-        let isLoopAll = true;
-        let isShuffle = false;
-        let currentVolume = 80;
-        let isMuted = false;
+        let currentIdx = 0;
+        let playing = false;
+        let loopAll = true;
+        let shuffleOn = false;
+        let muted = false;
+        let volVal = 75;
+        let compactLeft = false;
 
-        const coverImg = document.getElementById('coverImage');
-        const ytIframe = document.getElementById('yt-direct-player');
+        const leftCover = document.getElementById('leftCover');
+        const ytFrame = document.getElementById('yt-frame');
+        const ytWatchLink = document.getElementById('ytWatchLink');
 
-        function buildEmbedUrl(song, autoPlay) {
-            const muteVal = isMuted ? 1 : 0;
-            const startParam = song.start > 0 ? `&start=${song.start}` : '';
-            const loopParam = isLoopAll ? `&loop=1&playlist=${song.videoId}` : '';
-            return `https://www.youtube.com/embed/${song.videoId}?autoplay=${autoPlay ? 1 : 0}&mute=${muteVal}&rel=0&playsinline=1${loopParam}${startParam}`;
+        function makeEmbedUrl(song, autoPlay) {
+            const m = muted ? 1 : 0;
+            const s = song.start > 0 ? `&start=${song.start}` : '';
+            const lp = loopAll ? `&loop=1&playlist=${song.videoId}` : '';
+            return `https://www.youtube.com/embed/${song.videoId}?autoplay=${autoPlay ? 1 : 0}&mute=${m}&rel=0&playsinline=1${lp}${s}`;
         }
 
-        function renderPlaylist() {
-            const container = document.getElementById('playlistContainer');
-            document.getElementById('countBadge').textContent = `${playlist.length} เพลง`;
-            container.innerHTML = '';
+        function renderList() {
+            const box = document.getElementById('songList');
+            document.getElementById('songCount').textContent = `${songs.length} เพลง`;
+            box.innerHTML = '';
 
-            playlist.forEach((song, idx) => {
-                const isActive = idx === currentIndex;
-                const item = document.createElement('div');
-                item.className = `glass-card track-item ${isActive ? 'active' : ''}`;
-                item.innerHTML = `
-                    <div class="thumb-wrap">
-                        <img src="https://i.ytimg.com/vi/${song.videoId}/hqdefault.jpg" alt="">
+            songs.forEach((s, idx) => {
+                const active = idx === currentIdx;
+                const el = document.createElement('div');
+                el.className = `glass-card song-row ${active ? 'active-track' : ''}`;
+                el.innerHTML = `
+                    <div class="song-thumb">
+                        <img src="https://i.ytimg.com/vi/${s.videoId}/hqdefault.jpg" alt="">
                     </div>
-                    <div class="track-info-col">
-                        <div class="track-item-title">${idx + 1}. ${song.title}</div>
-                        <div class="track-item-sub">${song.artist}</div>
+                    <div class="song-row-info">
+                        <div class="song-row-title">${idx + 1}. ${s.title}</div>
+                        <div class="song-row-sub">${s.artist}</div>
                     </div>
-                    <span class="yt-badge"><i class="fa-brands fa-youtube"></i></span>
+                    <span class="yt-chip"><i class="fa-brands fa-youtube"></i></span>
                 `;
-                item.onclick = () => selectTrack(idx, true);
-                container.appendChild(item);
+                el.onclick = () => selectSong(idx, true);
+                box.appendChild(el);
             });
         }
 
-        function selectTrack(index, autoPlay) {
-            currentIndex = (index + playlist.length) % playlist.length;
-            const song = playlist[currentIndex];
+        function selectSong(idx, autoPlay) {
+            currentIdx = (idx + songs.length) % songs.length;
+            const s = songs[currentIdx];
 
-            coverImg.src = `https://i.ytimg.com/vi/${song.videoId}/hqdefault.jpg`;
-            document.getElementById('trackTitle').textContent = song.title;
-            document.getElementById('trackArtist').textContent = song.artist;
-            document.getElementById('trackTag').textContent = song.tag;
+            leftCover.src = `https://i.ytimg.com/vi/${s.videoId}/hqdefault.jpg`;
+            document.getElementById('leftTitle').textContent = s.title;
+            document.getElementById('leftArtist').textContent = s.artist;
+            document.getElementById('leftTag').textContent = s.tag;
+            ytWatchLink.href = s.watchUrl;
 
             if (autoPlay) {
-                playTrack();
+                playCurrent();
             } else {
-                stopTrack();
+                stopSong();
             }
-            renderPlaylist();
+            renderList();
         }
 
-        function playTrack() {
-            const song = playlist[currentIndex];
-            coverImg.classList.add('is-hidden');
-            ytIframe.src = buildEmbedUrl(song, true);
-            isPlaying = true;
-            updateUIState();
+        function playCurrent() {
+            const s = songs[currentIdx];
+            leftCover.classList.add('is-hidden');
+            ytFrame.src = makeEmbedUrl(s, true);
+            playing = true;
+            syncPlayIcons();
         }
 
-        function pauseTrack() {
-            isPlaying = false;
-            updateUIState();
+        function stopSong() {
+            ytFrame.src = '';
+            leftCover.classList.remove('is-hidden');
+            playing = false;
+            syncPlayIcons();
         }
 
-        function stopTrack() {
-            ytIframe.src = '';
-            coverImg.classList.remove('is-hidden');
-            isPlaying = false;
-            updateUIState();
+        function togglePlayPause() {
+            if (playing) stopSong();
+            else playCurrent();
         }
 
-        function togglePlay() {
-            if (isPlaying) {
-                stopTrack();
+        function prevSong() {
+            selectSong(currentIdx - 1, true);
+        }
+
+        function nextSong() {
+            if (shuffleOn) {
+                const r = Math.floor(Math.random() * songs.length);
+                selectSong(r, true);
             } else {
-                playTrack();
-            }
-        }
-
-        function prevTrack() {
-            selectTrack(currentIndex - 1, true);
-        }
-
-        function nextTrack() {
-            if (isShuffle) {
-                const rand = Math.floor(Math.random() * playlist.length);
-                selectTrack(rand, true);
-            } else {
-                selectTrack(currentIndex + 1, true);
+                selectSong(currentIdx + 1, true);
             }
         }
 
         function toggleShuffle() {
-            isShuffle = !isShuffle;
-            document.getElementById('btnShuffle').classList.toggle('active-mode', isShuffle);
+            shuffleOn = !shuffleOn;
+            document.getElementById('shuffleBtn').classList.toggle('is-active', shuffleOn);
         }
 
         function toggleLoop() {
-            isLoopAll = !isLoopAll;
-            document.getElementById('btnLoop').classList.toggle('active-mode', isLoopAll);
+            loopAll = !loopAll;
+            document.getElementById('loopBtn').classList.toggle('is-active', loopAll);
+            document.getElementById('loopPill').textContent = loopAll ? 'LOOP ALL' : 'NO LOOP';
         }
 
-        function setVolume(val) {
-            currentVolume = Number(val);
-            isMuted = currentVolume === 0;
-            document.getElementById('volLabel').textContent = `${currentVolume}%`;
-            updateVolIcon();
+        function changeVolume(v) {
+            volVal = Number(v);
+            muted = volVal === 0;
+            document.getElementById('volNum').textContent = `${volVal}%`;
+            syncVolIcon();
         }
 
         function toggleMute() {
-            isMuted = !isMuted;
-            updateVolIcon();
-            if (isPlaying) {
-                ytIframe.src = buildEmbedUrl(playlist[currentIndex], true);
+            muted = !muted;
+            syncVolIcon();
+            if (playing) {
+                ytFrame.src = makeEmbedUrl(songs[currentIdx], true);
             }
         }
 
-        function updateVolIcon() {
-            const icon = document.getElementById('volIcon');
-            if (isMuted || currentVolume === 0) {
-                icon.className = 'fa-solid fa-volume-xmark';
-                icon.style.color = '#f87171';
+        function syncVolIcon() {
+            const ic = document.getElementById('volIcon');
+            if (muted || volVal === 0) {
+                ic.className = 'fa-solid fa-volume-xmark';
+                ic.style.color = '#fb7185';
             } else {
-                icon.className = 'fa-solid fa-volume-high';
-                icon.style.color = '#38bdf8';
+                ic.className = 'fa-solid fa-volume-high';
+                ic.style.color = '#38bdf8';
             }
         }
 
-        function updateUIState() {
-            const iconL = document.getElementById('playIconLeft');
-            const iconR = document.getElementById('playIconRight');
-            const status = document.getElementById('statusText');
+        function toggleCompactLeft() {
+            compactLeft = !compactLeft;
+            document.querySelector('.left-column').style.width = compactLeft ? '200px' : '224px';
+        }
 
-            if (isPlaying) {
-                iconL.className = 'fa-solid fa-pause';
-                iconL.style.marginLeft = '0';
-                iconR.className = 'fa-solid fa-pause';
-                iconR.style.marginLeft = '0';
-                status.innerHTML = '<i class="fa-solid fa-volume-high"></i> กำลังเล่นเพลง';
+        function syncPlayIcons() {
+            const iL = document.getElementById('playIconL');
+            const iR = document.getElementById('playIconR');
+            const st = document.getElementById('statusLabel');
+            if (playing) {
+                iL.className = 'fa-solid fa-pause';
+                iL.style.marginLeft = '0';
+                iR.className = 'fa-solid fa-pause';
+                iR.style.marginLeft = '0';
+                st.innerHTML = '<i class="fa-solid fa-volume-high"></i> กำลังเล่นเพลง';
             } else {
-                iconL.className = 'fa-solid fa-play';
-                iconL.style.marginLeft = '2px';
-                iconR.className = 'fa-solid fa-play';
-                iconR.style.marginLeft = '2px';
-                status.innerHTML = '<i class="fa-solid fa-wave-square"></i> พร้อมเล่น';
+                iL.className = 'fa-solid fa-play';
+                iL.style.marginLeft = '2px';
+                iR.className = 'fa-solid fa-play';
+                iR.style.marginLeft = '2px';
+                st.innerHTML = '<i class="fa-solid fa-wave-square"></i> พร้อมเล่น';
             }
-            renderPlaylist();
+            renderList();
         }
 
-        function openModal() {
+        function openAddModal() {
             document.getElementById('addModal').style.display = 'flex';
         }
-        function closeModal() {
+        function closeAddModal() {
             document.getElementById('addModal').style.display = 'none';
         }
-        function extractVideoId(url) {
-            const match = url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
-            return match ? match[1] : null;
+        function parseYtId(url) {
+            const m = url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
+            return m ? m[1] : null;
         }
-        function addNewSong() {
-            const title = document.getElementById('newTitle').value.trim();
-            const artist = document.getElementById('newArtist').value.trim() || 'EasyHit Custom';
-            const url = document.getElementById('newUrl').value.trim();
-            const vid = extractVideoId(url);
+        function saveNewSong() {
+            const title = document.getElementById('mTitle').value.trim();
+            const artist = document.getElementById('mArtist').value.trim() || 'EasyHit Custom';
+            const url = document.getElementById('mUrl').value.trim();
+            const vid = parseYtId(url);
+            if (!title || !vid) return;
 
-            if (!title || !vid) {
-                alert('กรุณากรอกชื่อเพลงและลิงก์ YouTube ให้ถูกต้องครับ');
-                return;
-            }
-
-            playlist.push({
-                title: title,
-                artist: artist,
+            songs.push({
+                title,
+                artist,
                 tag: 'YouTube Custom',
                 videoId: vid,
+                watchUrl: url,
                 start: 0
             });
-
-            document.getElementById('newTitle').value = '';
-            document.getElementById('newArtist').value = '';
-            document.getElementById('newUrl').value = '';
-            closeModal();
-            selectTrack(playlist.length - 1, true);
+            document.getElementById('mTitle').value = '';
+            document.getElementById('mArtist').value = '';
+            document.getElementById('mUrl').value = '';
+            closeAddModal();
+            selectSong(songs.length - 1, true);
         }
 
-        function updateClock() {
+        function tickClock() {
             const now = new Date();
             const hh = String(now.getHours()).padStart(2, '0');
             const mm = String(now.getMinutes()).padStart(2, '0');
@@ -990,17 +1073,16 @@
             const dd = String(now.getDate()).padStart(2, '0');
             const mo = String(now.getMonth() + 1).padStart(2, '0');
             const yyyy = now.getFullYear();
-
-            document.getElementById('clockTime').textContent = `${hh}:${mm}:${ss}`;
-            document.getElementById('clockDate').textContent = `${dd}/${mo}/${yyyy}`;
+            document.getElementById('clockT').textContent = `${hh}:${mm}:${ss}`;
+            document.getElementById('clockD').textContent = `${dd}/${mo}/${yyyy}`;
         }
 
-        const bgVideo = document.getElementById('bg-video');
-        if (bgVideo) bgVideo.play().catch(() => {});
+        const bgv = document.getElementById('bg-video');
+        if (bgv) bgv.play().catch(() => {});
 
-        renderPlaylist();
-        updateClock();
-        setInterval(updateClock, 1000);
+        renderList();
+        tickClock();
+        setInterval(tickClock, 1000);
     </script>
 </body>
 </html>
