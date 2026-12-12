@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
     <meta charset="UTF-8">
-    <title>หยกเข้มเรดิโอ</title>
+    <title>EasyHit ห้องเพลงฮิตฟังสบายๆ</title>
     <style>
         * {
             box-sizing: border-box;
@@ -31,23 +31,11 @@
             pointer-events: none;
         }
 
-        /* 📻 วิทยุ Plathong ด้านบนซ้ายมือ ขนาด 300x200 */
-        .left-radio-raw {
-            position: fixed;
-            top: 10px;
-            left: 20px;
-            width: 300px;
-            height: 200px;
-            border: 0;
-            z-index: 2147483647;
-            pointer-events: auto;
-        }
-
-        /* 🖼️ กรอบเครื่องเล่นเพลง + รูปภาพ + ปุ่มลิงก์ด้านซ้ายมือ (ต่อท้ายใต้กล่องวิทยุ top: 220px) */
+        /* 🖼️ กรอบเครื่องเล่นเพลง + รูปภาพ + ปุ่มลิงก์ด้านซ้ายมือ (เลื่อนชิดด้านบน top: 10px) */
         .left-media-container {
             position: fixed;
-            top: 220px;
-            left: 20px;
+            top: 10px;
+            left: 55px;
             width: 245px;
             background: rgba(2, 6, 23, 0.45);
             border: 1.5px solid rgba(56, 189, 248, 0.75);
@@ -113,7 +101,19 @@
             transform: scale(0.97);
         }
 
-        /* 📌 กล่องเพลง (ตัวเล่นวิทยุ) ด้านบนขวา */
+        /* 📻 วิทยุ Plathong ด้านล่างซ้ายมือ ขนาด 300x200 ตามที่กำหนด */
+        .left-radio-raw {
+            position: fixed;
+            bottom: 8px;
+            left: 20px;
+            width: 300px;
+            height: 200px;
+            border: 0;
+            z-index: 2147483647;
+            pointer-events: auto;
+        }
+
+        /* 📌 กล่องเพลง (ตัวเล่นวิทยุ) ด้านบนขวา (เลื่อนชิดด้านบน top: 10px เท่าฝั่งซ้าย) */
         .player-container {
             position: fixed;
             top: 10px;
@@ -236,7 +236,7 @@
             100% { transform: translateX(-100%); }
         }
 
-        /* 📌 กรอบรายชื่อเพลง ใต้กล่องเพลงขวา */
+        /* 📌 กรอบรายชื่อเพลง ใต้กล่องเพลงขวา (ขยับตามกล่องเพลงขวาขึ้นไปที่ top: 170px) */
         .playlist-container {
             position: fixed;
             top: 170px;
@@ -418,15 +418,12 @@
 <body>
 
     <!-- 🌌 วิดีโอพื้นหลัง Background -->
-    <video id="bg-video" class="bg-video" src="https://ia600109.us.archive.org/29/items/ez1_20261209/ez1.mp4" autoplay loop muted playsinline preload="auto"></video>
+    <video id="bg-video" class="bg-video" src="https://ia600909.us.archive.org/8/items/147_20261212/147.mp4" autoplay loop muted playsinline preload="auto"></video>
 
-    <!-- 📻 วิทยุ Plathong ด้านบนซ้ายมือ (300x200) -->
-    <iframe class="left-radio-raw" src="https://radio.plathong.net/main/player/?server=radio14&port=7056" width="300" height="200" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
-
-    <!-- 🎧 กล่องเครื่องเล่นเพลง 5 ปุ่ม + รูปภาพสลับตามเพลง + ปุ่มลิงก์ 4 เว็บ (ต่อท้ายด้านล่างวิทยุฝั่งซ้าย) -->
+    <!-- 🎧 กล่องเครื่องเล่นเพลง 5 ปุ่ม + รูปภาพสลับตามเพลง + ปุ่มลิงก์ 4 เว็บ (ฝั่งซ้ายมือ) -->
     <div class="left-media-container" id="left-media-box">
         <div class="player-header">
-            <span class="player-header-title">🎧 หยกเข้มเรดิโอ</span>
+            <span class="player-header-title">🎧 EasyHit ห้องเพลงฮิตฟังสบายๆ</span>
             <span class="live-badge" id="left-status-badge">LOOP</span>
         </div>
         <div class="track-title" id="left-current-title">🎵 สตริงใหม่ล่าสุด</div>
@@ -451,11 +448,11 @@
 
         <!-- ✨ ตัววิ่งชื่อเพลงฝั่งซ้าย -->
         <div class="marquee-box running" id="left-marquee-box">
-            <div class="marquee-text" id="left-marquee-text">🎶 พร้อมเล่น: สตริงใหม่ล่าสุด • หยกเข้มเรดิโอ 🎶</div>
+            <div class="marquee-text" id="left-marquee-text">🎶 พร้อมเล่น: สตริงใหม่ล่าสุด • EasyHit ห้องเพลงฮิตฟังสบายๆ 🎶</div>
         </div>
 
         <!-- 🖼️ รูปภาพสลับตามเพลงอยู่ใต้ปุ่มเพลง -->
-        <img id="left-cover-img" src="https://xatimg.com/image/6pMTLZqEDOrR.png" alt="หยกเข้มเรดิโอ" class="left-cover-img">
+        <img id="left-cover-img" src="https://xatimg.com/image/6pMTLZqEDOrR.png" alt="EasyHit ห้องเพลงฮิตฟังสบายๆ" class="left-cover-img">
 
         <!-- 🔗 ปุ่มลิงก์ 4 เว็บไซต์ด้านซ้ายมือ -->
         <div class="left-links-grid" id="left-site-links">
@@ -466,10 +463,13 @@
         </div>
     </div>
 
+    <!-- 📻 วิทยุ Plathong ด้านล่างซ้ายมือ (300x200) -->
+    <iframe class="left-radio-raw" src="https://radio.plathong.net/main/player/?server=radio14&port=7056" width="300" height="200" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+
     <!-- 🎧 กล่องเพลง (ตัวเล่นวิทยุ) ด้านบนขวา -->
     <div class="player-container" id="radio-player">
         <div class="player-header">
-            <span class="player-header-title">🎧 หยกเข้มเรดิโอ</span>
+            <span class="player-header-title">🎧 EasyHit ห้องเพลงฮิตฟังสบายๆ</span>
             <span class="live-badge" id="status-badge">LOOP</span>
         </div>
         <div class="track-title" id="current-title">🎵 สตริงใหม่ล่าสุด</div>
@@ -494,7 +494,7 @@
 
         <!-- ✨ ตัววิ่งชื่อเพลงฝั่งขวา -->
         <div class="marquee-box running" id="marquee-box">
-            <div class="marquee-text" id="marquee-text">🎶 พร้อมเล่น: สตริงใหม่ล่าสุด • หยกเข้มเรดิโอ 🎶</div>
+            <div class="marquee-text" id="marquee-text">🎶 พร้อมเล่น: สตริงใหม่ล่าสุด • EasyHit ห้องเพลงฮิตฟังสบายๆ 🎶</div>
         </div>
     </div>
 
@@ -528,7 +528,7 @@
     <audio id="audio-player" preload="none"></audio>
 
     <script>
-        const ROOM_NAME = 'หยกเข้มเรดิโอ';
+        const ROOM_NAME = 'EasyHit ห้องเพลงฮิตฟังสบายๆ';
         const bgVideo = document.getElementById('bg-video');
         function keepVideoSilentLoop() {
             if (!bgVideo) return;
