@@ -197,13 +197,12 @@
             border: 1px solid rgba(103, 232, 249, 0.4);
         }
 
-        /* กรอบจอวิดีโอ / รูปปก (เพิ่มพื้นหลังไล่สีฟ้า-ม่วงเข้มไม่ให้ทึบดำ) */
         .media-stage {
             width: 100%;
             aspect-ratio: 16 / 9;
             border-radius: 12px;
             overflow: hidden;
-            background: linear-gradient(135deg, rgba(15, 37, 84, 0.9), rgba(30, 58, 138, 0.85));
+            background: linear-gradient(135deg, rgba(15, 37, 84, 0.92), rgba(30, 58, 138, 0.88));
             border: 1px solid rgba(125, 211, 252, 0.45);
             position: relative;
         }
@@ -224,6 +223,54 @@
             pointer-events: none;
         }
 
+        .playing-card-overlay {
+            position: absolute;
+            inset: 0;
+            z-index: 4;
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 8px;
+            text-align: center;
+            background: linear-gradient(145deg, rgba(15, 23, 42, 0.88), rgba(29, 78, 216, 0.78));
+        }
+
+        .playing-card-overlay.is-visible {
+            display: flex;
+        }
+
+        .playing-badge-text {
+            font-size: 9px;
+            font-weight: 700;
+            color: #fde68a;
+            background: rgba(251, 191, 36, 0.18);
+            border: 1px solid rgba(251, 191, 36, 0.45);
+            padding: 2px 8px;
+            border-radius: 999px;
+        }
+
+        .playing-sub-note {
+            font-size: 8.5px;
+            color: #e2e8f0;
+            line-height: 1.35;
+        }
+
+        .open-yt-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 4px 10px;
+            border-radius: 8px;
+            background: linear-gradient(90deg, #ef4444, #f43f5e);
+            color: #ffffff;
+            font-size: 9.5px;
+            font-weight: 700;
+            text-decoration: none;
+            border: 1px solid rgba(255, 255, 255, 0.4);
+        }
+
         #yt-frame {
             position: absolute;
             inset: 0;
@@ -231,26 +278,20 @@
             height: 100%;
             border: none;
             z-index: 2;
-            background: transparent;
         }
 
         .yt-ext-link {
             position: absolute;
             right: 6px;
             bottom: 6px;
-            z-index: 4;
+            z-index: 5;
             font-size: 8.5px;
             padding: 2px 7px;
             border-radius: 6px;
-            background: rgba(15, 23, 42, 0.85);
+            background: rgba(15, 23, 42, 0.88);
             color: #e2e8f0;
             text-decoration: none;
             border: 1px solid rgba(255, 255, 255, 0.24);
-        }
-
-        .yt-ext-link:hover {
-            color: #00e5ff;
-            border-color: #00e5ff;
         }
 
         .song-meta-center {
@@ -336,7 +377,6 @@
             background: rgba(14, 165, 233, 0.28);
         }
 
-        /* ปุ่มเล่นตรงกลาง: ใช้สีฟ้าสดใสและไอคอนสีน้ำเงินเข้มชัด ไม่เป็นสีดำ */
         .center-play-btn {
             width: 36px;
             height: 36px;
@@ -355,7 +395,6 @@
         .center-play-btn.is-playing {
             background: linear-gradient(135deg, #fde68a 0%, #38bdf8 100%);
             color: #0c4a6e;
-            box-shadow: 0 0 16px rgba(253, 230, 138, 0.65);
         }
 
         .left-bottom-bar {
@@ -447,7 +486,6 @@
             align-items: center;
             justify-content: center;
             cursor: pointer;
-            box-shadow: 0 0 12px rgba(56, 189, 248, 0.45);
         }
 
         .right-play-btn.is-playing {
@@ -702,6 +740,15 @@
                             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                             referrerpolicy="strict-origin-when-cross-origin"
                             allowfullscreen></iframe>
+
+                    <div class="playing-card-overlay" id="playingCardOverlay">
+                        <span class="playing-badge-text"><i class="fa-solid fa-volume-high"></i> เลือกเพลงแล้ว</span>
+                        <div class="playing-sub-note">หากกรอบ YouTube ถูกหน้า xat บล็อก ให้กดปุ่มด้านล่างเพื่อเปิดฟัง</div>
+                        <a id="overlayYtBtn" class="open-yt-btn" href="https://www.youtube.com/watch?v=RZskjmVKkzA" target="_blank">
+                            <i class="fa-brands fa-youtube"></i> เปิดฟังบน YouTube
+                        </a>
+                    </div>
+
                     <a id="ytWatchLink" class="yt-ext-link" href="https://www.youtube.com/watch?v=RZskjmVKkzA" target="_blank">
                         <i class="fa-brands fa-youtube" style="color:#fb7185;"></i> YouTube
                     </a>
@@ -715,7 +762,7 @@
 
                 <div class="tip-banner">
                     <i class="fa-brands fa-youtube" style="color:#fb7185;"></i>
-                    กดปุ่ม Play ที่หน้าจอวิดีโอด้านบนเพื่อเริ่มเล่น / ปรับเสียงได้โดยตรง
+                    กดปุ่ม Play เพื่อเริ่มเล่น หรือกดปุ่ม YouTube หากกรอบในแชทบล็อกการเล่น
                 </div>
 
                 <div class="left-transport-row">
@@ -883,6 +930,8 @@
         const leftCover = document.getElementById('leftCover');
         const ytFrame = document.getElementById('yt-frame');
         const ytWatchLink = document.getElementById('ytWatchLink');
+        const overlayYtBtn = document.getElementById('overlayYtBtn');
+        const playingCardOverlay = document.getElementById('playingCardOverlay');
         const centerPlayBtn = document.getElementById('centerPlayBtn');
         const rightPlayBtn = document.getElementById('rightPlayBtn');
 
@@ -926,6 +975,7 @@
             document.getElementById('leftArtist').textContent = s.artist;
             document.getElementById('leftTag').textContent = s.tag;
             ytWatchLink.href = s.watchUrl;
+            overlayYtBtn.href = s.watchUrl;
 
             if (autoPlay) {
                 playCurrent();
@@ -938,16 +988,15 @@
         function playCurrent() {
             const s = songs[currentIdx];
             leftCover.classList.add('is-hidden');
-            const targetUrl = makeEmbedUrl(s, true);
-            if (ytFrame.src !== targetUrl) {
-                ytFrame.src = targetUrl;
-            }
+            playingCardOverlay.classList.add('is-visible');
+            ytFrame.src = makeEmbedUrl(s, true);
             playing = true;
             syncPlayIcons();
         }
 
         function stopSong() {
             ytFrame.src = '';
+            playingCardOverlay.classList.remove('is-visible');
             leftCover.classList.remove('is-hidden');
             playing = false;
             syncPlayIcons();
