@@ -197,6 +197,7 @@
             border: 1px solid rgba(103, 232, 249, 0.4);
         }
 
+        /* กรอบจอวิดีโอหลัก */
         .media-stage {
             width: 100%;
             aspect-ratio: 16 / 9;
@@ -213,7 +214,7 @@
             width: 100%;
             height: 100%;
             object-fit: cover;
-            z-index: 3;
+            z-index: 4;
             cursor: pointer;
             transition: opacity 0.22s ease;
         }
@@ -223,52 +224,16 @@
             pointer-events: none;
         }
 
-        .playing-card-overlay {
+        /* วิดีโอ MP4 ตรง (เล่นได้ 100% ใน xat) */
+        #direct-player {
             position: absolute;
             inset: 0;
-            z-index: 4;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: 3;
             display: none;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            gap: 6px;
-            padding: 8px;
-            text-align: center;
-            background: linear-gradient(145deg, rgba(15, 23, 42, 0.88), rgba(29, 78, 216, 0.78));
-        }
-
-        .playing-card-overlay.is-visible {
-            display: flex;
-        }
-
-        .playing-badge-text {
-            font-size: 9px;
-            font-weight: 700;
-            color: #fde68a;
-            background: rgba(251, 191, 36, 0.18);
-            border: 1px solid rgba(251, 191, 36, 0.45);
-            padding: 2px 8px;
-            border-radius: 999px;
-        }
-
-        .playing-sub-note {
-            font-size: 8.5px;
-            color: #e2e8f0;
-            line-height: 1.35;
-        }
-
-        .open-yt-btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 5px;
-            padding: 4px 10px;
-            border-radius: 8px;
-            background: linear-gradient(90deg, #ef4444, #f43f5e);
-            color: #ffffff;
-            font-size: 9.5px;
-            font-weight: 700;
-            text-decoration: none;
-            border: 1px solid rgba(255, 255, 255, 0.4);
+            background: #0f172a;
         }
 
         #yt-frame {
@@ -278,6 +243,7 @@
             height: 100%;
             border: none;
             z-index: 2;
+            display: none;
         }
 
         .yt-ext-link {
@@ -292,6 +258,11 @@
             color: #e2e8f0;
             text-decoration: none;
             border: 1px solid rgba(255, 255, 255, 0.24);
+        }
+
+        .yt-ext-link:hover {
+            color: #00e5ff;
+            border-color: #00e5ff;
         }
 
         .song-meta-center {
@@ -335,10 +306,10 @@
             width: 100%;
             padding: 5px 7px;
             border-radius: 9px;
-            background: rgba(244, 63, 94, 0.16);
-            border: 1px solid rgba(251, 113, 133, 0.35);
+            background: rgba(16, 185, 129, 0.16);
+            border: 1px solid rgba(52, 211, 153, 0.38);
             font-size: 8.5px;
-            color: #fecdd3;
+            color: #a7f3d0;
             text-align: center;
             line-height: 1.35;
         }
@@ -573,6 +544,10 @@
             overflow: hidden;
             flex-shrink: 0;
             border: 1px solid rgba(255, 255, 255, 0.15);
+            background: linear-gradient(135deg, #0ea5e9, #1d4ed8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
         }
 
         .song-thumb img {
@@ -601,6 +576,17 @@
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
+        }
+
+        .mp4-chip {
+            font-size: 7.5px;
+            font-weight: 700;
+            padding: 2px 5px;
+            border-radius: 6px;
+            background: rgba(16, 185, 129, 0.25);
+            color: #a7f3d0;
+            border: 1px solid rgba(52, 211, 153, 0.5);
+            flex-shrink: 0;
         }
 
         .yt-chip {
@@ -732,37 +718,31 @@
                     </div>
                 </div>
 
+                <!-- กรอบวิดีโอ: เล่นไฟล์ MP4 ตรงดังแน่นอน 100% -->
                 <div class="media-stage">
                     <img id="leftCover" class="cover-overlay" src="https://i.ytimg.com/vi/RZskjmVKkzA/hqdefault.jpg" alt="EasyHit" onclick="playCurrent()">
+                    <video id="direct-player" playsinline preload="auto"></video>
                     <iframe id="yt-frame"
                             src=""
-                            title="[NEW] เพลงใหม่ล่าสุด 2026 ฟังยาวๆ | รวมเพลงฮิตในTikTok | เพลงเพราะๆ ฟังสบายๆ 2026 Vol.1"
+                            title="EasyHit Player"
                             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                             referrerpolicy="strict-origin-when-cross-origin"
                             allowfullscreen></iframe>
 
-                    <div class="playing-card-overlay" id="playingCardOverlay">
-                        <span class="playing-badge-text"><i class="fa-solid fa-volume-high"></i> เลือกเพลงแล้ว</span>
-                        <div class="playing-sub-note">หากกรอบ YouTube ถูกหน้า xat บล็อก ให้กดปุ่มด้านล่างเพื่อเปิดฟัง</div>
-                        <a id="overlayYtBtn" class="open-yt-btn" href="https://www.youtube.com/watch?v=RZskjmVKkzA" target="_blank">
-                            <i class="fa-brands fa-youtube"></i> เปิดฟังบน YouTube
-                        </a>
-                    </div>
-
-                    <a id="ytWatchLink" class="yt-ext-link" href="https://www.youtube.com/watch?v=RZskjmVKkzA" target="_blank">
-                        <i class="fa-brands fa-youtube" style="color:#fb7185;"></i> YouTube
+                    <a id="ytWatchLink" class="yt-ext-link" href="https://ia601902.us.archive.org/6/items/eh-1_20261212/EH1.mp4" target="_blank">
+                        <i class="fa-solid fa-circle-play" style="color:#34d399;"></i> เปิดไฟล์เต็ม
                     </a>
                 </div>
 
                 <div class="song-meta-center">
-                    <div class="vol-pill" id="leftTag">Vol.1 • เพลงใหม่ล่าสุด 2026</div>
+                    <div class="vol-pill" id="leftTag">Vol.1 • ไฟล์เสียงตรง MP4 (ดัง 100%)</div>
                     <div class="song-main-title" id="leftTitle">[NEW] เพลงใหม่ล่าสุด 2026 ฟังยาวๆ | รวมเพลงฮิตในTikTok | เพลงเพราะๆ ฟังสบายๆ 2026 Vol.1</div>
-                    <div class="song-sub-artist" id="leftArtist">EasyHit YouTube Mix</div>
+                    <div class="song-sub-artist" id="leftArtist">EasyHit Direct Stream</div>
                 </div>
 
                 <div class="tip-banner">
-                    <i class="fa-brands fa-youtube" style="color:#fb7185;"></i>
-                    กดปุ่ม Play เพื่อเริ่มเล่น หรือกดปุ่ม YouTube หากกรอบในแชทบล็อกการเล่น
+                    <i class="fa-solid fa-volume-high" style="color:#34d399;"></i>
+                    กดปุ่ม Play ด้านล่างเพื่อเริ่มเล่นเพลงได้ทันที ปรับระดับเสียงได้จริง
                 </div>
 
                 <div class="left-transport-row">
@@ -786,8 +766,8 @@
                 <div class="left-bottom-bar">
                     <div class="vol-wrap">
                         <i id="volIcon" class="fa-solid fa-volume-high" onclick="toggleMute()"></i>
-                        <input type="range" id="volRange" min="0" max="100" value="75" style="width:105px;" oninput="changeVolume(this.value)">
-                        <span class="vol-num" id="volNum">75%</span>
+                        <input type="range" id="volRange" min="0" max="100" value="85" style="width:105px;" oninput="changeVolume(this.value)">
+                        <span class="vol-num" id="volNum">85%</span>
                     </div>
                     <button type="button" class="chat-mode-btn" onclick="toggleCompactLeft()" title="โหมดกรอบแชท">
                         <i class="fa-solid fa-compress"></i> โหมดกรอบแชท
@@ -840,10 +820,10 @@
 
     <div class="modal-bg" id="addModal">
         <div class="glass-panel modal-box">
-            <h4><i class="fa-solid fa-circle-plus" style="color:#fbbf24;"></i> เพิ่มเพลง YouTube</h4>
+            <h4><i class="fa-solid fa-circle-plus" style="color:#fbbf24;"></i> เพิ่มเพลง (ลิงก์ MP4 / MP3 / YouTube)</h4>
             <input type="text" id="mTitle" placeholder="ชื่อเพลง">
             <input type="text" id="mArtist" placeholder="ชื่อศิลปิน / หมวดหมู่">
-            <input type="url" id="mUrl" placeholder="ลิงก์ YouTube">
+            <input type="url" id="mUrl" placeholder="ลิงก์ไฟล์ .mp4 / .mp3 หรือ YouTube">
             <div class="modal-btns">
                 <button type="button" class="btn-no" onclick="closeAddModal()">ยกเลิก</button>
                 <button type="button" class="btn-ok" onclick="saveNewSong()">บันทึก</button>
@@ -854,66 +834,81 @@
     <script>
         const songs = [
             {
+                type: "direct",
                 title: "[NEW] เพลงใหม่ล่าสุด 2026 ฟังยาวๆ | รวมเพลงฮิตในTikTok | เพลงเพราะๆ ฟังสบายๆ 2026 Vol.1",
-                artist: "EasyHit YouTube Mix",
-                tag: "Vol.1 • เพลงใหม่ล่าสุด 2026",
-                videoId: "RZskjmVKkzA",
-                watchUrl: "https://www.youtube.com/watch?v=RZskjmVKkzA",
-                start: 0
+                artist: "EasyHit Direct Stream (EH1)",
+                tag: "Vol.1 • ไฟล์เสียงตรง MP4 (ดัง 100%)",
+                mediaUrl: "https://ia601902.us.archive.org/6/items/eh-1_20261212/EH1.mp4",
+                thumb: "https://i.ytimg.com/vi/RZskjmVKkzA/hqdefault.jpg",
+                watchUrl: "https://ia601902.us.archive.org/6/items/eh-1_20261212/EH1.mp4"
             },
             {
+                type: "youtube",
                 title: "[NEW] เพลงใหม่ล่าสุด 2026 ฟังยาวๆ | รวมเพลงฮิตในTikTok | เพลงเพราะๆ ฟังสบายๆ 2026 Vol.2",
                 artist: "EasyHit YouTube Mix",
                 tag: "Vol.2 • เพลงใหม่ล่าสุด 2026",
                 videoId: "h9aRYG6-UzA",
+                thumb: "https://i.ytimg.com/vi/h9aRYG6-UzA/hqdefault.jpg",
                 watchUrl: "https://www.youtube.com/watch?v=h9aRYG6-UzA",
                 start: 0
             },
             {
+                type: "youtube",
                 title: "[NEW] เพลงใหม่ล่าสุด 2026 ฟังยาวๆ | รวมเพลงฮิตในTikTok | เพลงเพราะๆ ฟังสบายๆ 2026 Vol.160 (ชุด 2)",
                 artist: "EasyHit YouTube Mix",
                 tag: "Vol.160 • ฟังสบายๆ",
                 videoId: "Ut62HARki2w",
+                thumb: "https://i.ytimg.com/vi/Ut62HARki2w/hqdefault.jpg",
                 watchUrl: "https://www.youtube.com/watch?v=Ut62HARki2w",
                 start: 0
             },
             {
+                type: "youtube",
                 title: "[NEW] เพลงใหม่ล่าสุด 2026 ฟังยาวๆ | รวมเพลงฮิตในTikTok | เพลงเพราะๆ ฟังสบายๆ 2026 Vol.159",
                 artist: "EasyHit YouTube Mix",
                 tag: "Vol.159 • TikTok Hits 2026",
                 videoId: "lz-1W01OyW0",
+                thumb: "https://i.ytimg.com/vi/lz-1W01OyW0/hqdefault.jpg",
                 watchUrl: "https://www.youtube.com/watch?v=lz-1W01OyW0",
                 start: 0
             },
             {
+                type: "youtube",
                 title: "เพลงใต้🔥รวมเพลงใต้ เพลงใต้ เพลงใต้ใหม่ล่าสุด 🎵 เพลงเพราะๆ ฟังสบายๆ เพลงฮิตติดชาร์ท ✨️",
                 artist: "รวมเพลงใต้ฮิตติดชาร์ต",
                 tag: "เพลงใต้ใหม่ล่าสุด",
                 videoId: "PtNZYCLFYCo",
+                thumb: "https://i.ytimg.com/vi/PtNZYCLFYCo/hqdefault.jpg",
                 watchUrl: "https://www.youtube.com/watch?v=PtNZYCLFYCo&t=31s",
                 start: 31
             },
             {
+                type: "youtube",
                 title: "[NEW] เพลงใหม่ล่าสุด 2026 ฟังยาวๆ | รวมเพลงฮิตในTikTok | เพลงเพราะๆ ฟังสบายๆ 2026 Vol.164",
                 artist: "EasyHit YouTube Mix",
                 tag: "Vol.164 • เพลงใหม่ 2026",
                 videoId: "94Pk4NoHh-A",
+                thumb: "https://i.ytimg.com/vi/94Pk4NoHh-A/hqdefault.jpg",
                 watchUrl: "https://www.youtube.com/watch?v=94Pk4NoHh-A",
                 start: 0
             },
             {
+                type: "youtube",
                 title: "[NEW] เพลงใหม่ล่าสุด 2026 ฟังยาวๆ | รวมเพลงฮิตในTikTok | เพลงเพราะๆ ฟังสบายๆ 2026 Vol.115",
                 artist: "EasyHit YouTube Mix",
                 tag: "Vol.115 • ฟังสบายๆ",
                 videoId: "zEzTPoco5Fk",
+                thumb: "https://i.ytimg.com/vi/zEzTPoco5Fk/hqdefault.jpg",
                 watchUrl: "https://www.youtube.com/watch?v=zEzTPoco5Fk",
                 start: 0
             },
             {
+                type: "youtube",
                 title: "[NEW] เพลงใหม่ล่าสุด 2026 ฟังยาวๆ | รวมเพลงฮิตในTikTok | เพลงเพราะๆ ฟังสบายๆ 2026 Vol.157",
                 artist: "EasyHit YouTube Mix",
                 tag: "Vol.157 • TikTok Hits 2026",
                 videoId: "rpEgq61mUQc",
+                thumb: "https://i.ytimg.com/vi/rpEgq61mUQc/hqdefault.jpg",
                 watchUrl: "https://www.youtube.com/watch?v=rpEgq61mUQc",
                 start: 0
             }
@@ -924,16 +919,25 @@
         let loopAll = true;
         let shuffleOn = false;
         let muted = false;
-        let volVal = 75;
+        let volVal = 85;
         let compactLeft = false;
 
         const leftCover = document.getElementById('leftCover');
+        const directPlayer = document.getElementById('direct-player');
         const ytFrame = document.getElementById('yt-frame');
         const ytWatchLink = document.getElementById('ytWatchLink');
-        const overlayYtBtn = document.getElementById('overlayYtBtn');
-        const playingCardOverlay = document.getElementById('playingCardOverlay');
         const centerPlayBtn = document.getElementById('centerPlayBtn');
         const rightPlayBtn = document.getElementById('rightPlayBtn');
+
+        directPlayer.volume = volVal / 100;
+        directPlayer.addEventListener('ended', () => {
+            if (loopAll && songs.length === 1) {
+                directPlayer.currentTime = 0;
+                directPlayer.play();
+            } else {
+                nextSong();
+            }
+        });
 
         function makeEmbedUrl(song, autoPlay) {
             const m = muted ? 1 : 0;
@@ -951,15 +955,18 @@
                 const active = idx === currentIdx;
                 const el = document.createElement('div');
                 el.className = `glass-card song-row ${active ? 'active-track' : ''}`;
+                const badge = s.type === 'direct'
+                    ? `<span class="mp4-chip">MP4</span>`
+                    : `<span class="yt-chip"><i class="fa-brands fa-youtube"></i></span>`;
                 el.innerHTML = `
                     <div class="song-thumb">
-                        <img src="https://i.ytimg.com/vi/${s.videoId}/hqdefault.jpg" alt="">
+                        <img src="${s.thumb}" alt="">
                     </div>
                     <div class="song-row-info">
                         <div class="song-row-title">${idx + 1}. ${s.title}</div>
                         <div class="song-row-sub">${s.artist}</div>
                     </div>
-                    <span class="yt-chip"><i class="fa-brands fa-youtube"></i></span>
+                    ${badge}
                 `;
                 el.onclick = () => selectSong(idx, true);
                 box.appendChild(el);
@@ -970,12 +977,14 @@
             currentIdx = (idx + songs.length) % songs.length;
             const s = songs[currentIdx];
 
-            leftCover.src = `https://i.ytimg.com/vi/${s.videoId}/hqdefault.jpg`;
+            leftCover.src = s.thumb;
             document.getElementById('leftTitle').textContent = s.title;
             document.getElementById('leftArtist').textContent = s.artist;
             document.getElementById('leftTag').textContent = s.tag;
             ytWatchLink.href = s.watchUrl;
-            overlayYtBtn.href = s.watchUrl;
+            ytWatchLink.innerHTML = s.type === 'direct'
+                ? '<i class="fa-solid fa-circle-play" style="color:#34d399;"></i> เปิดไฟล์เต็ม'
+                : '<i class="fa-brands fa-youtube" style="color:#fb7185;"></i> YouTube';
 
             if (autoPlay) {
                 playCurrent();
@@ -988,23 +997,56 @@
         function playCurrent() {
             const s = songs[currentIdx];
             leftCover.classList.add('is-hidden');
-            playingCardOverlay.classList.add('is-visible');
-            ytFrame.src = makeEmbedUrl(s, true);
+
+            if (s.type === 'direct') {
+                ytFrame.style.display = 'none';
+                ytFrame.src = '';
+
+                directPlayer.style.display = 'block';
+                if (directPlayer.src !== s.mediaUrl) {
+                    directPlayer.src = s.mediaUrl;
+                }
+                directPlayer.muted = muted;
+                directPlayer.volume = volVal / 100;
+                directPlayer.play().catch(() => {});
+            } else {
+                directPlayer.pause();
+                directPlayer.style.display = 'none';
+
+                ytFrame.style.display = 'block';
+                ytFrame.src = makeEmbedUrl(s, true);
+            }
+
             playing = true;
             syncPlayIcons();
         }
 
         function stopSong() {
+            directPlayer.pause();
+            directPlayer.currentTime = 0;
+            directPlayer.style.display = 'none';
+
             ytFrame.src = '';
-            playingCardOverlay.classList.remove('is-visible');
+            ytFrame.style.display = 'none';
+
             leftCover.classList.remove('is-hidden');
             playing = false;
             syncPlayIcons();
         }
 
         function togglePlayPause() {
-            if (playing) stopSong();
-            else playCurrent();
+            const s = songs[currentIdx];
+            if (playing) {
+                if (s.type === 'direct') {
+                    directPlayer.pause();
+                    playing = false;
+                    syncPlayIcons();
+                } else {
+                    stopSong();
+                }
+            } else {
+                playCurrent();
+            }
         }
 
         function prevSong() {
@@ -1035,13 +1077,16 @@
             volVal = Number(v);
             muted = volVal === 0;
             document.getElementById('volNum').textContent = `${volVal}%`;
+            directPlayer.volume = volVal / 100;
+            directPlayer.muted = muted;
             syncVolIcon();
         }
 
         function toggleMute() {
             muted = !muted;
+            directPlayer.muted = muted;
             syncVolIcon();
-            if (playing) {
+            if (playing && songs[currentIdx].type === 'youtube') {
                 ytFrame.src = makeEmbedUrl(songs[currentIdx], true);
             }
         }
@@ -1099,17 +1144,32 @@
             const title = document.getElementById('mTitle').value.trim();
             const artist = document.getElementById('mArtist').value.trim() || 'EasyHit Custom';
             const url = document.getElementById('mUrl').value.trim();
-            const vid = parseYtId(url);
-            if (!title || !vid) return;
+            if (!title || !url) return;
 
-            songs.push({
-                title,
-                artist,
-                tag: 'YouTube Custom',
-                videoId: vid,
-                watchUrl: url,
-                start: 0
-            });
+            const vid = parseYtId(url);
+            if (vid) {
+                songs.push({
+                    type: "youtube",
+                    title,
+                    artist,
+                    tag: "YouTube Custom",
+                    videoId: vid,
+                    thumb: `https://i.ytimg.com/vi/${vid}/hqdefault.jpg`,
+                    watchUrl: url,
+                    start: 0
+                });
+            } else {
+                songs.push({
+                    type: "direct",
+                    title,
+                    artist,
+                    tag: "ไฟล์เสียงตรง MP4",
+                    mediaUrl: url,
+                    thumb: "https://i.ytimg.com/vi/RZskjmVKkzA/hqdefault.jpg",
+                    watchUrl: url
+                });
+            }
+
             document.getElementById('mTitle').value = '';
             document.getElementById('mArtist').value = '';
             document.getElementById('mUrl').value = '';
