@@ -429,6 +429,119 @@
     .col-chat     { width: 25%; }
     .col-days     { width: 18%; }
     .col-combo    { width: 35%; }
+
+    /* =================================================================
+       TOP-RIGHT NEON RADIO PLAYER (TOP: 60PX, WIDTH: 240PX)
+       ================================================================= */
+    .radio-widget-fixed {
+      position: fixed;
+      top: 60px;
+      right: 16px;
+      width: 240px;
+      z-index: 40;
+      background: rgba(5, 8, 22, 0.94);
+      border-radius: 12px;
+      border: 1.8px solid #00f3ff;
+      box-shadow:
+        0 0 12px rgba(0, 243, 255, 0.65),
+        0 0 18px rgba(230, 0, 255, 0.45),
+        inset 0 0 10px rgba(0, 243, 255, 0.25);
+      padding: 6px 8px;
+      backdrop-filter: blur(6px);
+    }
+
+    /* Push right column down slightly so top: 60px radio doesn't overlap top: 100px box */
+    .right-column-with-radio {
+      margin-top: 38px;
+    }
+
+    .radio-btn {
+      flex: 1;
+      height: 26px;
+      border-radius: 7px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      background: rgba(12, 18, 44, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #e2e8f0;
+      user-select: none;
+    }
+
+    .radio-btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .radio-btn:active {
+      transform: scale(0.95);
+    }
+
+    .radio-btn-play {
+      border-color: #00f3ff;
+      color: #4df7ff;
+      box-shadow: 0 0 6px rgba(0, 243, 255, 0.45);
+    }
+    .radio-btn-play.active, .radio-btn-play:hover {
+      background: rgba(0, 243, 255, 0.25);
+      box-shadow: 0 0 10px rgba(0, 243, 255, 0.85);
+      color: #ffffff;
+    }
+
+    .radio-btn-stop {
+      border-color: #ff1493;
+      color: #ff47b6;
+      box-shadow: 0 0 6px rgba(255, 20, 147, 0.45);
+    }
+    .radio-btn-stop.active, .radio-btn-stop:hover {
+      background: rgba(255, 20, 147, 0.25);
+      box-shadow: 0 0 10px rgba(255, 20, 147, 0.85);
+      color: #ffffff;
+    }
+
+    .radio-btn-util {
+      border-color: #d500f9;
+      color: #f054ff;
+    }
+    .radio-btn-util:hover {
+      background: rgba(213, 0, 249, 0.25);
+      box-shadow: 0 0 8px rgba(213, 0, 249, 0.75);
+      color: #ffffff;
+    }
+
+    .radio-btn-mute.muted {
+      border-color: #ff9900;
+      color: #ffe600;
+      background: rgba(255, 153, 0, 0.25);
+      box-shadow: 0 0 8px rgba(255, 153, 0, 0.8);
+    }
+
+    /* Animated Equalizer Bars */
+    .eq-bar {
+      width: 2.5px;
+      height: 10px;
+      background: #00f3ff;
+      border-radius: 2px;
+      box-shadow: 0 0 5px #00f3ff;
+      animation: eqBounce 0.7s ease-in-out infinite alternate;
+    }
+    .eq-bar:nth-child(2) { animation-delay: 0.2s; background: #ff1493; box-shadow: 0 0 5px #ff1493; }
+    .eq-bar:nth-child(3) { animation-delay: 0.4s; background: #ffe600; box-shadow: 0 0 5px #ffe600; }
+    .eq-bar:nth-child(4) { animation-delay: 0.15s; background: #e600ff; box-shadow: 0 0 5px #e600ff; }
+
+    .eq-paused .eq-bar {
+      animation: none;
+      height: 3px;
+      opacity: 0.45;
+    }
+
+    @keyframes eqBounce {
+      0% { height: 3px; }
+      100% { height: 11px; }
+    }
   </style>
 </head>
 <body>
@@ -440,6 +553,62 @@
     <div class="side-beams-left"></div>
     <div class="side-beams-right"></div>
     <div class="cyber-floor"></div>
+  </div>
+
+  <!-- ==================== TOP-RIGHT NEON RADIO (60px FROM TOP) ==================== -->
+  <div class="radio-widget-fixed" id="radioWidget">
+    <!-- Hidden Audio Stream Element -->
+    <audio id="radioStream" autoplay="Yes" src="https://radio9.plathong.net/7264/;stream.mp3?type=http"></audio>
+
+    <!-- Top Status Row -->
+    <div class="flex items-center justify-between mb-1.5 px-0.5">
+      <div class="flex items-center gap-1.5">
+        <span id="onAirDot" class="w-2 h-2 rounded-full bg-cyan-400 shadow-[0_0_8px_#00f3ff]"></span>
+        <span class="text-[11px] font-extrabold tracking-wide text-glow-cyan">WAIZA RADIO</span>
+      </div>
+      <div class="flex items-center gap-1.5">
+        <span id="volDisplay" class="text-[10px] font-bold text-glow-yellow">80%</span>
+        <div id="eqContainer" class="flex items-end gap-[2px] h-3">
+          <span class="eq-bar"></span>
+          <span class="eq-bar"></span>
+          <span class="eq-bar"></span>
+          <span class="eq-bar"></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 5 Neon Control Buttons -->
+    <div class="flex items-center gap-1">
+      <!-- 1. ปุ่มเปิด (Play) -->
+      <button type="button" id="btnPlay" class="radio-btn radio-btn-play active" title="เปิดวิทยุ (Play)">
+        <svg class="w-3 h-3 mr-0.5" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+        <span>เปิด</span>
+      </button>
+
+      <!-- 2. ปุ่มปิด (Stop/Pause) -->
+      <button type="button" id="btnStop" class="radio-btn radio-btn-stop" title="ปิดวิทยุ (Stop)">
+        <svg class="w-3 h-3 mr-0.5" viewBox="0 0 24 24" fill="currentColor"><path d="M6 6h12v12H6z"/></svg>
+        <span>ปิด</span>
+      </button>
+
+      <!-- 3. ปุ่มลดเสียง (Vol -) -->
+      <button type="button" id="btnVolDown" class="radio-btn radio-btn-util" title="ลดเสียง">
+        <span>-</span>
+      </button>
+
+      <!-- 4. ปุ่มเพิ่มเสียง (Vol +) -->
+      <button type="button" id="btnVolUp" class="radio-btn radio-btn-util" title="เพิ่มเสียง">
+        <span>+</span>
+      </button>
+
+      <!-- 5. ปุ่มปิด/เปิดเสียง (Mute) -->
+      <button type="button" id="btnMute" class="radio-btn radio-btn-util radio-btn-mute" title="ปิด/เปิดเสียง">
+        <svg id="iconSpeaker" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+          <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+        </svg>
+      </button>
+    </div>
   </div>
 
   <!-- Main 3-Section Layout: Left (250px) | Open Center | Right (240px) -->
@@ -570,7 +739,7 @@
     <div class="center-open-space" aria-hidden="true"></div>
 
     <!-- ==================== RIGHT SIDEBAR (240px) ==================== -->
-    <aside class="right-column">
+    <aside class="right-column right-column-with-radio">
       
       <!-- Right Header Banner: แพ็ควันแชท มีให้เลือกหลายแพ็ค -->
       <div class="neon-card border-purple-header px-2 py-2 flex items-center justify-between">
@@ -671,6 +840,100 @@
     </aside>
 
   </main>
+
+  <script>
+    (function () {
+      const audio = document.getElementById('radioStream');
+      const btnPlay = document.getElementById('btnPlay');
+      const btnStop = document.getElementById('btnStop');
+      const btnVolDown = document.getElementById('btnVolDown');
+      const btnVolUp = document.getElementById('btnVolUp');
+      const btnMute = document.getElementById('btnMute');
+      const volDisplay = document.getElementById('volDisplay');
+      const eqContainer = document.getElementById('eqContainer');
+      const onAirDot = document.getElementById('onAirDot');
+      const iconSpeaker = document.getElementById('iconSpeaker');
+
+      const STREAM_URL = 'https://radio9.plathong.net/7264/;stream.mp3?type=http';
+      audio.volume = 0.8;
+
+      function setPlayingUI(isPlaying) {
+        if (isPlaying) {
+          btnPlay.classList.add('active');
+          btnStop.classList.remove('active');
+          eqContainer.classList.remove('eq-paused');
+          onAirDot.className = 'w-2 h-2 rounded-full bg-cyan-400 shadow-[0_0_8px_#00f3ff]';
+        } else {
+          btnPlay.classList.remove('active');
+          btnStop.classList.add('active');
+          eqContainer.classList.add('eq-paused');
+          onAirDot.className = 'w-2 h-2 rounded-full bg-pink-500 shadow-[0_0_8px_#ff1493]';
+        }
+      }
+
+      function updateVolumeUI() {
+        if (audio.muted || audio.volume === 0) {
+          volDisplay.textContent = 'MUTE';
+          btnMute.classList.add('muted');
+          iconSpeaker.innerHTML = '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line>';
+        } else {
+          volDisplay.textContent = Math.round(audio.volume * 100) + '%';
+          btnMute.classList.remove('muted');
+          iconSpeaker.innerHTML = '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>';
+        }
+      }
+
+      // 1. ปุ่มเปิด (Play & Reconnect live stream)
+      btnPlay.addEventListener('click', () => {
+        if (audio.paused) {
+          audio.src = STREAM_URL;
+          audio.load();
+          audio.play().then(() => setPlayingUI(true)).catch(() => setPlayingUI(false));
+        }
+      });
+
+      // 2. ปุ่มปิด (Stop stream)
+      btnStop.addEventListener('click', () => {
+        audio.pause();
+        audio.removeAttribute('src');
+        audio.load();
+        setPlayingUI(false);
+      });
+
+      // 3. ปุ่มลดเสียง (Vol -)
+      btnVolDown.addEventListener('click', () => {
+        audio.muted = false;
+        audio.volume = Math.max(0, Math.round((audio.volume - 0.1) * 10) / 10);
+        updateVolumeUI();
+      });
+
+      // 4. ปุ่มเพิ่มเสียง (Vol +)
+      btnVolUp.addEventListener('click', () => {
+        audio.muted = false;
+        audio.volume = Math.min(1, Math.round((audio.volume + 0.1) * 10) / 10);
+        updateVolumeUI();
+      });
+
+      // 5. ปุ่มปิด/เปิดเสียง (Mute Toggle)
+      btnMute.addEventListener('click', () => {
+        audio.muted = !audio.muted;
+        updateVolumeUI();
+      });
+
+      // Sync UI with browser autoplay behavior
+      audio.addEventListener('playing', () => setPlayingUI(true));
+      audio.addEventListener('pause', () => setPlayingUI(false));
+
+      window.addEventListener('load', () => {
+        const playPromise = audio.play();
+        if (playPromise !== undefined) {
+          playPromise
+            .then(() => setPlayingUI(true))
+            .catch(() => setPlayingUI(false));
+        }
+      });
+    })();
+  </script>
 
 </body>
 </html>
