@@ -36,7 +36,7 @@
             pointer-events: none;
         }
 
-        /* ด้านบนห่าง 60px และเลื่อนฝั่งซ้ายเข้ามาใกล้ห้องแชท */
+        /* ด้านบนห่าง 60px และเลื่อนฝั่งซ้ายออกซ้าย 22px ให้พ้นบอท */
         .xat-split-wrapper {
             position: fixed;
             inset: 0;
@@ -45,11 +45,11 @@
             height: 100%;
             display: flex;
             justify-content: space-between;
-            padding: 60px 8px 12px 72px;
+            padding: 60px 8px 12px 50px;
             pointer-events: none;
         }
 
-        /* คอลัมน์ฝั่งซ้าย (เพิ่มความกว้างอีก 30px จาก 244px เป็น 274px) */
+        /* คอลัมน์ฝั่งซ้าย (คงความกว้าง 274px) */
         .left-column {
             width: 274px;
             height: 100%;
@@ -668,7 +668,7 @@
 
     <div class="xat-split-wrapper">
 
-        <!-- ==================== ฝั่งซ้าย (กว้าง 274px เพิ่ม +30px) ==================== -->
+        <!-- ==================== ฝั่งซ้าย (เลื่อนออกซ้ายพ้นบอท) ==================== -->
         <div class="left-column">
             <div class="glass-panel left-main-card">
                 <!-- 1. หัวข้อสถานี + ป้าย ON AIR / LOOP ALL -->
