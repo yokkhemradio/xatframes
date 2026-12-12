@@ -36,7 +36,7 @@
             pointer-events: none;
         }
 
-        /* ปรับระยะห่างด้านบน 60px และชิดซ้ายมากขึ้นเพื่อไม่บังปุ่มห้องแชท */
+        /* ด้านบนห่าง 60px และเพิ่ม padding-left เพื่อขยับฝั่งซ้ายเข้ามาใกล้ห้องแชท */
         .xat-split-wrapper {
             position: fixed;
             inset: 0;
@@ -45,13 +45,13 @@
             height: 100%;
             display: flex;
             justify-content: space-between;
-            padding: 60px 6px 12px 4px;
+            padding: 60px 8px 12px 72px;
             pointer-events: none; /* พื้นที่ว่างตรงกลางคลิกทะลุเข้าห้องแชทได้ */
         }
 
-        /* คอลัมน์ฝั่งซ้าย (กระชับชิดขอบซ้าย ไม่ทับปุ่มไอคอนแชท) */
+        /* คอลัมน์ฝั่งซ้าย */
         .left-column {
-            width: 215px;
+            width: 225px;
             height: 100%;
             display: flex;
             flex-direction: column;
@@ -587,7 +587,7 @@
 
     <div class="xat-split-wrapper">
 
-        <!-- ==================== ฝั่งซ้าย (ชิดขอบซ้าย ไม่ทับปุ่มห้องแชท) ==================== -->
+        <!-- ==================== ฝั่งซ้าย (ขยับเข้าหาห้องแชทมากขึ้น) ==================== -->
         <div class="left-column">
             <!-- 1. แผงปุ่มควบคุม -->
             <div class="glass-box top-control-dock">
@@ -742,7 +742,7 @@
             {
                 title: "[NEW] เพลงใหม่ล่าสุด 2026 ฟังยาวๆ | รวมเพลงฮิต Vol.160",
                 artist: "EasyHit YouTube Mix",
-                tag: "Vol.160 • เพลงใหม่ 2026",
+                tag: "Vol.160 • เพลงใหม่ล่าสุด 2026",
                 videoId: "Ut62HARki2w",
                 start: 0
             },
