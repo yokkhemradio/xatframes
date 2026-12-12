@@ -36,7 +36,7 @@
             pointer-events: none;
         }
 
-        /* ด้านบนห่าง 60px และเลื่อนฝั่งซ้ายเข้ามาใกล้ห้องแชท (พ้นแถบไอคอนซ้ายสุด ไม่บังปุ่มห้องแชท) */
+        /* ด้านบนห่าง 60px และเลื่อนฝั่งซ้ายเข้ามาใกล้ห้องแชท */
         .xat-split-wrapper {
             position: fixed;
             inset: 0;
@@ -49,9 +49,9 @@
             pointer-events: none;
         }
 
-        /* คอลัมน์ฝั่งซ้าย (จัดตามภาพ 77.jpg) */
+        /* คอลัมน์ฝั่งซ้าย (เพิ่มความกว้างอีก 20px จาก 224px เป็น 244px) */
         .left-column {
-            width: 224px;
+            width: 244px;
             height: 100%;
             display: flex;
             flex-direction: column;
@@ -101,7 +101,7 @@
             box-shadow: 0 0 14px rgba(0, 229, 255, 0.22);
         }
 
-        /* ==================== ฝั่งซ้ายตามแบบภาพ 77.jpg ==================== */
+        /* ==================== ฝั่งซ้าย ==================== */
         .left-main-card {
             border-radius: 18px;
             padding: 10px;
@@ -257,7 +257,6 @@
             border-color: #00e5ff;
         }
 
-        /* ข้อมูลเพลงตรงกลางตามภาพ 77.jpg */
         .song-meta-center {
             text-align: center;
             display: flex;
@@ -295,7 +294,6 @@
             text-overflow: ellipsis;
         }
 
-        /* แถบคำแนะนำตรงกลางตามภาพ 77.jpg */
         .tip-banner {
             width: 100%;
             padding: 5px 6px;
@@ -308,7 +306,6 @@
             line-height: 1.35;
         }
 
-        /* แถบปุ่มควบคุมด้านล่างฝั่งซ้ายตามภาพ 77.jpg */
         .left-transport-row {
             display: flex;
             align-items: center;
@@ -358,7 +355,6 @@
             box-shadow: 0 0 14px rgba(0, 229, 255, 0.45);
         }
 
-        /* แถบเสียงและปุ่มโหมดกรอบแชทด้านล่างสุด */
         .left-bottom-bar {
             display: flex;
             align-items: center;
@@ -672,7 +668,7 @@
 
     <div class="xat-split-wrapper">
 
-        <!-- ==================== ฝั่งซ้าย (จัดตามภาพ 77.jpg) ==================== -->
+        <!-- ==================== ฝั่งซ้าย (กว้าง 244px เพิ่ม +20px) ==================== -->
         <div class="left-column">
             <div class="glass-panel left-main-card">
                 <!-- 1. หัวข้อสถานี + ป้าย ON AIR / LOOP ALL -->
@@ -742,7 +738,7 @@
                 <div class="left-bottom-bar">
                     <div class="vol-wrap">
                         <i id="volIcon" class="fa-solid fa-volume-high" onclick="toggleMute()"></i>
-                        <input type="range" id="volRange" min="0" max="100" value="75" style="width:76px;" oninput="changeVolume(this.value)">
+                        <input type="range" id="volRange" min="0" max="100" value="75" style="width:86px;" oninput="changeVolume(this.value)">
                         <span class="vol-num" id="volNum">75%</span>
                     </div>
                     <button type="button" class="chat-mode-btn" onclick="toggleCompactLeft()" title="โหมดกรอบแชท">
@@ -893,7 +889,7 @@
             const m = muted ? 1 : 0;
             const s = song.start > 0 ? `&start=${song.start}` : '';
             const lp = loopAll ? `&loop=1&playlist=${song.videoId}` : '';
-            return `https://www.youtube.com/embed/${song.videoId}?autoplay=${autoPlay ? 1 : 0}&mute=${m}&rel=0&playsinline=1${lp}${s}`;
+            return `https://www.youtube-nocookie.com/embed/${song.videoId}?autoplay=${autoPlay ? 1 : 0}&mute=${m}&rel=0&playsinline=1${lp}${s}`;
         }
 
         function renderList() {
@@ -1010,7 +1006,7 @@
 
         function toggleCompactLeft() {
             compactLeft = !compactLeft;
-            document.querySelector('.left-column').style.width = compactLeft ? '200px' : '224px';
+            document.querySelector('.left-column').style.width = compactLeft ? '220px' : '244px';
         }
 
         function syncPlayIcons() {
