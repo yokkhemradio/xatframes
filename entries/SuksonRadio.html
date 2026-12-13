@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>EasyHit ห้องเพลงฮิตฟังสบายๆ</title>
+    <title>SuksonRadio ห้องเพลงเพื่อความสุขของคนซุกซน</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -43,7 +43,7 @@
             height: 100%;
             display: flex;
             justify-content: space-between;
-            padding: 60px 8px 12px 50px;
+            padding: 60px 38px 12px 50px;
             pointer-events: none;
         }
 
@@ -197,7 +197,7 @@
             border: 1px solid rgba(103, 232, 249, 0.4);
         }
 
-        /* กรอบจอวิดีโอหลัก */
+        /* กรอบจอวิดีโอ / ภาพวิทยุหลัก */
         .media-stage {
             width: 100%;
             aspect-ratio: 16 / 9;
@@ -222,6 +222,23 @@
         .cover-overlay.is-hidden {
             opacity: 0;
             pointer-events: none;
+        }
+
+        .img-en-tag {
+            position: absolute;
+            left: 6px;
+            bottom: 6px;
+            z-index: 5;
+            font-size: 7.5px;
+            font-weight: 600;
+            letter-spacing: 0.4px;
+            padding: 1.5px 6px;
+            border-radius: 5px;
+            background: rgba(15, 23, 42, 0.78);
+            color: #fde68a;
+            border: 1px solid rgba(251, 191, 36, 0.45);
+            pointer-events: none;
+            display: none;
         }
 
         /* วิดีโอ MP4 ตรง (เล่นได้ 100% ใน xat) */
@@ -589,6 +606,17 @@
             flex-shrink: 0;
         }
 
+        .radio-chip {
+            font-size: 7.5px;
+            font-weight: 700;
+            padding: 2px 5px;
+            border-radius: 6px;
+            background: rgba(251, 191, 36, 0.22);
+            color: #fde68a;
+            border: 1px solid rgba(251, 191, 36, 0.45);
+            flex-shrink: 0;
+        }
+
         .yt-chip {
             font-size: 8px;
             padding: 2px 5px;
@@ -697,6 +725,7 @@
 <body>
 
     <video id="bg-video" class="bg-video" src="" autoplay loop muted playsinline preload="auto"></video>
+    <audio id="radio-player" preload="none"></audio>
 
     <div class="xat-split-wrapper">
 
@@ -708,8 +737,8 @@
                             <i class="fa-solid fa-headphones-simple"></i>
                         </div>
                         <div style="min-width:0;">
-                            <div class="station-title">EasyHit <span style="color:#7dd3fc; font-weight:400;">ห้องเพลงฮิตฟัง...</span></div>
-                            <div class="station-sub"><span class="live-dot"></span> สถานีเพลงสตริงเพราะคัดพิเศษ 24 ชม.</div>
+                            <div class="station-title">SuksonRadio <span style="color:#7dd3fc; font-weight:400;">ห้องเพลงเพื่อความสุขของคนซุกซน</span></div>
+                            <div class="station-sub"><span class="live-dot"></span> สถานีเพลงเพราะฟังสบาย 24 ชม.</div>
                         </div>
                     </div>
                     <div class="top-badges">
@@ -718,13 +747,14 @@
                     </div>
                 </div>
 
-                <!-- กรอบวิดีโอ: เล่นไฟล์ MP4 ตรงดังแน่นอน 100% -->
+                <!-- กรอบวิดีโอ / ภาพวิทยุ -->
                 <div class="media-stage">
-                    <img id="leftCover" class="cover-overlay" src="https://i.ytimg.com/vi/RZskjmVKkzA/hqdefault.jpg" alt="EasyHit" onclick="playCurrent()">
+                    <img id="leftCover" class="cover-overlay" src="https://i.ytimg.com/vi/RZskjmVKkzA/hqdefault.jpg" alt="SuksonRadio" onclick="playCurrent()">
+                    <span id="imgEnTag" class="img-en-tag"></span>
                     <video id="direct-player" playsinline preload="auto"></video>
                     <iframe id="yt-frame"
                             src=""
-                            title="EasyHit Player"
+                            title="SuksonRadio Player"
                             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                             referrerpolicy="strict-origin-when-cross-origin"
                             allowfullscreen></iframe>
@@ -737,12 +767,12 @@
                 <div class="song-meta-center">
                     <div class="vol-pill" id="leftTag">Vol.1 • ไฟล์เสียงตรง MP4 (ดัง 100%)</div>
                     <div class="song-main-title" id="leftTitle">[NEW] เพลงใหม่ล่าสุด 2026 ฟังยาวๆ | รวมเพลงฮิตในTikTok | เพลงเพราะๆ ฟังสบายๆ 2026 Vol.1</div>
-                    <div class="song-sub-artist" id="leftArtist">EasyHit Direct Stream</div>
+                    <div class="song-sub-artist" id="leftArtist">EasyHit Direct Stream (EH1)</div>
                 </div>
 
                 <div class="tip-banner">
                     <i class="fa-solid fa-volume-high" style="color:#34d399;"></i>
-                    กดปุ่ม Play ด้านล่างเพื่อเริ่มเล่นเพลงได้ทันที ปรับระดับเสียงได้จริง
+                    กดปุ่ม Play ด้านล่างเพื่อเริ่มเล่นเพลงหรือวิทยุได้ทันที ปรับระดับเสียงได้จริง
                 </div>
 
                 <div class="left-transport-row">
@@ -799,7 +829,7 @@
                 <div class="list-header">
                     <div class="list-title">
                         <i class="fa-solid fa-music" style="color:#fbbf24; font-size:10px;"></i>
-                        <span>รายชื่อเพลงแนะนำ</span>
+                        <span>รายชื่อเพลง & วิทยุ</span>
                     </div>
                     <span class="list-count" id="songCount">8 เพลง</span>
                 </div>
@@ -810,7 +840,7 @@
                     <span class="status-msg" id="statusLabel"><i class="fa-solid fa-wave-square"></i> พร้อมเล่น</span>
                     <div class="clock-box">
                         <div class="t" id="clockT">00:00:00</div>
-                        <div class="d" id="clockD">12/12/2026</div>
+                        <div class="d" id="clockD">14/12/2026</div>
                     </div>
                 </div>
             </div>
@@ -820,10 +850,10 @@
 
     <div class="modal-bg" id="addModal">
         <div class="glass-panel modal-box">
-            <h4><i class="fa-solid fa-circle-plus" style="color:#fbbf24;"></i> เพิ่มเพลง (ลิงก์ MP4 / MP3 / YouTube)</h4>
-            <input type="text" id="mTitle" placeholder="ชื่อเพลง">
+            <h4><i class="fa-solid fa-circle-plus" style="color:#fbbf24;"></i> เพิ่มเพลง / วิทยุ (MP4 / MP3 / Stream / YouTube)</h4>
+            <input type="text" id="mTitle" placeholder="ชื่อเพลง หรือชื่อห้องวิทยุ">
             <input type="text" id="mArtist" placeholder="ชื่อศิลปิน / หมวดหมู่">
-            <input type="url" id="mUrl" placeholder="ลิงก์ไฟล์ .mp4 / .mp3 หรือ YouTube">
+            <input type="url" id="mUrl" placeholder="ลิงก์ไฟล์ .mp4 / .mp3 / วิทยุ หรือ YouTube">
             <div class="modal-btns">
                 <button type="button" class="btn-no" onclick="closeAddModal()">ยกเลิก</button>
                 <button type="button" class="btn-ok" onclick="saveNewSong()">บันทึก</button>
@@ -840,7 +870,8 @@
                 tag: "Vol.1 • ไฟล์เสียงตรง MP4 (ดัง 100%)",
                 mediaUrl: "https://ia601902.us.archive.org/6/items/eh-1_20261212/EH1.mp4",
                 thumb: "https://i.ytimg.com/vi/RZskjmVKkzA/hqdefault.jpg",
-                watchUrl: "https://ia601902.us.archive.org/6/items/eh-1_20261212/EH1.mp4"
+                watchUrl: "https://ia601902.us.archive.org/6/items/eh-1_20261212/EH1.mp4",
+                enLabel: ""
             },
             {
                 type: "direct",
@@ -849,7 +880,8 @@
                 tag: "Vol.2 • ไฟล์เสียงตรง MP4 (ดัง 100%)",
                 mediaUrl: "https://ia600900.us.archive.org/3/items/eh2_20261212/eh2.mp4",
                 thumb: "https://i.ytimg.com/vi/h9aRYG6-UzA/hqdefault.jpg",
-                watchUrl: "https://ia600900.us.archive.org/3/items/eh2_20261212/eh2.mp4"
+                watchUrl: "https://ia600900.us.archive.org/3/items/eh2_20261212/eh2.mp4",
+                enLabel: ""
             },
             {
                 type: "direct",
@@ -858,7 +890,8 @@
                 tag: "New Music 2026 • ไฟล์เสียงตรง MP4 (ดัง 100%)",
                 mediaUrl: "https://ia903203.us.archive.org/28/items/music_20261212_1517/Music.mp4",
                 thumb: "https://i.ytimg.com/vi/s28cDBryKeQ/hqdefault.jpg",
-                watchUrl: "https://ia903203.us.archive.org/28/items/music_20261212_1517/Music.mp4"
+                watchUrl: "https://ia903203.us.archive.org/28/items/music_20261212_1517/Music.mp4",
+                enLabel: ""
             },
             {
                 type: "direct",
@@ -867,47 +900,48 @@
                 tag: "TikTok Hits 2026 • ไฟล์เสียงตรง MP4 (ดัง 100%)",
                 mediaUrl: "https://ia600808.us.archive.org/5/items/tiktok_20261212/tiktok.mp4",
                 thumb: "https://i.ytimg.com/vi/YTEO5BpSgTI/hqdefault.jpg",
-                watchUrl: "https://ia600808.us.archive.org/5/items/tiktok_20261212/tiktok.mp4"
+                watchUrl: "https://ia600808.us.archive.org/5/items/tiktok_20261212/tiktok.mp4",
+                enLabel: ""
             },
             {
-                type: "youtube",
-                title: "เพลงใต้🔥รวมเพลงใต้ เพลงใต้ เพลงใต้ใหม่ล่าสุด 🎵 เพลงเพราะๆ ฟังสบายๆ เพลงฮิตติดชาร์ท ✨️",
-                artist: "รวมเพลงใต้ฮิตติดชาร์ต",
-                tag: "เพลงใต้ใหม่ล่าสุด",
-                videoId: "PtNZYCLFYCo",
-                thumb: "https://i.ytimg.com/vi/PtNZYCLFYCo/hqdefault.jpg",
-                watchUrl: "https://www.youtube.com/watch?v=PtNZYCLFYCo&t=31s",
-                start: 31
+                type: "radio",
+                title: "Live รักษ์ปักใต้ รวมเพลงเพราะฟังสบายๆ",
+                artist: "Rak Pak Tai Radio",
+                tag: "LIVE RADIO • รักษ์ปักใต้",
+                mediaUrl: "https://radio10.plathong.net/7100/;stream.mp3?type=http",
+                thumb: "https://xatimg.com/image/rRNbJjMMOgOs.png",
+                watchUrl: "https://radio10.plathong.net/7100/;stream.mp3?type=http",
+                enLabel: "Rak Pak Tai"
             },
             {
-                type: "youtube",
-                title: "[NEW] เพลงใหม่ล่าสุด 2026 ฟังยาวๆ | รวมเพลงฮิตในTikTok | เพลงเพราะๆ ฟังสบายๆ 2026 Vol.164",
-                artist: "EasyHit YouTube Mix",
-                tag: "Vol.164 • เพลงใหม่ 2026",
-                videoId: "94Pk4NoHh-A",
-                thumb: "https://i.ytimg.com/vi/94Pk4NoHh-A/hqdefault.jpg",
-                watchUrl: "https://www.youtube.com/watch?v=94Pk4NoHh-A",
-                start: 0
+                type: "radio",
+                title: "Live คนสุรินทร์ เพลงฮิต เพลงเพราะ",
+                artist: "Khon Surin Radio",
+                tag: "LIVE RADIO • คนสุรินทร์",
+                mediaUrl: "https://radio10.plathong.net/7230/;stream.mp3?type=http",
+                thumb: "https://xatimg.com/image/6kRO8jMe2Bwp.png",
+                watchUrl: "https://radio10.plathong.net/7230/;stream.mp3?type=http",
+                enLabel: "Khon Surin"
             },
             {
-                type: "youtube",
-                title: "[NEW] เพลงใหม่ล่าสุด 2026 ฟังยาวๆ | รวมเพลงฮิตในTikTok | เพลงเพราะๆ ฟังสบายๆ 2026 Vol.115",
-                artist: "EasyHit YouTube Mix",
-                tag: "Vol.115 • ฟังสบายๆ",
-                videoId: "zEzTPoco5Fk",
-                thumb: "https://i.ytimg.com/vi/zEzTPoco5Fk/hqdefault.jpg",
-                watchUrl: "https://www.youtube.com/watch?v=zEzTPoco5Fk",
-                start: 0
+                type: "radio",
+                title: "Live สบายๆ เรดิโอ ทุกเพลงเพราะ",
+                artist: "Sabai Sabai Radio",
+                tag: "LIVE RADIO • สบายๆ เรดิโอ",
+                mediaUrl: "https://radio9.plathong.net/7264/;stream.mp3?type=http",
+                thumb: "https://xatimg.com/image/LcOXs7b70Krb.png",
+                watchUrl: "https://radio9.plathong.net/7264/;stream.mp3?type=http",
+                enLabel: "Sabai Sabai Radio"
             },
             {
-                type: "youtube",
-                title: "[NEW] เพลงใหม่ล่าสุด 2026 ฟังยาวๆ | รวมเพลงฮิตในTikTok | เพลงเพราะๆ ฟังสบายๆ 2026 Vol.157",
-                artist: "EasyHit YouTube Mix",
-                tag: "Vol.157 • TikTok Hits 2026",
-                videoId: "rpEgq61mUQc",
-                thumb: "https://i.ytimg.com/vi/rpEgq61mUQc/hqdefault.jpg",
-                watchUrl: "https://www.youtube.com/watch?v=rpEgq61mUQc",
-                start: 0
+                type: "radio",
+                title: "Live ฟ้าคลับ คลับเพลงเพราะฟังตลอดทั้งวัน",
+                artist: "Fah Club Radio",
+                tag: "LIVE RADIO • ฟ้าคลับ",
+                mediaUrl: "https://radio14.plathong.net/7030/;stream.mp3?type=http",
+                thumb: "https://xatimg.com/image/NNBH9LYYxw57.png",
+                watchUrl: "https://radio14.plathong.net/7030/;stream.mp3?type=http",
+                enLabel: "Fah Club"
             }
         ];
 
@@ -920,13 +954,17 @@
         let compactLeft = false;
 
         const leftCover = document.getElementById('leftCover');
+        const imgEnTag = document.getElementById('imgEnTag');
         const directPlayer = document.getElementById('direct-player');
+        const radioPlayer = document.getElementById('radio-player');
         const ytFrame = document.getElementById('yt-frame');
         const ytWatchLink = document.getElementById('ytWatchLink');
         const centerPlayBtn = document.getElementById('centerPlayBtn');
         const rightPlayBtn = document.getElementById('rightPlayBtn');
 
         directPlayer.volume = volVal / 100;
+        radioPlayer.volume = volVal / 100;
+
         directPlayer.addEventListener('ended', () => {
             if (loopAll && songs.length === 1) {
                 directPlayer.currentTime = 0;
@@ -943,6 +981,16 @@
             return `https://www.youtube.com/embed/${song.videoId}?autoplay=${autoPlay ? 1 : 0}&mute=${m}&rel=0&playsinline=1${lp}${s}`;
         }
 
+        function updateEnTag(song) {
+            if (song.enLabel) {
+                imgEnTag.textContent = song.enLabel;
+                imgEnTag.style.display = 'block';
+            } else {
+                imgEnTag.textContent = '';
+                imgEnTag.style.display = 'none';
+            }
+        }
+
         function renderList() {
             const box = document.getElementById('songList');
             document.getElementById('songCount').textContent = `${songs.length} เพลง`;
@@ -952,9 +1000,10 @@
                 const active = idx === currentIdx;
                 const el = document.createElement('div');
                 el.className = `glass-card song-row ${active ? 'active-track' : ''}`;
-                const badge = s.type === 'direct'
-                    ? `<span class="mp4-chip">MP4</span>`
-                    : `<span class="yt-chip"><i class="fa-brands fa-youtube"></i></span>`;
+                let badge = `<span class="yt-chip"><i class="fa-brands fa-youtube"></i></span>`;
+                if (s.type === 'direct') badge = `<span class="mp4-chip">MP4</span>`;
+                if (s.type === 'radio') badge = `<span class="radio-chip">LIVE</span>`;
+
                 el.innerHTML = `
                     <div class="song-thumb">
                         <img src="${s.thumb}" alt="">
@@ -975,13 +1024,19 @@
             const s = songs[currentIdx];
 
             leftCover.src = s.thumb;
+            updateEnTag(s);
             document.getElementById('leftTitle').textContent = s.title;
             document.getElementById('leftArtist').textContent = s.artist;
             document.getElementById('leftTag').textContent = s.tag;
             ytWatchLink.href = s.watchUrl;
-            ytWatchLink.innerHTML = s.type === 'direct'
-                ? '<i class="fa-solid fa-circle-play" style="color:#34d399;"></i> เปิดไฟล์เต็ม'
-                : '<i class="fa-brands fa-youtube" style="color:#fb7185;"></i> YouTube';
+
+            if (s.type === 'direct') {
+                ytWatchLink.innerHTML = '<i class="fa-solid fa-circle-play" style="color:#34d399;"></i> เปิดไฟล์เต็ม';
+            } else if (s.type === 'radio') {
+                ytWatchLink.innerHTML = '<i class="fa-solid fa-radio" style="color:#fde68a;"></i> สตรีมวิทยุ';
+            } else {
+                ytWatchLink.innerHTML = '<i class="fa-brands fa-youtube" style="color:#fb7185;"></i> YouTube';
+            }
 
             if (autoPlay) {
                 playCurrent();
@@ -993,9 +1048,12 @@
 
         function playCurrent() {
             const s = songs[currentIdx];
-            leftCover.classList.add('is-hidden');
+            updateEnTag(s);
 
             if (s.type === 'direct') {
+                leftCover.classList.add('is-hidden');
+                radioPlayer.pause();
+                radioPlayer.removeAttribute('src');
                 ytFrame.style.display = 'none';
                 ytFrame.src = '';
 
@@ -1006,9 +1064,23 @@
                 directPlayer.muted = muted;
                 directPlayer.volume = volVal / 100;
                 directPlayer.play().catch(() => {});
-            } else {
+            } else if (s.type === 'radio') {
                 directPlayer.pause();
                 directPlayer.style.display = 'none';
+                ytFrame.style.display = 'none';
+                ytFrame.src = '';
+
+                leftCover.classList.remove('is-hidden');
+                radioPlayer.src = s.mediaUrl;
+                radioPlayer.muted = muted;
+                radioPlayer.volume = volVal / 100;
+                radioPlayer.play().catch(() => {});
+            } else {
+                leftCover.classList.add('is-hidden');
+                directPlayer.pause();
+                directPlayer.style.display = 'none';
+                radioPlayer.pause();
+                radioPlayer.removeAttribute('src');
 
                 ytFrame.style.display = 'block';
                 ytFrame.src = makeEmbedUrl(s, true);
@@ -1022,6 +1094,9 @@
             directPlayer.pause();
             directPlayer.currentTime = 0;
             directPlayer.style.display = 'none';
+
+            radioPlayer.pause();
+            radioPlayer.removeAttribute('src');
 
             ytFrame.src = '';
             ytFrame.style.display = 'none';
@@ -1038,6 +1113,8 @@
                     directPlayer.pause();
                     playing = false;
                     syncPlayIcons();
+                } else if (s.type === 'radio') {
+                    stopSong();
                 } else {
                     stopSong();
                 }
@@ -1076,12 +1153,15 @@
             document.getElementById('volNum').textContent = `${volVal}%`;
             directPlayer.volume = volVal / 100;
             directPlayer.muted = muted;
+            radioPlayer.volume = volVal / 100;
+            radioPlayer.muted = muted;
             syncVolIcon();
         }
 
         function toggleMute() {
             muted = !muted;
             directPlayer.muted = muted;
+            radioPlayer.muted = muted;
             syncVolIcon();
             if (playing && songs[currentIdx].type === 'youtube') {
                 ytFrame.src = makeEmbedUrl(songs[currentIdx], true);
@@ -1116,7 +1196,9 @@
                 iL.style.marginLeft = '0';
                 iR.className = 'fa-solid fa-pause';
                 iR.style.marginLeft = '0';
-                st.innerHTML = '<i class="fa-solid fa-volume-high"></i> กำลังเล่นเพลง';
+                st.innerHTML = songs[currentIdx].type === 'radio'
+                    ? '<i class="fa-solid fa-radio"></i> กำลังฟังวิทยุสด'
+                    : '<i class="fa-solid fa-volume-high"></i> กำลังเล่นเพลง';
             } else {
                 iL.className = 'fa-solid fa-play';
                 iL.style.marginLeft = '2px';
@@ -1139,7 +1221,7 @@
         }
         function saveNewSong() {
             const title = document.getElementById('mTitle').value.trim();
-            const artist = document.getElementById('mArtist').value.trim() || 'EasyHit Custom';
+            const artist = document.getElementById('mArtist').value.trim() || 'SuksonRadio Custom';
             const url = document.getElementById('mUrl').value.trim();
             if (!title || !url) return;
 
@@ -1153,9 +1235,10 @@
                     videoId: vid,
                     thumb: `https://i.ytimg.com/vi/${vid}/hqdefault.jpg`,
                     watchUrl: url,
-                    start: 0
+                    start: 0,
+                    enLabel: ""
                 });
-            } else {
+            } else if (/\.mp4(\?|$)/i.test(url)) {
                 songs.push({
                     type: "direct",
                     title,
@@ -1163,7 +1246,19 @@
                     tag: "ไฟล์เสียงตรง MP4",
                     mediaUrl: url,
                     thumb: "https://i.ytimg.com/vi/RZskjmVKkzA/hqdefault.jpg",
-                    watchUrl: url
+                    watchUrl: url,
+                    enLabel: ""
+                });
+            } else {
+                songs.push({
+                    type: "radio",
+                    title,
+                    artist,
+                    tag: "LIVE RADIO • สตรีมวิทยุ",
+                    mediaUrl: url,
+                    thumb: "https://xatimg.com/image/rRNbJjMMOgOs.png",
+                    watchUrl: url,
+                    enLabel: artist
                 });
             }
 
