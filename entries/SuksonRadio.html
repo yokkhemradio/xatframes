@@ -102,7 +102,7 @@
             padding: 10px;
             display: flex;
             flex-direction: column;
-            gap: 8px;
+            gap: 7px;
             height: 100%;
             overflow-y: auto;
         }
@@ -241,7 +241,6 @@
             display: none;
         }
 
-        /* วิดีโอ MP4 ตรง (เล่นได้ 100% ใน xat) */
         #direct-player {
             position: absolute;
             inset: 0;
@@ -287,22 +286,22 @@
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 3px;
+            gap: 2px;
         }
 
         .vol-pill {
-            font-size: 9px;
+            font-size: 8.5px;
             font-weight: 600;
             color: #fde68a;
             background: rgba(251, 191, 36, 0.14);
             border: 1px solid rgba(251, 191, 36, 0.35);
-            padding: 1px 9px;
+            padding: 1px 8px;
             border-radius: 999px;
         }
 
         .song-main-title {
             width: 100%;
-            font-size: 11px;
+            font-size: 10.5px;
             font-weight: 700;
             color: #ffffff;
             white-space: nowrap;
@@ -312,23 +311,11 @@
 
         .song-sub-artist {
             width: 100%;
-            font-size: 9.5px;
+            font-size: 9px;
             color: #7dd3fc;
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
-        }
-
-        .tip-banner {
-            width: 100%;
-            padding: 5px 7px;
-            border-radius: 9px;
-            background: rgba(16, 185, 129, 0.16);
-            border: 1px solid rgba(52, 211, 153, 0.38);
-            font-size: 8.5px;
-            color: #a7f3d0;
-            text-align: center;
-            line-height: 1.35;
         }
 
         .left-transport-row {
@@ -336,12 +323,12 @@
             align-items: center;
             justify-content: space-between;
             gap: 4px;
-            padding-top: 2px;
+            padding-top: 1px;
         }
 
         .icon-btn {
-            width: 28px;
-            height: 28px;
+            width: 27px;
+            height: 27px;
             border-radius: 50%;
             border: 1px solid rgba(125, 211, 252, 0.35);
             background: rgba(23, 46, 94, 0.78);
@@ -366,13 +353,13 @@
         }
 
         .center-play-btn {
-            width: 36px;
-            height: 36px;
+            width: 34px;
+            height: 34px;
             border-radius: 50%;
             border: 1.5px solid #ffffff;
             background: linear-gradient(135deg, #38bdf8 0%, #7dd3fc 55%, #fde68a 100%);
             color: #0f294a;
-            font-size: 13px;
+            font-size: 12.5px;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -389,8 +376,7 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 6px;
-            padding-top: 2px;
+            gap: 5px;
         }
 
         .vol-wrap {
@@ -433,14 +419,14 @@
         }
 
         .vol-num {
-            font-size: 9px;
+            font-size: 8.5px;
             color: #cbd5e1;
             font-family: monospace;
         }
 
         .chat-mode-btn {
-            font-size: 8.5px;
-            padding: 3px 7px;
+            font-size: 8px;
+            padding: 3px 6px;
             border-radius: 8px;
             border: 1px solid rgba(251, 191, 36, 0.35);
             background: rgba(23, 46, 94, 0.78);
@@ -450,6 +436,74 @@
             display: flex;
             align-items: center;
             gap: 3px;
+        }
+
+        /* กราฟ EQ สีสวยเต็มความกว้างกรอบ */
+        .eq-box {
+            width: 100%;
+            height: 36px;
+            border-radius: 10px;
+            padding: 5px 7px 4px;
+            background: linear-gradient(180deg, rgba(15, 23, 42, 0.68) 0%, rgba(12, 28, 66, 0.78) 100%);
+            border: 1px solid rgba(125, 211, 252, 0.32);
+            box-shadow: inset 0 1px 4px rgba(0, 229, 255, 0.14);
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 2.5px;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+
+        .eq-bar {
+            flex: 1;
+            height: 22%;
+            min-width: 3px;
+            border-radius: 4px 4px 1px 1px;
+            background: linear-gradient(180deg, #ff4ecd 0%, #fbbf24 45%, #22d3ee 100%);
+            box-shadow: 0 0 6px rgba(34, 211, 238, 0.35);
+            transition: height 0.12s ease-out, opacity 0.2s ease;
+        }
+
+        .eq-box.is-idle .eq-bar {
+            opacity: 0.45;
+            box-shadow: none;
+        }
+
+        /* แถบตัววิ่งด้านใต้ EQ */
+        .marquee-box {
+            width: 100%;
+            border-radius: 9px;
+            padding: 4px 7px;
+            background: linear-gradient(90deg, rgba(14, 165, 233, 0.22), rgba(251, 191, 36, 0.16), rgba(236, 72, 153, 0.22));
+            border: 1px solid rgba(251, 191, 36, 0.38);
+            overflow: hidden;
+            position: relative;
+            flex-shrink: 0;
+        }
+
+        .marquee-track {
+            display: inline-flex;
+            white-space: nowrap;
+            will-change: transform;
+            animation: suksonMarquee 12s linear infinite;
+            font-size: 9px;
+            font-weight: 600;
+            color: #fef08a;
+            text-shadow: 0 0 8px rgba(251, 191, 36, 0.35);
+        }
+
+        .marquee-track span {
+            padding-right: 28px;
+        }
+
+        @keyframes suksonMarquee {
+            0% {
+                transform: translateX(0%);
+            }
+            100% {
+                transform: translateX(-50%);
+            }
         }
 
         .right-top-dock {
@@ -770,11 +824,6 @@
                     <div class="song-sub-artist" id="leftArtist">EasyHit Direct Stream (EH1)</div>
                 </div>
 
-                <div class="tip-banner">
-                    <i class="fa-solid fa-volume-high" style="color:#34d399;"></i>
-                    กดปุ่ม Play ด้านล่างเพื่อเริ่มเล่นเพลงหรือวิทยุได้ทันที ปรับระดับเสียงได้จริง
-                </div>
-
                 <div class="left-transport-row">
                     <button type="button" class="icon-btn" id="shuffleBtn" onclick="toggleShuffle()" title="สุ่มเพลง">
                         <i class="fa-solid fa-shuffle"></i>
@@ -802,6 +851,17 @@
                     <button type="button" class="chat-mode-btn" onclick="toggleCompactLeft()" title="โหมดกรอบแชท">
                         <i class="fa-solid fa-compress"></i> โหมดกรอบแชท
                     </button>
+                </div>
+
+                <!-- กราฟ EQ สีสวยเต็มความกว้างกรอบ -->
+                <div class="eq-box is-idle" id="eqBox" aria-label="Equalizer"></div>
+
+                <!-- ตัววิ่งด้านใต้ EQ -->
+                <div class="marquee-box">
+                    <div class="marquee-track">
+                        <span>♪ SuksonRadio ห้องเพลงเพื่อความสุขของคนซุกซน คนชอบฟังเพลง ♪</span>
+                        <span>♪ SuksonRadio ห้องเพลงเพื่อความสุขของคนซุกซน คนชอบฟังเพลง ♪</span>
+                    </div>
                 </div>
             </div>
         </div>
@@ -961,6 +1021,37 @@
         const ytWatchLink = document.getElementById('ytWatchLink');
         const centerPlayBtn = document.getElementById('centerPlayBtn');
         const rightPlayBtn = document.getElementById('rightPlayBtn');
+        const eqBox = document.getElementById('eqBox');
+
+        const EQ_COUNT = 26;
+        const eqBars = [];
+        for (let i = 0; i < EQ_COUNT; i++) {
+            const bar = document.createElement('div');
+            bar.className = 'eq-bar';
+            eqBox.appendChild(bar);
+            eqBars.push(bar);
+        }
+
+        function tickEq() {
+            const levelScale = muted ? 0.15 : Math.max(0.2, volVal / 100);
+            if (playing) {
+                eqBox.classList.remove('is-idle');
+                const t = performance.now() * 0.008;
+                eqBars.forEach((bar, i) => {
+                    const wave = Math.abs(Math.sin(t + i * 0.52)) * 0.55 + Math.random() * 0.45;
+                    const pct = Math.max(16, Math.min(100, Math.round(wave * 100 * levelScale)));
+                    bar.style.height = `${pct}%`;
+                });
+            } else {
+                eqBox.classList.add('is-idle');
+                eqBars.forEach((bar, i) => {
+                    const rest = 18 + Math.round(Math.abs(Math.sin(i * 0.45)) * 18);
+                    bar.style.height = `${rest}%`;
+                });
+            }
+        }
+        setInterval(tickEq, 110);
+        tickEq();
 
         directPlayer.volume = volVal / 100;
         radioPlayer.volume = volVal / 100;
@@ -1088,6 +1179,7 @@
 
             playing = true;
             syncPlayIcons();
+            tickEq();
         }
 
         function stopSong() {
@@ -1104,6 +1196,7 @@
             leftCover.classList.remove('is-hidden');
             playing = false;
             syncPlayIcons();
+            tickEq();
         }
 
         function togglePlayPause() {
@@ -1113,6 +1206,7 @@
                     directPlayer.pause();
                     playing = false;
                     syncPlayIcons();
+                    tickEq();
                 } else if (s.type === 'radio') {
                     stopSong();
                 } else {
