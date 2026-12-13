@@ -438,15 +438,14 @@
             gap: 3px;
         }
 
-        /* กราฟ EQ สีสวยเต็มความกว้างกรอบ */
+        /* กราฟ EQ ไม่มีกรอบ โทนสีฟ้าขาวเต็มความกว้างกรอบ */
         .eq-box {
             width: 100%;
-            height: 36px;
-            border-radius: 10px;
-            padding: 5px 7px 4px;
-            background: linear-gradient(180deg, rgba(15, 23, 42, 0.68) 0%, rgba(12, 28, 66, 0.78) 100%);
-            border: 1px solid rgba(125, 211, 252, 0.32);
-            box-shadow: inset 0 1px 4px rgba(0, 229, 255, 0.14);
+            height: 32px;
+            padding: 2px 1px;
+            background: transparent;
+            border: none;
+            box-shadow: none;
             display: flex;
             align-items: flex-end;
             justify-content: space-between;
@@ -460,13 +459,13 @@
             height: 22%;
             min-width: 3px;
             border-radius: 4px 4px 1px 1px;
-            background: linear-gradient(180deg, #ff4ecd 0%, #fbbf24 45%, #22d3ee 100%);
-            box-shadow: 0 0 6px rgba(34, 211, 238, 0.35);
+            background: linear-gradient(180deg, #ffffff 0%, #bae6fd 45%, #38bdf8 100%);
+            box-shadow: 0 0 6px rgba(186, 230, 253, 0.55);
             transition: height 0.12s ease-out, opacity 0.2s ease;
         }
 
         .eq-box.is-idle .eq-bar {
-            opacity: 0.45;
+            opacity: 0.5;
             box-shadow: none;
         }
 
@@ -475,8 +474,8 @@
             width: 100%;
             border-radius: 9px;
             padding: 4px 7px;
-            background: linear-gradient(90deg, rgba(14, 165, 233, 0.22), rgba(251, 191, 36, 0.16), rgba(236, 72, 153, 0.22));
-            border: 1px solid rgba(251, 191, 36, 0.38);
+            background: linear-gradient(90deg, rgba(14, 165, 233, 0.22), rgba(186, 230, 253, 0.16), rgba(56, 189, 248, 0.22));
+            border: 1px solid rgba(186, 230, 253, 0.42);
             overflow: hidden;
             position: relative;
             flex-shrink: 0;
@@ -489,8 +488,8 @@
             animation: suksonMarquee 12s linear infinite;
             font-size: 9px;
             font-weight: 600;
-            color: #fef08a;
-            text-shadow: 0 0 8px rgba(251, 191, 36, 0.35);
+            color: #e0f2fe;
+            text-shadow: 0 0 8px rgba(125, 211, 252, 0.45);
         }
 
         .marquee-track span {
@@ -535,17 +534,26 @@
             color: #0c4a6e;
         }
 
-        .add-track-btn {
-            font-size: 9px;
-            padding: 4px 7px;
+        .vol-step-btn {
+            width: 27px;
+            height: 27px;
             border-radius: 8px;
-            border: 1px solid rgba(0, 229, 255, 0.45);
-            background: linear-gradient(90deg, rgba(14, 165, 233, 0.35), rgba(251, 191, 36, 0.25));
-            color: #ffffff;
+            border: 1px solid rgba(125, 211, 252, 0.45);
+            background: linear-gradient(180deg, rgba(56, 189, 248, 0.28), rgba(23, 46, 94, 0.85));
+            color: #e0f2fe;
             cursor: pointer;
+            font-size: 10px;
+            font-weight: 700;
             display: flex;
             align-items: center;
-            gap: 3px;
+            justify-content: center;
+            transition: all 0.15s ease;
+        }
+
+        .vol-step-btn:hover {
+            color: #ffffff;
+            border-color: #7dd3fc;
+            background: rgba(56, 189, 248, 0.42);
         }
 
         .right-list-card {
@@ -711,69 +719,6 @@
             color: #e2e8f0;
             font-size: 8px;
         }
-
-        .modal-bg {
-            position: fixed;
-            inset: 0;
-            background: rgba(15, 23, 42, 0.72);
-            backdrop-filter: blur(6px);
-            display: none;
-            align-items: center;
-            justify-content: center;
-            z-index: 99999;
-            pointer-events: auto;
-        }
-
-        .modal-box {
-            width: 310px;
-            padding: 16px;
-            border-radius: 18px;
-        }
-
-        .modal-box h4 {
-            font-size: 13px;
-            color: #7dd3fc;
-            margin-bottom: 8px;
-        }
-
-        .modal-box input {
-            width: 100%;
-            padding: 7px 9px;
-            margin-bottom: 7px;
-            border-radius: 9px;
-            border: 1px solid rgba(125, 211, 252, 0.35);
-            background: rgba(15, 23, 42, 0.8);
-            color: #fff;
-            font-size: 11px;
-        }
-
-        .modal-btns {
-            display: flex;
-            justify-content: flex-end;
-            gap: 6px;
-            margin-top: 4px;
-        }
-
-        .btn-ok {
-            background: linear-gradient(90deg, #38bdf8, #3b82f6);
-            color: #ffffff;
-            font-weight: 700;
-            border: none;
-            padding: 5px 12px;
-            border-radius: 8px;
-            font-size: 11px;
-            cursor: pointer;
-        }
-
-        .btn-no {
-            background: rgba(255, 255, 255, 0.18);
-            color: #fff;
-            border: none;
-            padding: 5px 10px;
-            border-radius: 8px;
-            font-size: 11px;
-            cursor: pointer;
-        }
     </style>
 </head>
 <body>
@@ -853,7 +798,7 @@
                     </button>
                 </div>
 
-                <!-- กราฟ EQ สีสวยเต็มความกว้างกรอบ -->
+                <!-- กราฟ EQ ไม่มีกรอบ โทนสีฟ้าขาวเต็มความกว้างกรอบ -->
                 <div class="eq-box is-idle" id="eqBox" aria-label="Equalizer"></div>
 
                 <!-- ตัววิ่งด้านใต้ EQ -->
@@ -880,8 +825,11 @@
                 <button type="button" class="icon-btn" onclick="nextSong()" title="เพลงถัดไป">
                     <i class="fa-solid fa-forward-step"></i>
                 </button>
-                <button type="button" class="add-track-btn" onclick="openAddModal()">
-                    <i class="fa-solid fa-plus" style="color:#fbbf24;"></i> เพิ่มเพลง
+                <button type="button" class="vol-step-btn" onclick="stepVolume(-5)" title="ลดเสียง">
+                    <i class="fa-solid fa-volume-low"></i>
+                </button>
+                <button type="button" class="vol-step-btn" onclick="stepVolume(5)" title="เพิ่มเสียง">
+                    <i class="fa-solid fa-volume-high"></i>
                 </button>
             </div>
 
@@ -906,19 +854,6 @@
             </div>
         </div>
 
-    </div>
-
-    <div class="modal-bg" id="addModal">
-        <div class="glass-panel modal-box">
-            <h4><i class="fa-solid fa-circle-plus" style="color:#fbbf24;"></i> เพิ่มเพลง / วิทยุ (MP4 / MP3 / Stream / YouTube)</h4>
-            <input type="text" id="mTitle" placeholder="ชื่อเพลง หรือชื่อห้องวิทยุ">
-            <input type="text" id="mArtist" placeholder="ชื่อศิลปิน / หมวดหมู่">
-            <input type="url" id="mUrl" placeholder="ลิงก์ไฟล์ .mp4 / .mp3 / วิทยุ หรือ YouTube">
-            <div class="modal-btns">
-                <button type="button" class="btn-no" onclick="closeAddModal()">ยกเลิก</button>
-                <button type="button" class="btn-ok" onclick="saveNewSong()">บันทึก</button>
-            </div>
-        </div>
     </div>
 
     <script>
@@ -1242,14 +1177,19 @@
         }
 
         function changeVolume(v) {
-            volVal = Number(v);
+            volVal = Math.max(0, Math.min(100, Number(v)));
             muted = volVal === 0;
+            document.getElementById('volRange').value = volVal;
             document.getElementById('volNum').textContent = `${volVal}%`;
             directPlayer.volume = volVal / 100;
             directPlayer.muted = muted;
             radioPlayer.volume = volVal / 100;
             radioPlayer.muted = muted;
             syncVolIcon();
+        }
+
+        function stepVolume(delta) {
+            changeVolume(volVal + delta);
         }
 
         function toggleMute() {
@@ -1301,66 +1241,6 @@
                 st.innerHTML = '<i class="fa-solid fa-wave-square"></i> พร้อมเล่น';
             }
             renderList();
-        }
-
-        function openAddModal() {
-            document.getElementById('addModal').style.display = 'flex';
-        }
-        function closeAddModal() {
-            document.getElementById('addModal').style.display = 'none';
-        }
-        function parseYtId(url) {
-            const m = url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
-            return m ? m[1] : null;
-        }
-        function saveNewSong() {
-            const title = document.getElementById('mTitle').value.trim();
-            const artist = document.getElementById('mArtist').value.trim() || 'SuksonRadio Custom';
-            const url = document.getElementById('mUrl').value.trim();
-            if (!title || !url) return;
-
-            const vid = parseYtId(url);
-            if (vid) {
-                songs.push({
-                    type: "youtube",
-                    title,
-                    artist,
-                    tag: "YouTube Custom",
-                    videoId: vid,
-                    thumb: `https://i.ytimg.com/vi/${vid}/hqdefault.jpg`,
-                    watchUrl: url,
-                    start: 0,
-                    enLabel: ""
-                });
-            } else if (/\.mp4(\?|$)/i.test(url)) {
-                songs.push({
-                    type: "direct",
-                    title,
-                    artist,
-                    tag: "ไฟล์เสียงตรง MP4",
-                    mediaUrl: url,
-                    thumb: "https://i.ytimg.com/vi/RZskjmVKkzA/hqdefault.jpg",
-                    watchUrl: url,
-                    enLabel: ""
-                });
-            } else {
-                songs.push({
-                    type: "radio",
-                    title,
-                    artist,
-                    tag: "LIVE RADIO • สตรีมวิทยุ",
-                    mediaUrl: url,
-                    thumb: "https://xatimg.com/image/rRNbJjMMOgOs.png",
-                    watchUrl: url,
-                    enLabel: artist
-                });
-            }
-
-            document.getElementById('mTitle').value = '';
-            document.getElementById('mArtist').value = '';
-            document.getElementById('mUrl').value = '';
-            closeAddModal();
-            selectSong(songs.length - 1, true);
         }
 
         function tickClock() {
