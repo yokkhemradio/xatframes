@@ -1,1 +1,1197 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EasyHit ห้องเพลงฮิตฟังสบายๆ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Prompt', 'Inter', sans-serif;
+        }
 
+        html, body {
+            background: transparent;
+            width: 100%;
+            height: 100vh;
+            overflow: hidden;
+            color: #f8fafc;
+        }
+
+        .bg-video {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            object-fit: cover;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .xat-split-wrapper {
+            position: fixed;
+            inset: 0;
+            z-index: 60;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: space-between;
+            padding: 60px 8px 12px 50px;
+            pointer-events: none;
+        }
+
+        .left-column {
+            width: 274px;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            pointer-events: auto;
+            position: relative;
+            z-index: 70;
+        }
+
+        .right-column {
+            width: 255px;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+            pointer-events: auto;
+            position: relative;
+            z-index: 70;
+        }
+
+        .glass-panel {
+            background: rgba(13, 28, 64, 0.44);
+            backdrop-filter: blur(20px) saturate(155%);
+            -webkit-backdrop-filter: blur(20px) saturate(155%);
+            border: 1px solid rgba(125, 211, 252, 0.32);
+            box-shadow:
+                0 18px 42px rgba(0, 0, 0, 0.48),
+                inset 0 1px 1px rgba(255, 255, 255, 0.22);
+        }
+
+        .glass-card {
+            background: rgba(10, 22, 52, 0.42);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            transition: all 0.2s ease;
+        }
+
+        .glass-card:hover {
+            background: rgba(14, 165, 233, 0.22);
+            border-color: rgba(125, 211, 252, 0.5);
+        }
+
+        .active-track {
+            background: linear-gradient(90deg, rgba(0, 229, 255, 0.24) 0%, rgba(251, 191, 36, 0.15) 100%);
+            border-color: rgba(0, 229, 255, 0.72);
+            box-shadow: 0 0 14px rgba(0, 229, 255, 0.22);
+        }
+
+        .left-main-card {
+            border-radius: 18px;
+            padding: 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            height: 100%;
+            overflow-y: auto;
+        }
+
+        .left-main-card::-webkit-scrollbar {
+            width: 3px;
+        }
+        .left-main-card::-webkit-scrollbar-thumb {
+            background: rgba(125, 211, 252, 0.35);
+            border-radius: 99px;
+        }
+
+        .station-top {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 5px;
+        }
+
+        .station-left {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            min-width: 0;
+        }
+
+        .station-avatar {
+            width: 26px;
+            height: 26px;
+            border-radius: 9px;
+            background: linear-gradient(135deg, #22d3ee, #1d4ed8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            flex-shrink: 0;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+        }
+
+        .station-title {
+            font-size: 10.5px;
+            font-weight: 700;
+            color: #ffffff;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .station-sub {
+            font-size: 8.5px;
+            color: #fcd34d;
+            display: flex;
+            align-items: center;
+            gap: 3px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .live-dot {
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            background: #34d399;
+            flex-shrink: 0;
+        }
+
+        .top-badges {
+            display: flex;
+            align-items: center;
+            gap: 3px;
+            flex-shrink: 0;
+        }
+
+        .badge-onair {
+            font-size: 7.5px;
+            font-weight: 700;
+            padding: 2px 5px;
+            border-radius: 999px;
+            background: rgba(244, 63, 94, 0.25);
+            color: #fecdd3;
+            border: 1px solid rgba(251, 113, 133, 0.45);
+        }
+
+        .badge-loop {
+            font-size: 7.5px;
+            font-weight: 700;
+            padding: 2px 5px;
+            border-radius: 999px;
+            background: rgba(34, 211, 238, 0.2);
+            color: #a5f3fc;
+            border: 1px solid rgba(103, 232, 249, 0.4);
+        }
+
+        /* กรอบจอวิดีโอหลัก */
+        .media-stage {
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            border-radius: 12px;
+            overflow: hidden;
+            background: linear-gradient(135deg, rgba(15, 37, 84, 0.92), rgba(30, 58, 138, 0.88));
+            border: 1px solid rgba(125, 211, 252, 0.45);
+            position: relative;
+        }
+
+        .cover-overlay {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: 4;
+            cursor: pointer;
+            transition: opacity 0.22s ease;
+        }
+
+        .cover-overlay.is-hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        /* วิดีโอ MP4 ตรง (เล่นได้ 100% ใน xat) */
+        #direct-player {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: 3;
+            display: none;
+            background: #0f172a;
+        }
+
+        #yt-frame {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+            z-index: 2;
+            display: none;
+        }
+
+        .yt-ext-link {
+            position: absolute;
+            right: 6px;
+            bottom: 6px;
+            z-index: 5;
+            font-size: 8.5px;
+            padding: 2px 7px;
+            border-radius: 6px;
+            background: rgba(15, 23, 42, 0.88);
+            color: #e2e8f0;
+            text-decoration: none;
+            border: 1px solid rgba(255, 255, 255, 0.24);
+        }
+
+        .yt-ext-link:hover {
+            color: #00e5ff;
+            border-color: #00e5ff;
+        }
+
+        .song-meta-center {
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 3px;
+        }
+
+        .vol-pill {
+            font-size: 9px;
+            font-weight: 600;
+            color: #fde68a;
+            background: rgba(251, 191, 36, 0.14);
+            border: 1px solid rgba(251, 191, 36, 0.35);
+            padding: 1px 9px;
+            border-radius: 999px;
+        }
+
+        .song-main-title {
+            width: 100%;
+            font-size: 11px;
+            font-weight: 700;
+            color: #ffffff;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .song-sub-artist {
+            width: 100%;
+            font-size: 9.5px;
+            color: #7dd3fc;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .tip-banner {
+            width: 100%;
+            padding: 5px 7px;
+            border-radius: 9px;
+            background: rgba(16, 185, 129, 0.16);
+            border: 1px solid rgba(52, 211, 153, 0.38);
+            font-size: 8.5px;
+            color: #a7f3d0;
+            text-align: center;
+            line-height: 1.35;
+        }
+
+        .left-transport-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 4px;
+            padding-top: 2px;
+        }
+
+        .icon-btn {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            border: 1px solid rgba(125, 211, 252, 0.35);
+            background: rgba(23, 46, 94, 0.78);
+            color: #e2e8f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 10px;
+            transition: all 0.15s ease;
+        }
+
+        .icon-btn:hover {
+            color: #00e5ff;
+            border-color: #00e5ff;
+        }
+
+        .icon-btn.is-active {
+            color: #00e5ff;
+            border-color: rgba(0, 229, 255, 0.75);
+            background: rgba(14, 165, 233, 0.28);
+        }
+
+        .center-play-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border: 1.5px solid #ffffff;
+            background: linear-gradient(135deg, #38bdf8 0%, #7dd3fc 55%, #fde68a 100%);
+            color: #0f294a;
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 0 14px rgba(56, 189, 248, 0.55);
+        }
+
+        .center-play-btn.is-playing {
+            background: linear-gradient(135deg, #fde68a 0%, #38bdf8 100%);
+            color: #0c4a6e;
+        }
+
+        .left-bottom-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+            padding-top: 2px;
+        }
+
+        .vol-wrap {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            flex: 1;
+            min-width: 0;
+        }
+
+        .vol-wrap i {
+            font-size: 10px;
+            color: #38bdf8;
+            cursor: pointer;
+        }
+
+        input[type="range"] {
+            -webkit-appearance: none;
+            appearance: none;
+            background: transparent;
+            cursor: pointer;
+        }
+
+        input[type="range"]::-webkit-slider-runnable-track {
+            height: 4px;
+            border-radius: 999px;
+            background: rgba(226, 232, 240, 0.25);
+        }
+
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 11px;
+            height: 11px;
+            border-radius: 50%;
+            background: #00e5ff;
+            border: 1.5px solid #ffffff;
+            margin-top: -3.5px;
+            box-shadow: 0 0 8px #00e5ff;
+        }
+
+        .vol-num {
+            font-size: 9px;
+            color: #cbd5e1;
+            font-family: monospace;
+        }
+
+        .chat-mode-btn {
+            font-size: 8.5px;
+            padding: 3px 7px;
+            border-radius: 8px;
+            border: 1px solid rgba(251, 191, 36, 0.35);
+            background: rgba(23, 46, 94, 0.78);
+            color: #fde68a;
+            cursor: pointer;
+            white-space: nowrap;
+            display: flex;
+            align-items: center;
+            gap: 3px;
+        }
+
+        .right-top-dock {
+            padding: 7px 9px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 4px;
+            flex-shrink: 0;
+        }
+
+        .right-play-btn {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            border: 1.5px solid #ffffff;
+            background: linear-gradient(135deg, #38bdf8 0%, #7dd3fc 55%, #fde68a 100%);
+            color: #0f294a;
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        .right-play-btn.is-playing {
+            background: linear-gradient(135deg, #fde68a 0%, #38bdf8 100%);
+            color: #0c4a6e;
+        }
+
+        .add-track-btn {
+            font-size: 9px;
+            padding: 4px 7px;
+            border-radius: 8px;
+            border: 1px solid rgba(0, 229, 255, 0.45);
+            background: linear-gradient(90deg, rgba(14, 165, 233, 0.35), rgba(251, 191, 36, 0.25));
+            color: #ffffff;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 3px;
+        }
+
+        .right-list-card {
+            flex: 1;
+            border-radius: 16px;
+            padding: 9px;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .list-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 6px;
+        }
+
+        .list-title {
+            font-size: 11px;
+            font-weight: 700;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .list-count {
+            font-size: 8.5px;
+            padding: 1px 6px;
+            border-radius: 999px;
+            background: rgba(34, 211, 238, 0.18);
+            color: #a5f3fc;
+            border: 1px solid rgba(103, 232, 249, 0.35);
+        }
+
+        .list-scroll {
+            flex: 1;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            padding-right: 2px;
+        }
+
+        .list-scroll::-webkit-scrollbar {
+            width: 3px;
+        }
+        .list-scroll::-webkit-scrollbar-thumb {
+            background: rgba(125, 211, 252, 0.35);
+            border-radius: 99px;
+        }
+
+        .song-row {
+            border-radius: 11px;
+            padding: 5px 7px;
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            cursor: pointer;
+        }
+
+        .song-thumb {
+            width: 32px;
+            height: 32px;
+            border-radius: 7px;
+            overflow: hidden;
+            flex-shrink: 0;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            background: linear-gradient(135deg, #0ea5e9, #1d4ed8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .song-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .song-row-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .song-row-title {
+            font-size: 10px;
+            font-weight: 600;
+            color: #f8fafc;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .song-row-sub {
+            font-size: 8.5px;
+            color: #cbd5e1;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .mp4-chip {
+            font-size: 7.5px;
+            font-weight: 700;
+            padding: 2px 5px;
+            border-radius: 6px;
+            background: rgba(16, 185, 129, 0.25);
+            color: #a7f3d0;
+            border: 1px solid rgba(52, 211, 153, 0.5);
+            flex-shrink: 0;
+        }
+
+        .yt-chip {
+            font-size: 8px;
+            padding: 2px 5px;
+            border-radius: 6px;
+            background: rgba(244, 63, 94, 0.25);
+            color: #fecdd3;
+            border: 1px solid rgba(251, 113, 133, 0.45);
+            flex-shrink: 0;
+        }
+
+        .list-footer {
+            margin-top: 6px;
+            padding-top: 5px;
+            border-top: 1px solid rgba(255, 255, 255, 0.14);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 8.5px;
+        }
+
+        .status-msg {
+            color: #fde68a;
+            font-weight: 600;
+        }
+
+        .clock-box {
+            text-align: right;
+            line-height: 1.15;
+        }
+
+        .clock-box .t {
+            font-weight: 700;
+            color: #fde68a;
+            font-size: 10px;
+        }
+
+        .clock-box .d {
+            color: #e2e8f0;
+            font-size: 8px;
+        }
+
+        .modal-bg {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.72);
+            backdrop-filter: blur(6px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 99999;
+            pointer-events: auto;
+        }
+
+        .modal-box {
+            width: 310px;
+            padding: 16px;
+            border-radius: 18px;
+        }
+
+        .modal-box h4 {
+            font-size: 13px;
+            color: #7dd3fc;
+            margin-bottom: 8px;
+        }
+
+        .modal-box input {
+            width: 100%;
+            padding: 7px 9px;
+            margin-bottom: 7px;
+            border-radius: 9px;
+            border: 1px solid rgba(125, 211, 252, 0.35);
+            background: rgba(15, 23, 42, 0.8);
+            color: #fff;
+            font-size: 11px;
+        }
+
+        .modal-btns {
+            display: flex;
+            justify-content: flex-end;
+            gap: 6px;
+            margin-top: 4px;
+        }
+
+        .btn-ok {
+            background: linear-gradient(90deg, #38bdf8, #3b82f6);
+            color: #ffffff;
+            font-weight: 700;
+            border: none;
+            padding: 5px 12px;
+            border-radius: 8px;
+            font-size: 11px;
+            cursor: pointer;
+        }
+
+        .btn-no {
+            background: rgba(255, 255, 255, 0.18);
+            color: #fff;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 8px;
+            font-size: 11px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <video id="bg-video" class="bg-video" src="https://ia600109.us.archive.org/29/items/ez1_20261209/ez1.mp4" autoplay loop muted playsinline preload="auto"></video>
+
+    <div class="xat-split-wrapper">
+
+        <div class="left-column">
+            <div class="glass-panel left-main-card">
+                <div class="station-top">
+                    <div class="station-left">
+                        <div class="station-avatar">
+                            <i class="fa-solid fa-headphones-simple"></i>
+                        </div>
+                        <div style="min-width:0;">
+                            <div class="station-title">EasyHit <span style="color:#7dd3fc; font-weight:400;">ห้องเพลงฮิตฟัง...</span></div>
+                            <div class="station-sub"><span class="live-dot"></span> สถานีเพลงสตริงเพราะคัดพิเศษ 24 ชม.</div>
+                        </div>
+                    </div>
+                    <div class="top-badges">
+                        <span class="badge-onair">ON AIR</span>
+                        <span class="badge-loop" id="loopPill">LOOP ALL</span>
+                    </div>
+                </div>
+
+                <!-- กรอบวิดีโอ: เล่นไฟล์ MP4 ตรงดังแน่นอน 100% -->
+                <div class="media-stage">
+                    <img id="leftCover" class="cover-overlay" src="https://i.ytimg.com/vi/RZskjmVKkzA/hqdefault.jpg" alt="EasyHit" onclick="playCurrent()">
+                    <video id="direct-player" playsinline preload="auto"></video>
+                    <iframe id="yt-frame"
+                            src=""
+                            title="EasyHit Player"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                            referrerpolicy="strict-origin-when-cross-origin"
+                            allowfullscreen></iframe>
+
+                    <a id="ytWatchLink" class="yt-ext-link" href="https://ia601902.us.archive.org/6/items/eh-1_20261212/EH1.mp4" target="_blank">
+                        <i class="fa-solid fa-circle-play" style="color:#34d399;"></i> เปิดไฟล์เต็ม
+                    </a>
+                </div>
+
+                <div class="song-meta-center">
+                    <div class="vol-pill" id="leftTag">Vol.1 • ไฟล์เสียงตรง MP4 (ดัง 100%)</div>
+                    <div class="song-main-title" id="leftTitle">[NEW] เพลงใหม่ล่าสุด 2026 ฟังยาวๆ | รวมเพลงฮิตในTikTok | เพลงเพราะๆ ฟังสบายๆ 2026 Vol.1</div>
+                    <div class="song-sub-artist" id="leftArtist">EasyHit Direct Stream</div>
+                </div>
+
+                <div class="tip-banner">
+                    <i class="fa-solid fa-volume-high" style="color:#34d399;"></i>
+                    กดปุ่ม Play ด้านล่างเพื่อเริ่มเล่นเพลงได้ทันที ปรับระดับเสียงได้จริง
+                </div>
+
+                <div class="left-transport-row">
+                    <button type="button" class="icon-btn" id="shuffleBtn" onclick="toggleShuffle()" title="สุ่มเพลง">
+                        <i class="fa-solid fa-shuffle"></i>
+                    </button>
+                    <button type="button" class="icon-btn" onclick="prevSong()" title="เพลงก่อนหน้า">
+                        <i class="fa-solid fa-backward-step"></i>
+                    </button>
+                    <button type="button" class="center-play-btn" id="centerPlayBtn" onclick="togglePlayPause()" title="เล่น / หยุด">
+                        <i id="playIconL" class="fa-solid fa-play" style="margin-left:2px;"></i>
+                    </button>
+                    <button type="button" class="icon-btn" onclick="nextSong()" title="เพลงถัดไป">
+                        <i class="fa-solid fa-forward-step"></i>
+                    </button>
+                    <button type="button" class="icon-btn is-active" id="loopBtn" onclick="toggleLoop()" title="เล่นวนซ้ำ">
+                        <i class="fa-solid fa-repeat"></i>
+                    </button>
+                </div>
+
+                <div class="left-bottom-bar">
+                    <div class="vol-wrap">
+                        <i id="volIcon" class="fa-solid fa-volume-high" onclick="toggleMute()"></i>
+                        <input type="range" id="volRange" min="0" max="100" value="85" style="width:105px;" oninput="changeVolume(this.value)">
+                        <span class="vol-num" id="volNum">85%</span>
+                    </div>
+                    <button type="button" class="chat-mode-btn" onclick="toggleCompactLeft()" title="โหมดกรอบแชท">
+                        <i class="fa-solid fa-compress"></i> โหมดกรอบแชท
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="right-column">
+            <div class="glass-panel right-top-dock">
+                <button type="button" class="icon-btn" onclick="prevSong()" title="เพลงก่อนหน้า">
+                    <i class="fa-solid fa-backward-step"></i>
+                </button>
+                <button type="button" class="right-play-btn" id="rightPlayBtn" onclick="togglePlayPause()" title="เล่น / หยุด">
+                    <i id="playIconR" class="fa-solid fa-play" style="margin-left:2px;"></i>
+                </button>
+                <button type="button" class="icon-btn" onclick="stopSong()" title="หยุดเล่น">
+                    <i class="fa-solid fa-stop"></i>
+                </button>
+                <button type="button" class="icon-btn" onclick="nextSong()" title="เพลงถัดไป">
+                    <i class="fa-solid fa-forward-step"></i>
+                </button>
+                <button type="button" class="add-track-btn" onclick="openAddModal()">
+                    <i class="fa-solid fa-plus" style="color:#fbbf24;"></i> เพิ่มเพลง
+                </button>
+            </div>
+
+            <div class="glass-panel right-list-card">
+                <div class="list-header">
+                    <div class="list-title">
+                        <i class="fa-solid fa-music" style="color:#fbbf24; font-size:10px;"></i>
+                        <span>รายชื่อเพลงแนะนำ</span>
+                    </div>
+                    <span class="list-count" id="songCount">8 เพลง</span>
+                </div>
+
+                <div class="list-scroll" id="songList"></div>
+
+                <div class="list-footer">
+                    <span class="status-msg" id="statusLabel"><i class="fa-solid fa-wave-square"></i> พร้อมเล่น</span>
+                    <div class="clock-box">
+                        <div class="t" id="clockT">00:00:00</div>
+                        <div class="d" id="clockD">12/12/2026</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="modal-bg" id="addModal">
+        <div class="glass-panel modal-box">
+            <h4><i class="fa-solid fa-circle-plus" style="color:#fbbf24;"></i> เพิ่มเพลง (ลิงก์ MP4 / MP3 / YouTube)</h4>
+            <input type="text" id="mTitle" placeholder="ชื่อเพลง">
+            <input type="text" id="mArtist" placeholder="ชื่อศิลปิน / หมวดหมู่">
+            <input type="url" id="mUrl" placeholder="ลิงก์ไฟล์ .mp4 / .mp3 หรือ YouTube">
+            <div class="modal-btns">
+                <button type="button" class="btn-no" onclick="closeAddModal()">ยกเลิก</button>
+                <button type="button" class="btn-ok" onclick="saveNewSong()">บันทึก</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const songs = [
+            {
+                type: "direct",
+                title: "[NEW] เพลงใหม่ล่าสุด 2026 ฟังยาวๆ | รวมเพลงฮิตในTikTok | เพลงเพราะๆ ฟังสบายๆ 2026 Vol.1",
+                artist: "EasyHit Direct Stream (EH1)",
+                tag: "Vol.1 • ไฟล์เสียงตรง MP4 (ดัง 100%)",
+                mediaUrl: "https://ia601902.us.archive.org/6/items/eh-1_20261212/EH1.mp4",
+                thumb: "https://i.ytimg.com/vi/RZskjmVKkzA/hqdefault.jpg",
+                watchUrl: "https://ia601902.us.archive.org/6/items/eh-1_20261212/EH1.mp4"
+            },
+            {
+                type: "direct",
+                title: "[NEW] เพลงใหม่ล่าสุด 2026 ฟังยาวๆ | รวมเพลงฮิตในTikTok | เพลงเพราะๆ ฟังสบายๆ 2026 Vol.2",
+                artist: "EasyHit Direct Stream (EH2)",
+                tag: "Vol.2 • ไฟล์เสียงตรง MP4 (ดัง 100%)",
+                mediaUrl: "https://ia600900.us.archive.org/3/items/eh2_20261212/eh2.mp4",
+                thumb: "https://i.ytimg.com/vi/h9aRYG6-UzA/hqdefault.jpg",
+                watchUrl: "https://ia600900.us.archive.org/3/items/eh2_20261212/eh2.mp4"
+            },
+            {
+                type: "direct",
+                title: "รวมเพลงใหม่ล่าสุด 2026 🎧 ฟังเพราะต่อเนื่อง | New Music 2026",
+                artist: "มุมฟังเพลง (Direct MP4)",
+                tag: "New Music 2026 • ไฟล์เสียงตรง MP4 (ดัง 100%)",
+                mediaUrl: "https://ia903203.us.archive.org/28/items/music_20261212_1517/Music.mp4",
+                thumb: "https://i.ytimg.com/vi/s28cDBryKeQ/hqdefault.jpg",
+                watchUrl: "https://ia903203.us.archive.org/28/items/music_20261212_1517/Music.mp4"
+            },
+            {
+                type: "direct",
+                title: "เพลงใหม่ล่าสุด เพราะที่สุด รวมเพลงเพราะๆ ฟังเพลง ในTikTok เพลงฮิตในtiktok ฟังชิลล์ๆ ✨️",
+                artist: "FTBchannel (Direct MP4)",
+                tag: "TikTok Hits 2026 • ไฟล์เสียงตรง MP4 (ดัง 100%)",
+                mediaUrl: "https://ia600808.us.archive.org/5/items/tiktok_20261212/tiktok.mp4",
+                thumb: "https://i.ytimg.com/vi/YTEO5BpSgTI/hqdefault.jpg",
+                watchUrl: "https://ia600808.us.archive.org/5/items/tiktok_20261212/tiktok.mp4"
+            },
+            {
+                type: "youtube",
+                title: "เพลงใต้🔥รวมเพลงใต้ เพลงใต้ เพลงใต้ใหม่ล่าสุด 🎵 เพลงเพราะๆ ฟังสบายๆ เพลงฮิตติดชาร์ท ✨️",
+                artist: "รวมเพลงใต้ฮิตติดชาร์ต",
+                tag: "เพลงใต้ใหม่ล่าสุด",
+                videoId: "PtNZYCLFYCo",
+                thumb: "https://i.ytimg.com/vi/PtNZYCLFYCo/hqdefault.jpg",
+                watchUrl: "https://www.youtube.com/watch?v=PtNZYCLFYCo&t=31s",
+                start: 31
+            },
+            {
+                type: "youtube",
+                title: "[NEW] เพลงใหม่ล่าสุด 2026 ฟังยาวๆ | รวมเพลงฮิตในTikTok | เพลงเพราะๆ ฟังสบายๆ 2026 Vol.164",
+                artist: "EasyHit YouTube Mix",
+                tag: "Vol.164 • เพลงใหม่ 2026",
+                videoId: "94Pk4NoHh-A",
+                thumb: "https://i.ytimg.com/vi/94Pk4NoHh-A/hqdefault.jpg",
+                watchUrl: "https://www.youtube.com/watch?v=94Pk4NoHh-A",
+                start: 0
+            },
+            {
+                type: "youtube",
+                title: "[NEW] เพลงใหม่ล่าสุด 2026 ฟังยาวๆ | รวมเพลงฮิตในTikTok | เพลงเพราะๆ ฟังสบายๆ 2026 Vol.115",
+                artist: "EasyHit YouTube Mix",
+                tag: "Vol.115 • ฟังสบายๆ",
+                videoId: "zEzTPoco5Fk",
+                thumb: "https://i.ytimg.com/vi/zEzTPoco5Fk/hqdefault.jpg",
+                watchUrl: "https://www.youtube.com/watch?v=zEzTPoco5Fk",
+                start: 0
+            },
+            {
+                type: "youtube",
+                title: "[NEW] เพลงใหม่ล่าสุด 2026 ฟังยาวๆ | รวมเพลงฮิตในTikTok | เพลงเพราะๆ ฟังสบายๆ 2026 Vol.157",
+                artist: "EasyHit YouTube Mix",
+                tag: "Vol.157 • TikTok Hits 2026",
+                videoId: "rpEgq61mUQc",
+                thumb: "https://i.ytimg.com/vi/rpEgq61mUQc/hqdefault.jpg",
+                watchUrl: "https://www.youtube.com/watch?v=rpEgq61mUQc",
+                start: 0
+            }
+        ];
+
+        let currentIdx = 0;
+        let playing = false;
+        let loopAll = true;
+        let shuffleOn = false;
+        let muted = false;
+        let volVal = 85;
+        let compactLeft = false;
+
+        const leftCover = document.getElementById('leftCover');
+        const directPlayer = document.getElementById('direct-player');
+        const ytFrame = document.getElementById('yt-frame');
+        const ytWatchLink = document.getElementById('ytWatchLink');
+        const centerPlayBtn = document.getElementById('centerPlayBtn');
+        const rightPlayBtn = document.getElementById('rightPlayBtn');
+
+        directPlayer.volume = volVal / 100;
+        directPlayer.addEventListener('ended', () => {
+            if (loopAll && songs.length === 1) {
+                directPlayer.currentTime = 0;
+                directPlayer.play();
+            } else {
+                nextSong();
+            }
+        });
+
+        function makeEmbedUrl(song, autoPlay) {
+            const m = muted ? 1 : 0;
+            const s = song.start > 0 ? `&start=${song.start}` : '';
+            const lp = loopAll ? `&loop=1&playlist=${song.videoId}` : '';
+            return `https://www.youtube.com/embed/${song.videoId}?autoplay=${autoPlay ? 1 : 0}&mute=${m}&rel=0&playsinline=1${lp}${s}`;
+        }
+
+        function renderList() {
+            const box = document.getElementById('songList');
+            document.getElementById('songCount').textContent = `${songs.length} เพลง`;
+            box.innerHTML = '';
+
+            songs.forEach((s, idx) => {
+                const active = idx === currentIdx;
+                const el = document.createElement('div');
+                el.className = `glass-card song-row ${active ? 'active-track' : ''}`;
+                const badge = s.type === 'direct'
+                    ? `<span class="mp4-chip">MP4</span>`
+                    : `<span class="yt-chip"><i class="fa-brands fa-youtube"></i></span>`;
+                el.innerHTML = `
+                    <div class="song-thumb">
+                        <img src="${s.thumb}" alt="">
+                    </div>
+                    <div class="song-row-info">
+                        <div class="song-row-title">${idx + 1}. ${s.title}</div>
+                        <div class="song-row-sub">${s.artist}</div>
+                    </div>
+                    ${badge}
+                `;
+                el.onclick = () => selectSong(idx, true);
+                box.appendChild(el);
+            });
+        }
+
+        function selectSong(idx, autoPlay) {
+            currentIdx = (idx + songs.length) % songs.length;
+            const s = songs[currentIdx];
+
+            leftCover.src = s.thumb;
+            document.getElementById('leftTitle').textContent = s.title;
+            document.getElementById('leftArtist').textContent = s.artist;
+            document.getElementById('leftTag').textContent = s.tag;
+            ytWatchLink.href = s.watchUrl;
+            ytWatchLink.innerHTML = s.type === 'direct'
+                ? '<i class="fa-solid fa-circle-play" style="color:#34d399;"></i> เปิดไฟล์เต็ม'
+                : '<i class="fa-brands fa-youtube" style="color:#fb7185;"></i> YouTube';
+
+            if (autoPlay) {
+                playCurrent();
+            } else {
+                stopSong();
+            }
+            renderList();
+        }
+
+        function playCurrent() {
+            const s = songs[currentIdx];
+            leftCover.classList.add('is-hidden');
+
+            if (s.type === 'direct') {
+                ytFrame.style.display = 'none';
+                ytFrame.src = '';
+
+                directPlayer.style.display = 'block';
+                if (directPlayer.src !== s.mediaUrl) {
+                    directPlayer.src = s.mediaUrl;
+                }
+                directPlayer.muted = muted;
+                directPlayer.volume = volVal / 100;
+                directPlayer.play().catch(() => {});
+            } else {
+                directPlayer.pause();
+                directPlayer.style.display = 'none';
+
+                ytFrame.style.display = 'block';
+                ytFrame.src = makeEmbedUrl(s, true);
+            }
+
+            playing = true;
+            syncPlayIcons();
+        }
+
+        function stopSong() {
+            directPlayer.pause();
+            directPlayer.currentTime = 0;
+            directPlayer.style.display = 'none';
+
+            ytFrame.src = '';
+            ytFrame.style.display = 'none';
+
+            leftCover.classList.remove('is-hidden');
+            playing = false;
+            syncPlayIcons();
+        }
+
+        function togglePlayPause() {
+            const s = songs[currentIdx];
+            if (playing) {
+                if (s.type === 'direct') {
+                    directPlayer.pause();
+                    playing = false;
+                    syncPlayIcons();
+                } else {
+                    stopSong();
+                }
+            } else {
+                playCurrent();
+            }
+        }
+
+        function prevSong() {
+            selectSong(currentIdx - 1, true);
+        }
+
+        function nextSong() {
+            if (shuffleOn) {
+                const r = Math.floor(Math.random() * songs.length);
+                selectSong(r, true);
+            } else {
+                selectSong(currentIdx + 1, true);
+            }
+        }
+
+        function toggleShuffle() {
+            shuffleOn = !shuffleOn;
+            document.getElementById('shuffleBtn').classList.toggle('is-active', shuffleOn);
+        }
+
+        function toggleLoop() {
+            loopAll = !loopAll;
+            document.getElementById('loopBtn').classList.toggle('is-active', loopAll);
+            document.getElementById('loopPill').textContent = loopAll ? 'LOOP ALL' : 'NO LOOP';
+        }
+
+        function changeVolume(v) {
+            volVal = Number(v);
+            muted = volVal === 0;
+            document.getElementById('volNum').textContent = `${volVal}%`;
+            directPlayer.volume = volVal / 100;
+            directPlayer.muted = muted;
+            syncVolIcon();
+        }
+
+        function toggleMute() {
+            muted = !muted;
+            directPlayer.muted = muted;
+            syncVolIcon();
+            if (playing && songs[currentIdx].type === 'youtube') {
+                ytFrame.src = makeEmbedUrl(songs[currentIdx], true);
+            }
+        }
+
+        function syncVolIcon() {
+            const ic = document.getElementById('volIcon');
+            if (muted || volVal === 0) {
+                ic.className = 'fa-solid fa-volume-xmark';
+                ic.style.color = '#fb7185';
+            } else {
+                ic.className = 'fa-solid fa-volume-high';
+                ic.style.color = '#38bdf8';
+            }
+        }
+
+        function toggleCompactLeft() {
+            compactLeft = !compactLeft;
+            document.querySelector('.left-column').style.width = compactLeft ? '244px' : '274px';
+        }
+
+        function syncPlayIcons() {
+            const iL = document.getElementById('playIconL');
+            const iR = document.getElementById('playIconR');
+            const st = document.getElementById('statusLabel');
+            centerPlayBtn.classList.toggle('is-playing', playing);
+            rightPlayBtn.classList.toggle('is-playing', playing);
+
+            if (playing) {
+                iL.className = 'fa-solid fa-pause';
+                iL.style.marginLeft = '0';
+                iR.className = 'fa-solid fa-pause';
+                iR.style.marginLeft = '0';
+                st.innerHTML = '<i class="fa-solid fa-volume-high"></i> กำลังเล่นเพลง';
+            } else {
+                iL.className = 'fa-solid fa-play';
+                iL.style.marginLeft = '2px';
+                iR.className = 'fa-solid fa-play';
+                iR.style.marginLeft = '2px';
+                st.innerHTML = '<i class="fa-solid fa-wave-square"></i> พร้อมเล่น';
+            }
+            renderList();
+        }
+
+        function openAddModal() {
+            document.getElementById('addModal').style.display = 'flex';
+        }
+        function closeAddModal() {
+            document.getElementById('addModal').style.display = 'none';
+        }
+        function parseYtId(url) {
+            const m = url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
+            return m ? m[1] : null;
+        }
+        function saveNewSong() {
+            const title = document.getElementById('mTitle').value.trim();
+            const artist = document.getElementById('mArtist').value.trim() || 'EasyHit Custom';
+            const url = document.getElementById('mUrl').value.trim();
+            if (!title || !url) return;
+
+            const vid = parseYtId(url);
+            if (vid) {
+                songs.push({
+                    type: "youtube",
+                    title,
+                    artist,
+                    tag: "YouTube Custom",
+                    videoId: vid,
+                    thumb: `https://i.ytimg.com/vi/${vid}/hqdefault.jpg`,
+                    watchUrl: url,
+                    start: 0
+                });
+            } else {
+                songs.push({
+                    type: "direct",
+                    title,
+                    artist,
+                    tag: "ไฟล์เสียงตรง MP4",
+                    mediaUrl: url,
+                    thumb: "https://i.ytimg.com/vi/RZskjmVKkzA/hqdefault.jpg",
+                    watchUrl: url
+                });
+            }
+
+            document.getElementById('mTitle').value = '';
+            document.getElementById('mArtist').value = '';
+            document.getElementById('mUrl').value = '';
+            closeAddModal();
+            selectSong(songs.length - 1, true);
+        }
+
+        function tickClock() {
+            const now = new Date();
+            const hh = String(now.getHours()).padStart(2, '0');
+            const mm = String(now.getMinutes()).padStart(2, '0');
+            const ss = String(now.getSeconds()).padStart(2, '0');
+            const dd = String(now.getDate()).padStart(2, '0');
+            const mo = String(now.getMonth() + 1).padStart(2, '0');
+            const yyyy = now.getFullYear();
+            document.getElementById('clockT').textContent = `${hh}:${mm}:${ss}`;
+            document.getElementById('clockD').textContent = `${dd}/${mo}/${yyyy}`;
+        }
+
+        const bgv = document.getElementById('bg-video');
+        if (bgv) bgv.play().catch(() => {});
+
+        renderList();
+        tickClock();
+        setInterval(tickClock, 1000);
+    </script>
+</body>
+</html>
