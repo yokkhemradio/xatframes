@@ -341,17 +341,16 @@
             color: #7dd3fc;
         }
 
-        /* 🖼️ ฝั่งขวา ชิดขอบข้างขวา (right: 0px) คงความกว้างเดิม 324px */
+        /* 🖼️ ฝั่งขวา เว้นขอบหน้าจอ 10px และลดความห่างซ้าย-ขวาภายในเหลือ 10px */
         .right-media-container {
             position: fixed;
             top: 90px;
-            right: 0px;
-            width: 324px;
+            right: 10px;
+            width: 300px;
             background: rgba(2, 6, 23, 0.45);
             border: 1.5px solid rgba(56, 189, 248, 0.75);
-            border-right: 0;
-            border-radius: 12px 0 0 12px;
-            padding: 10px 12px;
+            border-radius: 12px;
+            padding: 10px;
             z-index: 2147483647;
             pointer-events: auto;
             touch-action: manipulation;
@@ -362,7 +361,7 @@
         /* รูปภาพด้านขวา */
         .right-cover-img {
             width: 100%;
-            height: 115px;
+            height: 105px;
             display: block;
             border-radius: 8px;
             border: 1px solid rgba(56, 189, 248, 0.45);
@@ -370,11 +369,11 @@
             transition: opacity 0.2s ease;
         }
 
-        /* 📻 กล่องวิทยุ Plathong ต่อจากใต้ภาพด้านขวา ขนาด 300x200 */
+        /* 📻 กล่องวิทยุ Plathong ปรับขนาดให้พอดีกรอบ (กว้าง 100% = 280px, สูง 185px) */
         .plathong-radio-box {
             margin-top: 8px;
-            width: 300px;
-            height: 200px;
+            width: 100%;
+            height: 185px;
             border-radius: 8px;
             overflow: hidden;
             border: 1px solid rgba(56, 189, 248, 0.55);
@@ -382,10 +381,59 @@
         }
 
         .plathong-radio-box iframe {
-            width: 300px;
-            height: 200px;
+            width: 100%;
+            height: 100%;
             border: 0;
             display: block;
+        }
+
+        /* 🎛️ ปุ่มเปลี่ยนสถานีวิทยุ 4 ปุ่มใต้วิทยุ */
+        .radio-station-switcher {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 5px;
+            margin-top: 7px;
+            padding-bottom: 7px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+        }
+
+        .btn-radio-station {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            padding: 5px 6px;
+            font-size: 10px;
+            font-weight: 700;
+            color: #e0f2fe;
+            background: rgba(15, 23, 42, 0.8);
+            border: 1px solid rgba(56, 189, 248, 0.5);
+            border-radius: 6px;
+            cursor: pointer;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            transition: all 0.15s ease;
+            pointer-events: auto;
+            touch-action: manipulation;
+            user-select: none;
+        }
+
+        .btn-radio-station:hover {
+            background: rgba(2, 132, 199, 0.65);
+            border-color: #7dd3fc;
+            color: #ffffff;
+        }
+
+        .btn-radio-station.active {
+            background: linear-gradient(135deg, #0284c7, #0369a1);
+            border-color: #fde047;
+            color: #fef08a;
+            box-shadow: 0 0 8px rgba(56, 189, 248, 0.5);
+        }
+
+        .btn-radio-station:active {
+            transform: scale(0.97);
         }
 
         /* 🔗 แถบปุ่มลิงก์ 4 ปุ่มด้านขวา */
@@ -393,7 +441,7 @@
             display: grid;
             grid-template-columns: repeat(2, 1fr);
             gap: 5px;
-            margin-top: 8px;
+            margin-top: 7px;
         }
 
         .btn-site-link {
@@ -496,12 +544,20 @@
         </div>
     </div>
 
-    <!-- 📻 ฝั่งขวา ชิดขอบข้างขวา: รูปภาพ + วิทยุ Plathong 300x200 + ปุ่มลิงก์ 4 เว็บ -->
+    <!-- 📻 ฝั่งขวา: รูปภาพ + วิทยุ 4 สถานี + ปุ่มกดเปลี่ยนวิทยุ + ปุ่มลิงก์ 4 เว็บ -->
     <div class="right-media-container" id="right-media-box">
         <img id="right-cover-img" src="https://xatimg.com/image/6pMTLZqEDOrR.png" alt="คนใต้เรดิโอสถานีเพลงเพราะ" class="right-cover-img">
 
         <div class="plathong-radio-box">
-            <iframe src="https://radio.plathong.net/main/player/?server=radio9&port=7264" width="300" height="200" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+            <iframe id="right-radio-iframe" src="https://radio.plathong.net/main/player/?server=radio9&port=7264" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+        </div>
+
+        <!-- 🎛️ ปุ่มเปลี่ยนวิทยุ 4 สถานี -->
+        <div class="radio-station-switcher" id="radio-station-switcher">
+            <button type="button" class="btn-radio-station active" data-src="https://radio.plathong.net/main/player/?server=radio9&port=7264">📻 สบายๆเรดิโอ</button>
+            <button type="button" class="btn-radio-station" data-src="https://radio.plathong.net/main/player/?server=radio14&port=7056">📻 กัสเรดิโอ</button>
+            <button type="button" class="btn-radio-station" data-src="https://radio.plathong.net/main/player/?server=radio10&port=7230">📻 KONSURIN</button>
+            <button type="button" class="btn-radio-station" data-src="https://radio.plathong.net/main/player/?server=radio14&port=7338">📻 IKIW MUSIC</button>
         </div>
 
         <div class="right-links-grid" id="right-site-links">
@@ -545,6 +601,20 @@
             el.addEventListener('click', trigger);
             el.addEventListener('touchend', trigger, { passive: true });
         }
+
+        /* 📻 ระบบปุ่มเปลี่ยนวิทยุด้านขวามือ 4 สถานี */
+        const rightRadioIframe = document.getElementById('right-radio-iframe');
+        const stationButtons = document.querySelectorAll('.btn-radio-station');
+        stationButtons.forEach((btn) => {
+            bindAction(btn, () => {
+                const targetSrc = btn.dataset.src;
+                if (rightRadioIframe && targetSrc && rightRadioIframe.src !== targetSrc) {
+                    rightRadioIframe.src = targetSrc;
+                }
+                stationButtons.forEach((b) => b.classList.remove('active'));
+                btn.classList.add('active');
+            });
+        });
 
         /* 🖼️ 8 ภาพสลับตามเพลงครบทั้ง 8 เพลง */
         const coverImages = [
