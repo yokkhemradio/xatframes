@@ -31,107 +31,32 @@
             pointer-events: none;
         }
 
-        /* 🖼️ กรอบฝั่งซ้ายมือ (เลื่อนลงมา 80px -> top: 90px) */
-        .left-media-container {
+        /* 📌 ฝั่งซ้าย (ย้ายมาจากฝั่งขวาเดิม) คงความกว้างเดิม 245px */
+        .left-side-stack {
             position: fixed;
             top: 90px;
             left: 55px;
-            width: 324px;
-            background: rgba(2, 6, 23, 0.45);
-            border: 1.5px solid rgba(56, 189, 248, 0.75);
-            border-radius: 12px;
-            padding: 10px 12px;
+            width: 245px;
+            max-height: calc(100vh - 102px);
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
             z-index: 2147483647;
             pointer-events: auto;
             touch-action: manipulation;
-            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.65);
             text-shadow: 0 1px 4px rgba(0, 0, 0, 0.95);
         }
 
-        /* รูปภาพด้านซ้าย */
-        .left-cover-img {
-            width: 100%;
-            height: 115px;
-            display: block;
-            border-radius: 8px;
-            border: 1px solid rgba(56, 189, 248, 0.45);
-            object-fit: cover;
-            transition: opacity 0.2s ease;
-        }
-
-        /* 📻 กล่องวิทยุ Plathong ย้ายมาจากตรงกลาง ต่อจากใต้ภาพด้านซ้ายมือ ขนาด 300x200 */
-        .plathong-radio-box {
-            margin-top: 8px;
-            width: 300px;
-            height: 200px;
-            border-radius: 8px;
-            overflow: hidden;
-            border: 1px solid rgba(56, 189, 248, 0.55);
-            background: rgba(2, 6, 23, 0.6);
-        }
-
-        .plathong-radio-box iframe {
-            width: 300px;
-            height: 200px;
-            border: 0;
-            display: block;
-        }
-
-        /* 🔗 แถบปุ่มลิงก์ 4 ปุ่มด้านซ้ายมือ */
-        .left-links-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 5px;
-            margin-top: 8px;
-        }
-
-        .btn-site-link {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 4px;
-            padding: 5px 6px;
-            font-size: 10px;
-            font-weight: 700;
-            color: #e0f2fe;
-            text-decoration: none;
-            background: rgba(15, 23, 42, 0.75);
-            border: 1px solid rgba(56, 189, 248, 0.55);
-            border-radius: 6px;
-            cursor: pointer;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            transition: background 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
-            pointer-events: auto;
-            touch-action: manipulation;
-        }
-
-        .btn-site-link:hover {
-            background: rgba(2, 132, 199, 0.75);
-            border-color: #7dd3fc;
-            color: #ffffff;
-            transform: translateY(-1px);
-        }
-
-        .btn-site-link:active {
-            transform: scale(0.97);
-        }
-
-        /* 📌 กล่องเพลง (ตัวเล่นวิทยุ) ด้านขวา (เลื่อนลงมา 80px -> top: 90px และห่างจากขอบขวาเพิ่ม 30px -> right: 40px) */
+        /* 📌 กล่องเพลง (ตัวเล่นวิทยุ) */
         .player-container {
-            position: fixed;
-            top: 90px;
-            right: 40px;
             width: 245px;
             background: rgba(2, 6, 23, 0.45);
             border: 1.5px solid rgba(56, 189, 248, 0.75);
             border-radius: 12px;
             padding: 10px 12px;
-            z-index: 2147483647;
+            flex-shrink: 0;
             pointer-events: auto;
             touch-action: manipulation;
-            text-shadow: 0 1px 4px rgba(0, 0, 0, 0.95);
         }
 
         .player-header {
@@ -241,20 +166,17 @@
             100% { transform: translateX(-100%); }
         }
 
-        /* 📌 กรอบรายชื่อเพลง ใต้กล่องเพลงขวา (ขยับตามกล่องเพลงขวาลงมาที่ top: 250px และ right: 40px) */
+        /* 📌 กรอบรายชื่อเพลง คงความกว้างเดิม 245px */
         .playlist-container {
-            position: fixed;
-            top: 250px;
-            right: 40px;
             width: 245px;
             background: rgba(2, 6, 23, 0.45);
             border: 1.5px solid rgba(56, 189, 248, 0.85);
             border-radius: 12px;
             padding: 10px 12px;
-            max-height: calc(100vh - 262px);
+            flex: 1;
+            min-height: 150px;
             display: flex;
             flex-direction: column;
-            z-index: 2147483647;
             pointer-events: auto;
             touch-action: manipulation;
             overflow: hidden;
@@ -418,6 +340,93 @@
             font-weight: bold;
             color: #7dd3fc;
         }
+
+        /* 🖼️ ฝั่งขวา (ย้ายมาจากฝั่งซ้ายเดิม) คงความกว้างเดิม 324px */
+        .right-media-container {
+            position: fixed;
+            top: 90px;
+            right: 40px;
+            width: 324px;
+            background: rgba(2, 6, 23, 0.45);
+            border: 1.5px solid rgba(56, 189, 248, 0.75);
+            border-radius: 12px;
+            padding: 10px 12px;
+            z-index: 2147483647;
+            pointer-events: auto;
+            touch-action: manipulation;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.65);
+            text-shadow: 0 1px 4px rgba(0, 0, 0, 0.95);
+        }
+
+        /* รูปภาพด้านขวา */
+        .right-cover-img {
+            width: 100%;
+            height: 115px;
+            display: block;
+            border-radius: 8px;
+            border: 1px solid rgba(56, 189, 248, 0.45);
+            object-fit: cover;
+            transition: opacity 0.2s ease;
+        }
+
+        /* 📻 กล่องวิทยุ Plathong ต่อจากใต้ภาพด้านขวา ขนาด 300x200 */
+        .plathong-radio-box {
+            margin-top: 8px;
+            width: 300px;
+            height: 200px;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid rgba(56, 189, 248, 0.55);
+            background: rgba(2, 6, 23, 0.6);
+        }
+
+        .plathong-radio-box iframe {
+            width: 300px;
+            height: 200px;
+            border: 0;
+            display: block;
+        }
+
+        /* 🔗 แถบปุ่มลิงก์ 4 ปุ่มด้านขวา */
+        .right-links-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 5px;
+            margin-top: 8px;
+        }
+
+        .btn-site-link {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            padding: 5px 6px;
+            font-size: 10px;
+            font-weight: 700;
+            color: #e0f2fe;
+            text-decoration: none;
+            background: rgba(15, 23, 42, 0.75);
+            border: 1px solid rgba(56, 189, 248, 0.55);
+            border-radius: 6px;
+            cursor: pointer;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            transition: background 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
+            pointer-events: auto;
+            touch-action: manipulation;
+        }
+
+        .btn-site-link:hover {
+            background: rgba(2, 132, 199, 0.75);
+            border-color: #7dd3fc;
+            color: #ffffff;
+            transform: translateY(-1px);
+        }
+
+        .btn-site-link:active {
+            transform: scale(0.97);
+        }
     </style>
 </head>
 <body>
@@ -425,81 +434,80 @@
     <!-- 🌌 วิดีโอพื้นหลัง Background -->
     <video id="bg-video" class="bg-video" src="https://ia600909.us.archive.org/8/items/147_20261212/147.mp4" autoplay loop muted playsinline preload="auto"></video>
 
-    <!-- 🎧 ฝั่งซ้ายมือ: รูปภาพ + วิทยุ Plathong ขนาด 300x200 ต่อจากใต้ภาพ + ปุ่มลิงก์ 4 เว็บ -->
-    <div class="left-media-container" id="left-media-box">
-        <!-- 🖼️ รูปภาพด้านซ้าย -->
-        <img id="left-cover-img" src="https://xatimg.com/image/6pMTLZqEDOrR.png" alt="คนใต้เรดิโอสถานีเพลงเพราะ" class="left-cover-img">
+    <!-- 🎧 ฝั่งซ้าย (ย้ายมาจากฝั่งขวาเดิม): กล่องเพลง + ตัววิ่ง + รายชื่อเพลง -->
+    <div class="left-side-stack">
+        <div class="player-container" id="radio-player">
+            <div class="player-header">
+                <span class="player-header-title">🎧 คนใต้เรดิโอสถานีเพลงเพราะ</span>
+                <span class="live-badge" id="status-badge">LOOP</span>
+            </div>
+            <div class="track-title" id="current-title">🎵 สตริงใหม่ล่าสุด</div>
 
-        <!-- 📻 วิทยุ Plathong ย้ายมาต่อจากใต้ภาพด้านซ้ายมือ ขนาด 300x200 -->
+            <div class="control-panel">
+                <button type="button" class="btn-ctrl btn-nav" id="btn-prev" title="เพลงก่อนหน้า (Prev)">
+                    <svg viewBox="0 0 24 24"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg>
+                </button>
+                <button type="button" class="btn-ctrl btn-play" id="btn-play" title="เล่น (Play)">
+                    <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                </button>
+                <button type="button" class="btn-ctrl btn-pause" id="btn-pause" title="พักชั่วคราว (Pause)">
+                    <svg viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+                </button>
+                <button type="button" class="btn-ctrl btn-stop" id="btn-stop" title="หยุดเล่น (Stop)">
+                    <svg viewBox="0 0 24 24"><path d="M6 6h12v12H6z"/></svg>
+                </button>
+                <button type="button" class="btn-ctrl btn-nav" id="btn-next" title="เพลงถัดไป (Next)">
+                    <svg viewBox="0 0 24 24"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg>
+                </button>
+            </div>
+
+            <!-- ✨ ตัววิ่งชื่อเพลง -->
+            <div class="marquee-box running" id="marquee-box">
+                <div class="marquee-text" id="marquee-text">🎶 พร้อมเล่น: สตริงใหม่ล่าสุด • คนใต้เรดิโอสถานีเพลงเพราะ 🎶</div>
+            </div>
+        </div>
+
+        <!-- 📻 กล่องรายชื่อเพลง -->
+        <div class="playlist-container" id="left-playlist">
+            <div class="playlist-content">
+                <div class="playlist-title">
+                    <span>รายชื่อเพลง</span>
+                    <span style="font-size: 10px;" id="song-count-label">8 เพลง</span>
+                </div>
+
+                <div class="song-list" id="song-list"></div>
+
+                <!-- 📊 EQ + นาฬิกาและวันที่ -->
+                <div class="right-footer-widget">
+                    <div class="eq-box" id="eq-box">
+                        <div class="eq-bar"></div>
+                        <div class="eq-bar"></div>
+                        <div class="eq-bar"></div>
+                        <div class="eq-bar"></div>
+                        <div class="eq-bar"></div>
+                    </div>
+                    <div class="clock-box">
+                        <div class="clock-time" id="clock-time">00:00:00</div>
+                        <div class="clock-date" id="clock-date">00/00/0000</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 📻 ฝั่งขวา (ย้ายมาจากฝั่งซ้ายเดิม): รูปภาพ + วิทยุ Plathong 300x200 + ปุ่มลิงก์ 4 เว็บ -->
+    <div class="right-media-container" id="right-media-box">
+        <img id="right-cover-img" src="https://xatimg.com/image/6pMTLZqEDOrR.png" alt="คนใต้เรดิโอสถานีเพลงเพราะ" class="right-cover-img">
+
         <div class="plathong-radio-box">
             <iframe src="https://radio.plathong.net/main/player/?server=radio9&port=7264" width="300" height="200" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
         </div>
 
-        <!-- 🔗 ปุ่มลิงก์ 4 เว็บไซต์ด้านซ้ายมือ -->
-        <div class="left-links-grid" id="left-site-links">
+        <div class="right-links-grid" id="right-site-links">
             <a href="https://easyhitradio.blogspot.com/" target="_blank" rel="noopener noreferrer" class="btn-site-link" title="เวบไซต์ EasyHit Radio">🌐 เวบไซต์</a>
             <a href="https://xatimg.com/" target="_blank" rel="noopener noreferrer" class="btn-site-link" title="ฝากภาพ xatimg">🖼️ ฝากภาพ</a>
             <a href="https://xatradio.com/gallery" target="_blank" rel="noopener noreferrer" class="btn-site-link" title="แกลเลอรี xatradio">🎨 เวบ Gallery</a>
             <a href="https://github.com/yokkhemradio/xatframes/tree/main/entries" target="_blank" rel="noopener noreferrer" class="btn-site-link" title="xatframes entries บน GitHub">📂 xatframes</a>
-        </div>
-    </div>
-
-    <!-- 🎧 กล่องเพลง (ตัวเล่นวิทยุ) ด้านขวา -->
-    <div class="player-container" id="radio-player">
-        <div class="player-header">
-            <span class="player-header-title">🎧 คนใต้เรดิโอสถานีเพลงเพราะ</span>
-            <span class="live-badge" id="status-badge">LOOP</span>
-        </div>
-        <div class="track-title" id="current-title">🎵 สตริงใหม่ล่าสุด</div>
-
-        <div class="control-panel">
-            <button type="button" class="btn-ctrl btn-nav" id="btn-prev" title="เพลงก่อนหน้า (Prev)">
-                <svg viewBox="0 0 24 24"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg>
-            </button>
-            <button type="button" class="btn-ctrl btn-play" id="btn-play" title="เล่น (Play)">
-                <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-            </button>
-            <button type="button" class="btn-ctrl btn-pause" id="btn-pause" title="พักชั่วคราว (Pause)">
-                <svg viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
-            </button>
-            <button type="button" class="btn-ctrl btn-stop" id="btn-stop" title="หยุดเล่น (Stop)">
-                <svg viewBox="0 0 24 24"><path d="M6 6h12v12H6z"/></svg>
-            </button>
-            <button type="button" class="btn-ctrl btn-nav" id="btn-next" title="เพลงถัดไป (Next)">
-                <svg viewBox="0 0 24 24"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg>
-            </button>
-        </div>
-
-        <!-- ✨ ตัววิ่งชื่อเพลง -->
-        <div class="marquee-box running" id="marquee-box">
-            <div class="marquee-text" id="marquee-text">🎶 พร้อมเล่น: สตริงใหม่ล่าสุด • คนใต้เรดิโอสถานีเพลงเพราะ 🎶</div>
-        </div>
-    </div>
-
-    <!-- 📻 กล่องรายชื่อเพลง ใต้กล่องเพลงขวา -->
-    <div class="playlist-container" id="right-playlist">
-        <div class="playlist-content">
-            <div class="playlist-title">
-                <span>รายชื่อเพลง</span>
-                <span style="font-size: 10px;" id="song-count-label">8 เพลง</span>
-            </div>
-
-            <div class="song-list" id="song-list"></div>
-
-            <!-- 📊 EQ + นาฬิกาและวันที่ -->
-            <div class="right-footer-widget">
-                <div class="eq-box" id="eq-box">
-                    <div class="eq-bar"></div>
-                    <div class="eq-bar"></div>
-                    <div class="eq-bar"></div>
-                    <div class="eq-bar"></div>
-                    <div class="eq-bar"></div>
-                </div>
-                <div class="clock-box">
-                    <div class="clock-time" id="clock-time">00:00:00</div>
-                    <div class="clock-date" id="clock-date">00/00/0000</div>
-                </div>
-            </div>
         </div>
     </div>
 
@@ -564,7 +572,7 @@
         let currentIndex = 0;
         let isPaused = false;
         const player = document.getElementById('audio-player');
-        const leftCoverImg = document.getElementById('left-cover-img');
+        const rightCoverImg = document.getElementById('right-cover-img');
 
         const titleElement = document.getElementById('current-title');
         const statusBadge = document.getElementById('status-badge');
@@ -578,9 +586,9 @@
 
         function syncCoverImage(index) {
             const track = tracks[index] || tracks[0];
-            if (leftCoverImg && track && track.cover) {
-                leftCoverImg.src = track.cover;
-                leftCoverImg.alt = track.title;
+            if (rightCoverImg && track && track.cover) {
+                rightCoverImg.src = track.cover;
+                rightCoverImg.alt = track.title;
             }
         }
 
