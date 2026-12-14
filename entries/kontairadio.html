@@ -31,7 +31,7 @@
             pointer-events: none;
         }
 
-        /* 📌 ฝั่งซ้าย (ย้ายมาจากฝั่งขวาเดิม) คงความกว้างเดิม 245px */
+        /* 📌 ฝั่งซ้าย คงความกว้างเดิม 245px */
         .left-side-stack {
             position: fixed;
             top: 90px;
@@ -341,15 +341,16 @@
             color: #7dd3fc;
         }
 
-        /* 🖼️ ฝั่งขวา (ย้ายมาจากฝั่งซ้ายเดิม) คงความกว้างเดิม 324px */
+        /* 🖼️ ฝั่งขวา ชิดขอบข้างขวา (right: 0px) คงความกว้างเดิม 324px */
         .right-media-container {
             position: fixed;
             top: 90px;
-            right: 40px;
+            right: 0px;
             width: 324px;
             background: rgba(2, 6, 23, 0.45);
             border: 1.5px solid rgba(56, 189, 248, 0.75);
-            border-radius: 12px;
+            border-right: 0;
+            border-radius: 12px 0 0 12px;
             padding: 10px 12px;
             z-index: 2147483647;
             pointer-events: auto;
@@ -434,7 +435,7 @@
     <!-- 🌌 วิดีโอพื้นหลัง Background -->
     <video id="bg-video" class="bg-video" src="https://ia600909.us.archive.org/8/items/147_20261212/147.mp4" autoplay loop muted playsinline preload="auto"></video>
 
-    <!-- 🎧 ฝั่งซ้าย (ย้ายมาจากฝั่งขวาเดิม): กล่องเพลง + ตัววิ่ง + รายชื่อเพลง -->
+    <!-- 🎧 ฝั่งซ้าย: กล่องเพลง + ตัววิ่ง + รายชื่อเพลง -->
     <div class="left-side-stack">
         <div class="player-container" id="radio-player">
             <div class="player-header">
@@ -495,7 +496,7 @@
         </div>
     </div>
 
-    <!-- 📻 ฝั่งขวา (ย้ายมาจากฝั่งซ้ายเดิม): รูปภาพ + วิทยุ Plathong 300x200 + ปุ่มลิงก์ 4 เว็บ -->
+    <!-- 📻 ฝั่งขวา ชิดขอบข้างขวา: รูปภาพ + วิทยุ Plathong 300x200 + ปุ่มลิงก์ 4 เว็บ -->
     <div class="right-media-container" id="right-media-box">
         <img id="right-cover-img" src="https://xatimg.com/image/6pMTLZqEDOrR.png" alt="คนใต้เรดิโอสถานีเพลงเพราะ" class="right-cover-img">
 
@@ -504,7 +505,7 @@
         </div>
 
         <div class="right-links-grid" id="right-site-links">
-            <a href="https://easyhitradio.blogspot.com/" target="_blank" rel="noopener noreferrer" class="btn-site-link" title="เวบไซต์ EasyHit Radio">🌐 เวบไซต์</a>
+            <a href="https://kontairadio.blogspot.com/" target="_blank" rel="noopener noreferrer" class="btn-site-link" title="เวบไซต์ EasyHit Radio">🌐 เวบไซต์</a>
             <a href="https://xatimg.com/" target="_blank" rel="noopener noreferrer" class="btn-site-link" title="ฝากภาพ xatimg">🖼️ ฝากภาพ</a>
             <a href="https://xatradio.com/gallery" target="_blank" rel="noopener noreferrer" class="btn-site-link" title="แกลเลอรี xatradio">🎨 เวบ Gallery</a>
             <a href="https://github.com/yokkhemradio/xatframes/tree/main/entries" target="_blank" rel="noopener noreferrer" class="btn-site-link" title="xatframes entries บน GitHub">📂 xatframes</a>
