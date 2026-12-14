@@ -599,7 +599,8 @@
         }
 
         .right-list-card {
-            flex: 1;
+            flex: 1 1 50%;
+            min-height: 0;
             border-radius: 16px;
             padding: 9px;
             display: flex;
@@ -761,6 +762,112 @@
             color: #e2e8f0;
             font-size: 8px;
         }
+
+        /* การ์ดเพจ Facebook ด้านล่างฝั่งขวา */
+        .right-fb-card {
+            flex: 1 1 50%;
+            min-height: 220px;
+            border-radius: 16px;
+            padding: 8px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            overflow: hidden;
+            background: linear-gradient(160deg, rgba(13, 28, 64, 0.62) 0%, rgba(24, 119, 242, 0.22) 100%);
+        }
+
+        .fb-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+            flex-shrink: 0;
+        }
+
+        .fb-brand {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            min-width: 0;
+        }
+
+        .fb-icon-badge {
+            width: 24px;
+            height: 24px;
+            border-radius: 8px;
+            background: linear-gradient(135deg, #1877f2, #38bdf8);
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            flex-shrink: 0;
+            box-shadow: 0 0 10px rgba(24, 119, 242, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.28);
+        }
+
+        .fb-title-wrap {
+            min-width: 0;
+        }
+
+        .fb-title {
+            font-size: 10px;
+            font-weight: 700;
+            color: #ffffff;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .fb-sub {
+            font-size: 8px;
+            color: #93c5fd;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .fb-visit-btn {
+            padding: 3px 8px;
+            border-radius: 999px;
+            background: linear-gradient(135deg, #1877f2, #0ea5e9);
+            color: #ffffff;
+            font-size: 8px;
+            font-weight: 600;
+            text-decoration: none;
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            flex-shrink: 0;
+            transition: all 0.18s ease;
+            box-shadow: 0 2px 8px rgba(24, 119, 242, 0.4);
+        }
+
+        .fb-visit-btn:hover {
+            transform: translateY(-1px);
+            background: linear-gradient(135deg, #2563eb, #38bdf8);
+            box-shadow: 0 4px 12px rgba(56, 189, 248, 0.55);
+        }
+
+        .fb-embed-wrap {
+            flex: 1;
+            min-height: 0;
+            width: 100%;
+            border-radius: 10px;
+            overflow: hidden;
+            background: rgba(15, 23, 42, 0.65);
+            border: 1px solid rgba(125, 211, 252, 0.28);
+            position: relative;
+        }
+
+        .fb-embed-wrap iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            overflow: hidden;
+            display: block;
+        }
     </style>
 </head>
 <body>
@@ -917,6 +1024,37 @@
                         <div class="t" id="clockT">00:00:00</div>
                         <div class="d" id="clockD">14/12/2026</div>
                     </div>
+                </div>
+            </div>
+
+            <!-- กล่องเพจ Facebook ด้านล่างฝั่งขวา -->
+            <div class="glass-panel right-fb-card">
+                <div class="fb-header">
+                    <div class="fb-brand">
+                        <div class="fb-icon-badge">
+                            <i class="fa-brands fa-facebook-f"></i>
+                        </div>
+                        <div class="fb-title-wrap">
+                            <div class="fb-title">SuksonRadio2027</div>
+                            <div class="fb-sub">เลื่อนดูโพสต์หน้าเพจได้ด้านล่าง</div>
+                        </div>
+                    </div>
+                    <a class="fb-visit-btn" href="https://www.facebook.com/SuksonRadio2027" target="_blank" rel="noopener noreferrer">
+                        <i class="fa-solid fa-up-right-from-square"></i> เปิดเพจ
+                    </a>
+                </div>
+                <div class="fb-embed-wrap">
+                    <iframe
+                        src="https://www.facebook.com/plugins/page.php?href=https://www.facebook.com/SuksonRadio2027&tabs=timeline&width=237&height=450&small_header=false&adapt_container_width=true&hide_cover=false&show_facepile=true"
+                        width="237"
+                        height="450"
+                        style="border:none;overflow:hidden"
+                        scrolling="no"
+                        frameborder="0"
+                        allowfullscreen="true"
+                        allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
+                        title="Facebook Page SuksonRadio2027">
+                    </iframe>
                 </div>
             </div>
         </div>
