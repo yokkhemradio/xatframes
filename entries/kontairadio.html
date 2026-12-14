@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
     <meta charset="UTF-8">
-    <title>EasyHit ห้องเพลงฮิตฟังสบายๆ</title>
+    <title>คนใต้เรดิโอสถานีเพลงเพราะ</title>
     <style>
         * {
             box-sizing: border-box;
@@ -31,44 +31,12 @@
             pointer-events: none;
         }
 
-        /* 📢 แถบตัววิ่งด้านบนสำหรับใส่ข้อความแก้ไขเอง */
-        .custom-top-marquee {
-            position: fixed;
-            top: 20px;
-            left: 55px;
-            right: 40px;
-            background: rgba(2, 6, 23, 0.55);
-            border: 1.5px solid rgba(56, 189, 248, 0.75);
-            border-radius: 20px;
-            padding: 7px 15px;
-            z-index: 2147483647;
-            overflow: hidden;
-            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.65);
-            pointer-events: none;
-        }
-
-        .custom-top-marquee-text {
-            display: inline-block;
-            white-space: nowrap;
-            font-size: 13px;
-            font-weight: bold;
-            color: #fde047;
-            text-shadow: 0 1px 4px rgba(0, 0, 0, 0.95);
-            padding-left: 100%;
-            animation: topBannerSlide 22s linear infinite;
-        }
-
-        @keyframes topBannerSlide {
-            0% { transform: translateX(0%); }
-            100% { transform: translateX(-100%); }
-        }
-
-        /* 🖼️ กรอบเครื่องเล่นเพลง + รูปภาพ + ปุ่มลิงก์ด้านซ้ายมือ (เลื่อนลงมา 80px -> top: 90px) */
+        /* 🖼️ กรอบฝั่งซ้ายมือ (เลื่อนลงมา 80px -> top: 90px) */
         .left-media-container {
             position: fixed;
             top: 90px;
             left: 55px;
-            width: 245px;
+            width: 324px;
             background: rgba(2, 6, 23, 0.45);
             border: 1.5px solid rgba(56, 189, 248, 0.75);
             border-radius: 12px;
@@ -80,7 +48,7 @@
             text-shadow: 0 1px 4px rgba(0, 0, 0, 0.95);
         }
 
-        /* รูปภาพอยู่ใต้ปุ่มเพลงและตัววิ่ง */
+        /* รูปภาพด้านซ้าย */
         .left-cover-img {
             width: 100%;
             height: 115px;
@@ -88,8 +56,25 @@
             border-radius: 8px;
             border: 1px solid rgba(56, 189, 248, 0.45);
             object-fit: cover;
-            margin-top: 8px;
             transition: opacity 0.2s ease;
+        }
+
+        /* 📻 กล่องวิทยุ Plathong ย้ายมาจากตรงกลาง ต่อจากใต้ภาพด้านซ้ายมือ ขนาด 300x200 */
+        .plathong-radio-box {
+            margin-top: 8px;
+            width: 300px;
+            height: 200px;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid rgba(56, 189, 248, 0.55);
+            background: rgba(2, 6, 23, 0.6);
+        }
+
+        .plathong-radio-box iframe {
+            width: 300px;
+            height: 200px;
+            border: 0;
+            display: block;
         }
 
         /* 🔗 แถบปุ่มลิงก์ 4 ปุ่มด้านซ้ายมือ */
@@ -133,19 +118,7 @@
             transform: scale(0.97);
         }
 
-        /* 📻 วิทยุ Plathong ด้านล่างซ้ายมือ ขนาด 300x200 ตามที่กำหนด */
-        .left-radio-raw {
-            position: fixed;
-            bottom: 8px;
-            left: 20px;
-            width: 300px;
-            height: 200px;
-            border: 0;
-            z-index: 2147483647;
-            pointer-events: auto;
-        }
-
-        /* 📌 กล่องเพลง (ตัวเล่นวิทยุ) ด้านบนขวา (เลื่อนลงมา 80px -> top: 90px และห่างจากขอบขวาเพิ่ม 30px -> right: 40px) */
+        /* 📌 กล่องเพลง (ตัวเล่นวิทยุ) ด้านขวา (เลื่อนลงมา 80px -> top: 90px และห่างจากขอบขวาเพิ่ม 30px -> right: 40px) */
         .player-container {
             position: fixed;
             top: 90px;
@@ -452,47 +425,15 @@
     <!-- 🌌 วิดีโอพื้นหลัง Background -->
     <video id="bg-video" class="bg-video" src="https://ia600909.us.archive.org/8/items/147_20261212/147.mp4" autoplay loop muted playsinline preload="auto"></video>
 
-    <!-- 📢 แถบตัววิ่งด้านบน (แก้ข้อความของคุณตรงนี้ได้เลย) -->
-    <div class="custom-top-marquee">
-        <div class="custom-top-marquee-text" id="custom-banner-text">
-            <!-- ✍️ แก้ไขข้อความตัววิ่งด้านบนตรงนี้ -->
-            ✨ ยินดีต้อนรับสู่ห้องเพลง EasyHit ห้องเพลงฮิตฟังสบายๆ • ขอเพลงและพูดคุยทักทายกันได้เลยครับ ✨
-        </div>
-    </div>
-
-    <!-- 🎧 กล่องเครื่องเล่นเพลง 5 ปุ่ม + รูปภาพสลับตามเพลง + ปุ่มลิงก์ 4 เว็บ (ฝั่งซ้ายมือ) -->
+    <!-- 🎧 ฝั่งซ้ายมือ: รูปภาพ + วิทยุ Plathong ขนาด 300x200 ต่อจากใต้ภาพ + ปุ่มลิงก์ 4 เว็บ -->
     <div class="left-media-container" id="left-media-box">
-        <div class="player-header">
-            <span class="player-header-title">🎧 EasyHit ห้องเพลงฮิตฟังสบายๆ</span>
-            <span class="live-badge" id="left-status-badge">LOOP</span>
-        </div>
-        <div class="track-title" id="left-current-title">🎵 สตริงใหม่ล่าสุด</div>
+        <!-- 🖼️ รูปภาพด้านซ้าย -->
+        <img id="left-cover-img" src="https://xatimg.com/image/6pMTLZqEDOrR.png" alt="คนใต้เรดิโอสถานีเพลงเพราะ" class="left-cover-img">
 
-        <div class="control-panel">
-            <button type="button" class="btn-ctrl btn-nav" id="left-btn-prev" title="เพลงก่อนหน้า (Prev)">
-                <svg viewBox="0 0 24 24"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg>
-            </button>
-            <button type="button" class="btn-ctrl btn-play" id="left-btn-play" title="เล่น (Play)">
-                <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-            </button>
-            <button type="button" class="btn-ctrl btn-pause" id="left-btn-pause" title="พักชั่วคราว (Pause)">
-                <svg viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
-            </button>
-            <button type="button" class="btn-ctrl btn-stop" id="left-btn-stop" title="หยุดเล่น (Stop)">
-                <svg viewBox="0 0 24 24"><path d="M6 6h12v12H6z"/></svg>
-            </button>
-            <button type="button" class="btn-ctrl btn-nav" id="left-btn-next" title="เพลงถัดไป (Next)">
-                <svg viewBox="0 0 24 24"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg>
-            </button>
+        <!-- 📻 วิทยุ Plathong ย้ายมาต่อจากใต้ภาพด้านซ้ายมือ ขนาด 300x200 -->
+        <div class="plathong-radio-box">
+            <iframe src="https://radio.plathong.net/main/player/?server=radio9&port=7264" width="300" height="200" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
         </div>
-
-        <!-- ✨ ตัววิ่งชื่อเพลงฝั่งซ้าย -->
-        <div class="marquee-box running" id="left-marquee-box">
-            <div class="marquee-text" id="left-marquee-text">🎶 พร้อมเล่น: สตริงใหม่ล่าสุด • EasyHit ห้องเพลงฮิตฟังสบายๆ 🎶</div>
-        </div>
-
-        <!-- 🖼️ รูปภาพสลับตามเพลงอยู่ใต้ปุ่มเพลง -->
-        <img id="left-cover-img" src="https://xatimg.com/image/6pMTLZqEDOrR.png" alt="EasyHit ห้องเพลงฮิตฟังสบายๆ" class="left-cover-img">
 
         <!-- 🔗 ปุ่มลิงก์ 4 เว็บไซต์ด้านซ้ายมือ -->
         <div class="left-links-grid" id="left-site-links">
@@ -503,13 +444,10 @@
         </div>
     </div>
 
-    <!-- 📻 วิทยุ Plathong ด้านล่างซ้ายมือ (300x200) -->
-    <iframe src="https://radio.plathong.net/main/player/?server=radio9&port=7264" width="100%" height="200" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
-
-    <!-- 🎧 กล่องเพลง (ตัวเล่นวิทยุ) ด้านบนขวา -->
+    <!-- 🎧 กล่องเพลง (ตัวเล่นวิทยุ) ด้านขวา -->
     <div class="player-container" id="radio-player">
         <div class="player-header">
-            <span class="player-header-title">🎧 EasyHit ห้องเพลงฮิตฟังสบายๆ</span>
+            <span class="player-header-title">🎧 คนใต้เรดิโอสถานีเพลงเพราะ</span>
             <span class="live-badge" id="status-badge">LOOP</span>
         </div>
         <div class="track-title" id="current-title">🎵 สตริงใหม่ล่าสุด</div>
@@ -532,9 +470,9 @@
             </button>
         </div>
 
-        <!-- ✨ ตัววิ่งชื่อเพลงฝั่งขวา -->
+        <!-- ✨ ตัววิ่งชื่อเพลง -->
         <div class="marquee-box running" id="marquee-box">
-            <div class="marquee-text" id="marquee-text">🎶 พร้อมเล่น: สตริงใหม่ล่าสุด • EasyHit ห้องเพลงฮิตฟังสบายๆ 🎶</div>
+            <div class="marquee-text" id="marquee-text">🎶 พร้อมเล่น: สตริงใหม่ล่าสุด • คนใต้เรดิโอสถานีเพลงเพราะ 🎶</div>
         </div>
     </div>
 
@@ -568,7 +506,7 @@
     <audio id="audio-player" preload="none"></audio>
 
     <script>
-        const ROOM_NAME = 'EasyHit ห้องเพลงฮิตฟังสบายๆ';
+        const ROOM_NAME = 'คนใต้เรดิโอสถานีเพลงเพราะ';
         const bgVideo = document.getElementById('bg-video');
         function keepVideoSilentLoop() {
             if (!bgVideo) return;
@@ -611,7 +549,7 @@
             'https://xatimg.com/image/8rGGC9od2alS.png'
         ];
 
-        /* 📻 ระบบวิทยุที่ใช้ร่วมกันทั้งฝั่งซ้ายและฝั่งขวา + ผูกภาพครบ 8 เพลง */
+        /* 📻 ระบบวิทยุ + ผูกภาพครบ 8 เพลง */
         const tracks = [
             { title: 'สตริงใหม่ล่าสุด', url: 'https://ia600607.us.archive.org/28/items/sting-new/sting%20new.mp3', cover: coverImages[0] },
             { title: 'เพลงฮิต tiktok ติดกระแส', url: 'https://files.catbox.moe/f2ngzy.mp3', cover: coverImages[1] },
@@ -628,24 +566,16 @@
         const player = document.getElementById('audio-player');
         const leftCoverImg = document.getElementById('left-cover-img');
 
-        // องค์ประกอบฝั่งขวา
         const titleElement = document.getElementById('current-title');
         const statusBadge = document.getElementById('status-badge');
         const marqueeBox = document.getElementById('marquee-box');
         const marqueeText = document.getElementById('marquee-text');
-
-        // องค์ประกอบฝั่งซ้าย
-        const leftTitleElement = document.getElementById('left-current-title');
-        const leftStatusBadge = document.getElementById('left-status-badge');
-        const leftMarqueeBox = document.getElementById('left-marquee-box');
-        const leftMarqueeText = document.getElementById('left-marquee-text');
 
         const eqBox = document.getElementById('eq-box');
         const songListEl = document.getElementById('song-list');
 
         document.getElementById('song-count-label').innerText = `${tracks.length} เพลง`;
 
-        // สลับรูปภาพด้านซ้ายตามเพลง
         function syncCoverImage(index) {
             const track = tracks[index] || tracks[0];
             if (leftCoverImg && track && track.cover) {
@@ -654,41 +584,24 @@
             }
         }
 
-        // อัปเดตสถานะทั้ง 2 ฝั่งให้ตรงกัน
-        function updateBothPlayersUI({ title, marquee, badgeText, badgeColor, isPlaying }) {
-            if (title !== undefined) {
-                titleElement.innerText = title;
-                leftTitleElement.innerText = title;
-            }
-            if (marquee !== undefined) {
-                marqueeText.innerText = marquee;
-                leftMarqueeText.innerText = marquee;
-            }
-            if (badgeText !== undefined) {
-                statusBadge.innerText = badgeText;
-                leftStatusBadge.innerText = badgeText;
-            }
-            if (badgeColor !== undefined) {
-                statusBadge.style.background = badgeColor;
-                leftStatusBadge.style.background = badgeColor;
-            }
+        function updatePlayerUI({ title, marquee, badgeText, badgeColor, isPlaying }) {
+            if (title !== undefined) titleElement.innerText = title;
+            if (marquee !== undefined) marqueeText.innerText = marquee;
+            if (badgeText !== undefined) statusBadge.innerText = badgeText;
+            if (badgeColor !== undefined) statusBadge.style.background = badgeColor;
             if (isPlaying !== undefined) {
                 if (isPlaying) {
                     eqBox.classList.add('playing');
                     marqueeBox.classList.add('running');
-                    leftMarqueeBox.classList.add('running');
                 } else {
                     eqBox.classList.remove('playing');
                     marqueeBox.classList.remove('running');
-                    leftMarqueeBox.classList.remove('running');
                 }
             }
         }
 
         function syncMarqueeTitle(track, prefix = 'กำลังเล่น') {
-            const text = `🎶 ${prefix}: ${track.title} • ${ROOM_NAME} 🎶`;
-            marqueeText.innerText = text;
-            leftMarqueeText.innerText = text;
+            marqueeText.innerText = `🎶 ${prefix}: ${track.title} • ${ROOM_NAME} 🎶`;
         }
 
         function highlightSong(index, autoScroll = false) {
@@ -755,7 +668,7 @@
             player.src = tracks[currentIndex].url;
             player.load();
 
-            updateBothPlayersUI({
+            updatePlayerUI({
                 title: `🎵 ${tracks[currentIndex].title}`,
                 marquee: `🎶 กำลังเล่น: ${tracks[currentIndex].title} • ${ROOM_NAME} 🎶`,
                 badgeText: "LOOP",
@@ -767,7 +680,7 @@
             const p = player.play();
             if (p !== undefined) {
                 p.catch(() => {
-                    updateBothPlayersUI({
+                    updatePlayerUI({
                         badgeText: "ERR/TAP",
                         badgeColor: "#ef4444",
                         isPlaying: false
@@ -790,7 +703,7 @@
                 isPaused = false;
                 player.muted = false;
                 player.volume = 1;
-                updateBothPlayersUI({
+                updatePlayerUI({
                     title: `🎵 ${tracks[currentIndex].title}`,
                     marquee: `🎶 กำลังเล่น: ${tracks[currentIndex].title} • ${ROOM_NAME} 🎶`,
                     badgeText: "LOOP",
@@ -798,7 +711,7 @@
                     isPlaying: true
                 });
                 player.play().catch(() => {
-                    updateBothPlayersUI({
+                    updatePlayerUI({
                         badgeText: "ERR/TAP",
                         badgeColor: "#ef4444",
                         isPlaying: false
@@ -812,7 +725,7 @@
         function handlePause() {
             player.pause();
             isPaused = true;
-            updateBothPlayersUI({
+            updatePlayerUI({
                 title: `พัก: ${tracks[currentIndex].title}`,
                 marquee: `🎶 พักชั่วคราว: ${tracks[currentIndex].title} • ${ROOM_NAME} 🎶`,
                 badgeText: "PAUSED",
@@ -831,7 +744,7 @@
             isPaused = false;
             currentIndex = 0;
             syncCoverImage(0);
-            updateBothPlayersUI({
+            updatePlayerUI({
                 title: "หยุดเล่นเพลงแล้ว",
                 marquee: `🎶 หยุดเล่นเพลงแล้ว • ${ROOM_NAME} 🎶`,
                 badgeText: "STOPPED",
@@ -843,7 +756,7 @@
 
         player.addEventListener('error', () => {
             if (player.getAttribute('src')) {
-                updateBothPlayersUI({
+                updatePlayerUI({
                     badgeText: "LINK ERR",
                     badgeColor: "#ef4444",
                     isPlaying: false
@@ -859,19 +772,11 @@
         syncCoverImage(0);
         syncMarqueeTitle(tracks[0], 'พร้อมเล่น');
 
-        // ผูกปุ่มควบคุมฝั่งขวา
         bindAction(document.getElementById('btn-prev'), handlePrev);
         bindAction(document.getElementById('btn-next'), handleNext);
         bindAction(document.getElementById('btn-play'), handlePlay);
         bindAction(document.getElementById('btn-pause'), handlePause);
         bindAction(document.getElementById('btn-stop'), handleStop);
-
-        // ผูกปุ่มควบคุมฝั่งซ้าย (ใช้ฟังก์ชันเดียวกับฝั่งขวาทั้งหมด)
-        bindAction(document.getElementById('left-btn-prev'), handlePrev);
-        bindAction(document.getElementById('left-btn-next'), handleNext);
-        bindAction(document.getElementById('left-btn-play'), handlePlay);
-        bindAction(document.getElementById('left-btn-pause'), handlePause);
-        bindAction(document.getElementById('left-btn-stop'), handleStop);
 
         function updateClock() {
             const now = new Date();
