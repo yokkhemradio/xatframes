@@ -31,10 +31,42 @@
             pointer-events: none;
         }
 
-        /* 🖼️ กรอบเครื่องเล่นเพลง + รูปภาพ + ปุ่มลิงก์ด้านซ้ายมือ (เลื่อนชิดด้านบน top: 10px) */
+        /* 📢 แถบตัววิ่งด้านบนสำหรับใส่ข้อความแก้ไขเอง */
+        .custom-top-marquee {
+            position: fixed;
+            top: 20px;
+            left: 55px;
+            right: 40px;
+            background: rgba(2, 6, 23, 0.55);
+            border: 1.5px solid rgba(56, 189, 248, 0.75);
+            border-radius: 20px;
+            padding: 7px 15px;
+            z-index: 2147483647;
+            overflow: hidden;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.65);
+            pointer-events: none;
+        }
+
+        .custom-top-marquee-text {
+            display: inline-block;
+            white-space: nowrap;
+            font-size: 13px;
+            font-weight: bold;
+            color: #fde047;
+            text-shadow: 0 1px 4px rgba(0, 0, 0, 0.95);
+            padding-left: 100%;
+            animation: topBannerSlide 22s linear infinite;
+        }
+
+        @keyframes topBannerSlide {
+            0% { transform: translateX(0%); }
+            100% { transform: translateX(-100%); }
+        }
+
+        /* 🖼️ กรอบเครื่องเล่นเพลง + รูปภาพ + ปุ่มลิงก์ด้านซ้ายมือ (เลื่อนลงมา 80px -> top: 90px) */
         .left-media-container {
             position: fixed;
-            top: 10px;
+            top: 90px;
             left: 55px;
             width: 245px;
             background: rgba(2, 6, 23, 0.45);
@@ -113,11 +145,11 @@
             pointer-events: auto;
         }
 
-        /* 📌 กล่องเพลง (ตัวเล่นวิทยุ) ด้านบนขวา (เลื่อนชิดด้านบน top: 10px เท่าฝั่งซ้าย) */
+        /* 📌 กล่องเพลง (ตัวเล่นวิทยุ) ด้านบนขวา (เลื่อนลงมา 80px -> top: 90px และห่างจากขอบขวาเพิ่ม 30px -> right: 40px) */
         .player-container {
             position: fixed;
-            top: 10px;
-            right: 10px;
+            top: 90px;
+            right: 40px;
             width: 245px;
             background: rgba(2, 6, 23, 0.45);
             border: 1.5px solid rgba(56, 189, 248, 0.75);
@@ -236,17 +268,17 @@
             100% { transform: translateX(-100%); }
         }
 
-        /* 📌 กรอบรายชื่อเพลง ใต้กล่องเพลงขวา (ขยับตามกล่องเพลงขวาขึ้นไปที่ top: 170px) */
+        /* 📌 กรอบรายชื่อเพลง ใต้กล่องเพลงขวา (ขยับตามกล่องเพลงขวาลงมาที่ top: 250px และ right: 40px) */
         .playlist-container {
             position: fixed;
-            top: 170px;
-            right: 10px;
+            top: 250px;
+            right: 40px;
             width: 245px;
             background: rgba(2, 6, 23, 0.45);
             border: 1.5px solid rgba(56, 189, 248, 0.85);
             border-radius: 12px;
             padding: 10px 12px;
-            max-height: calc(100vh - 182px);
+            max-height: calc(100vh - 262px);
             display: flex;
             flex-direction: column;
             z-index: 2147483647;
@@ -419,6 +451,14 @@
 
     <!-- 🌌 วิดีโอพื้นหลัง Background -->
     <video id="bg-video" class="bg-video" src="https://ia600909.us.archive.org/8/items/147_20261212/147.mp4" autoplay loop muted playsinline preload="auto"></video>
+
+    <!-- 📢 แถบตัววิ่งด้านบน (แก้ข้อความของคุณตรงนี้ได้เลย) -->
+    <div class="custom-top-marquee">
+        <div class="custom-top-marquee-text" id="custom-banner-text">
+            <!-- ✍️ แก้ไขข้อความตัววิ่งด้านบนตรงนี้ -->
+            ✨ ยินดีต้อนรับสู่ห้องเพลง EasyHit ห้องเพลงฮิตฟังสบายๆ • ขอเพลงและพูดคุยทักทายกันได้เลยครับ ✨
+        </div>
+    </div>
 
     <!-- 🎧 กล่องเครื่องเล่นเพลง 5 ปุ่ม + รูปภาพสลับตามเพลง + ปุ่มลิงก์ 4 เว็บ (ฝั่งซ้ายมือ) -->
     <div class="left-media-container" id="left-media-box">
