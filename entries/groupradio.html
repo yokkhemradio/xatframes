@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <!-- แก้ไขชื่อเรื่อง/ข้อความหัวเว็บได้ที่นี่ -->
     <title>GroupRadio Hot! International Music Chat Room XAT Online 24 h.</title>
     <style>
         * {
@@ -31,11 +32,11 @@
             pointer-events: none;
         }
 
-        /* Left Column: Player + Playlist (Height matches Right Snooker Table) */
+        /* Left Column: Player + Playlist (ห่างจากขอบด้านซ้าย 80px, ห่างด้านบน 90px) */
         .left-column {
             position: fixed;
             top: 90px;
-            left: 20px;
+            left: 80px;
             width: 245px;
             height: 490px;
             max-height: calc(100vh - 102px);
@@ -332,12 +333,12 @@
             color: #7dd3fc;
         }
 
-        /* Right Side: Vertical 22-Ball Snooker Table (300px wide, matching left height, top 90px) */
+        /* Right Side: Vertical 22-Ball Snooker Table (กว้าง 280px, ห่างด้านบน 90px) */
         .snooker-wrapper {
             position: fixed;
             top: 90px;
             right: 20px;
-            width: 300px;
+            width: 280px;
             height: 490px;
             max-height: calc(100vh - 102px);
             background: rgba(2, 6, 23, 0.65);
@@ -383,7 +384,7 @@
         }
 
         #snooker-canvas {
-            width: 244px;
+            width: 232px;
             height: 100%;
             max-height: 100%;
             display: block;
@@ -439,6 +440,7 @@
     <div class="left-column">
         <div class="player-container" id="radio-player">
             <div class="player-header">
+                <!-- แก้ไขชื่อหัววิทยุได้ที่นี่ -->
                 <span>GroupRadio • Intl</span>
                 <span class="live-badge" id="status-badge">LOOP</span>
             </div>
@@ -463,6 +465,7 @@
             </div>
 
             <div class="marquee-box running" id="marquee-box">
+                <!-- แก้ไขข้อความวิ่งได้ที่นี่ -->
                 <div class="marquee-text" id="marquee-text">GroupRadio Hot! International Music Chat Room XAT Online 24 h.</div>
             </div>
         </div>
@@ -470,6 +473,7 @@
         <div class="playlist-container" id="left-playlist">
             <div class="playlist-content">
                 <div class="playlist-title">
+                    <!-- แก้ไขชื่อเพลย์ลิสต์ได้ที่นี่ -->
                     <span>International Playlist</span>
                     <span style="font-size: 10px;" id="song-count-label">5 Tracks</span>
                 </div>
@@ -497,13 +501,15 @@
     <!-- Right Side: Vertical 22-Ball Snooker Table -->
     <div class="snooker-wrapper" id="snooker-box">
         <div class="snooker-header">
+            <!-- แก้ไขชื่อหัวกรอบสนุกเกอร์ได้ที่นี่ -->
             <span>22-Ball Snooker</span>
             <span class="snooker-status" id="snooker-status">YOUR TURN</span>
         </div>
         <div class="snooker-canvas-box">
-            <canvas id="snooker-canvas" width="244" height="436"></canvas>
+            <canvas id="snooker-canvas" width="232" height="436"></canvas>
         </div>
         <div class="snooker-footer">
+            <!-- แก้ไขข้อความสถานะด้านล่างกรอบสนุกเกอร์ได้ที่นี่ -->
             <span id="snooker-info">22 Balls • Aim &amp; Click</span>
             <div class="snooker-controls">
                 <button type="button" class="snooker-btn" id="snooker-shoot-btn">SHOOT</button>
@@ -515,6 +521,8 @@
     <audio id="audio-player" preload="none"></audio>
 
     <script>
+        const CHANNEL_TEXT = 'GroupRadio Hot! International Music Chat Room XAT Online 24 h.'; // แก้ไขข้อความช่องได้ที่นี่
+
         const bgVideo = document.getElementById('bg-video');
         function keepVideoSilentLoop() {
             if (!bgVideo) return;
@@ -544,7 +552,7 @@
             el.addEventListener('touchend', trigger, { passive: true });
         }
 
-        // International Music Playlist
+        // International Music Playlist (แก้ไขชื่อเพลงและลิงก์ได้ที่นี่)
         const intlTracks = [
             {
                 title: '1. Club Mix ',
@@ -669,7 +677,7 @@
 
             updateUI({
                 title: track.title,
-                marquee: `GroupRadio Hot! International Music Chat Room XAT Online 24 h. • ${track.title}`,
+                marquee: `${CHANNEL_TEXT} • ${track.title}`,
                 badgeText: 'PLAYING',
                 badgeColor: '#10b981',
                 isPlaying: true
@@ -696,7 +704,7 @@
                 player.volume = 1;
                 updateUI({
                     title: currentTrack.title,
-                    marquee: `GroupRadio Hot! International Music Chat Room XAT Online 24 h. • ${currentTrack.title}`,
+                    marquee: `${CHANNEL_TEXT} • ${currentTrack.title}`,
                     badgeText: 'PLAYING',
                     badgeColor: '#10b981',
                     isPlaying: true
@@ -715,7 +723,7 @@
             const currentTrack = intlTracks[intlIndex];
             updateUI({
                 title: `Paused: ${currentTrack.title}`,
-                marquee: `Paused: ${currentTrack.title} • GroupRadio Hot! International Music Chat Room XAT Online 24 h.`,
+                marquee: `Paused: ${currentTrack.title} • ${CHANNEL_TEXT}`,
                 badgeText: 'PAUSED',
                 badgeColor: '#f59e0b',
                 isPlaying: false
@@ -734,7 +742,7 @@
 
             updateUI({
                 title: 'Stopped',
-                marquee: 'GroupRadio Hot! International Music Chat Room XAT Online 24 h.',
+                marquee: CHANNEL_TEXT,
                 badgeText: 'STOPPED',
                 badgeColor: '#ef4444',
                 isPlaying: false
@@ -754,7 +762,7 @@
 
         renderSongList();
         titleElement.innerText = intlTracks[0].title;
-        marqueeText.innerText = `GroupRadio Hot! International Music Chat Room XAT Online 24 h. • ${intlTracks[0].title}`;
+        marqueeText.innerText = `${CHANNEL_TEXT} • ${intlTracks[0].title}`;
 
         bindAction(document.getElementById('btn-prev'), () => startTrack(intlIndex - 1));
         bindAction(document.getElementById('btn-next'), () => startTrack(intlIndex + 1));
@@ -790,19 +798,18 @@
             const shootBtn = document.getElementById('snooker-shoot-btn');
             const resetBtn = document.getElementById('snooker-reset-btn');
 
-            const W = canvas.width;   // 244
+            const W = canvas.width;   // 232
             const H = canvas.height;  // 436
-            const rail = 14;
+            const rail = 13;
             const left = rail;
             const right = W - rail;
             const top = rail;
             const bottom = H - rail;
             const playW = right - left;
             const playH = bottom - top;
-            const ballR = 4.5;
-            const pocketR = 8.2;
+            const ballR = 4.3;
+            const pocketR = 7.8;
 
-            // 6 Pockets on vertical table (top/bottom corners + left/right middles)
             const pockets = [
                 { x: left + 1, y: top + 1 },
                 { x: right - 1, y: top + 1 },
@@ -813,8 +820,8 @@
             ];
 
             let balls = [];
-            let aimAngle = -Math.PI * 0.5; // Upward toward triangle
-            let phase = 'aiming'; // 'aiming' | 'pullback' | 'moving'
+            let aimAngle = -Math.PI * 0.5;
+            let phase = 'aiming';
             let pullbackProgress = 0;
             let pottedCount = 0;
 
@@ -824,7 +831,6 @@
                 const midX = left + playW * 0.5;
                 const dRadius = playW * 0.22;
 
-                // 1 Cue ball (white)
                 list.push({
                     id: 'cue',
                     color: '#ffffff',
@@ -836,7 +842,6 @@
                     potted: false
                 });
 
-                // 6 Snooker color balls (Yellow, Green, Brown, Blue, Pink, Black)
                 list.push({ id: 'yellow', color: '#facc15', stroke: '#ca8a04', x: midX + dRadius, y: baulkY, vx: 0, vy: 0, potted: false });
                 list.push({ id: 'brown',  color: '#92400e', stroke: '#78350f', x: midX, y: baulkY, vx: 0, vy: 0, potted: false });
                 list.push({ id: 'green',  color: '#16a34a', stroke: '#15803d', x: midX - dRadius, y: baulkY, vx: 0, vy: 0, potted: false });
@@ -844,7 +849,6 @@
                 list.push({ id: 'pink',   color: '#f472b6', stroke: '#db2777', x: midX, y: top + playH * 0.28, vx: 0, vy: 0, potted: false });
                 list.push({ id: 'black',  color: '#111827', stroke: '#64748b', x: midX, y: top + playH * 0.12, vx: 0, vy: 0, potted: false });
 
-                // 15 Red balls in triangle pointing down toward pink spot (total = 1 + 6 + 15 = 22 balls)
                 const apexY = top + playH * 0.245;
                 const spacing = ballR * 2.1;
                 const rowStep = spacing * 0.866;
@@ -1050,7 +1054,7 @@
 
                     const pullOffset = phase === 'pullback' ? pullbackProgress * 16 : 4;
                     const tipDist = ballR + 5 + pullOffset;
-                    const buttDist = tipDist + 68;
+                    const buttDist = tipDist + 64;
                     const x1 = cue.x - dx * tipDist;
                     const y1 = cue.y - dy * tipDist;
                     const x2 = cue.x - dx * buttDist;
@@ -1066,7 +1070,7 @@
                     ctx.strokeStyle = '#38bdf8';
                     ctx.lineWidth = 3.2;
                     ctx.beginPath();
-                    ctx.moveTo(cue.x - dx * (buttDist - 16), cue.y - dy * (buttDist - 16));
+                    ctx.moveTo(cue.x - dx * (buttDist - 15), cue.y - dy * (buttDist - 15));
                     ctx.lineTo(x2, y2);
                     ctx.stroke();
                 }
