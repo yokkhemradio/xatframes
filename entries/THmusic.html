@@ -1,1 +1,1482 @@
 
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>THmusic รวมเพลงเพราะ - ห้องเพลงเพื่อความสุขของทุกคน</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Prompt', 'Inter', sans-serif;
+        }
+
+        html, body {
+            background: transparent;
+            width: 100%;
+            height: 100vh;
+            overflow: hidden;
+            color: #f8fafc;
+        }
+
+        .bg-video {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            object-fit: cover;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        /* เลื่อนขอบด้านบนลงมา 90px ทั้ง 2 ด้าน */
+        .xat-split-wrapper {
+            position: fixed;
+            inset: 0;
+            z-index: 60;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: space-between;
+            padding: 90px 10px 10px 50px;
+            pointer-events: none;
+        }
+
+        .left-column {
+            width: 276px;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            pointer-events: auto;
+            position: relative;
+            z-index: 70;
+        }
+
+        .right-column {
+            width: 290px;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            pointer-events: auto;
+            position: relative;
+            z-index: 70;
+        }
+
+        .glass-panel {
+            background: rgba(13, 28, 64, 0.48);
+            backdrop-filter: blur(20px) saturate(155%);
+            -webkit-backdrop-filter: blur(20px) saturate(155%);
+            border: 1px solid rgba(125, 211, 252, 0.34);
+            box-shadow:
+                0 18px 42px rgba(0, 0, 0, 0.48),
+                inset 0 1px 1px rgba(255, 255, 255, 0.22);
+        }
+
+        .glass-card {
+            background: rgba(10, 22, 52, 0.45);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            transition: all 0.2s ease;
+        }
+
+        .glass-card:hover {
+            background: rgba(14, 165, 233, 0.22);
+            border-color: rgba(125, 211, 252, 0.5);
+        }
+
+        .active-track {
+            background: linear-gradient(90deg, rgba(0, 229, 255, 0.24) 0%, rgba(251, 191, 36, 0.15) 100%);
+            border-color: rgba(0, 229, 255, 0.72);
+            box-shadow: 0 0 14px rgba(0, 229, 255, 0.22);
+        }
+
+        /* ================= ฝั่งซ้าย ================= */
+        .left-main-card {
+            border-radius: 16px;
+            padding: 8px 9px;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        .station-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 4px;
+            flex-shrink: 0;
+        }
+
+        .station-left {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            min-width: 0;
+        }
+
+        .station-avatar {
+            width: 24px;
+            height: 24px;
+            border-radius: 8px;
+            background: linear-gradient(135deg, #22d3ee, #1d4ed8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+            flex-shrink: 0;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+        }
+
+        .station-title {
+            font-size: 10px;
+            font-weight: 700;
+            color: #ffffff;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .station-sub {
+            font-size: 8px;
+            color: #fcd34d;
+            display: flex;
+            align-items: center;
+            gap: 3px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .live-dot {
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            background: #34d399;
+            flex-shrink: 0;
+        }
+
+        .top-badges {
+            display: flex;
+            align-items: center;
+            gap: 2px;
+            flex-shrink: 0;
+        }
+
+        .badge-onair {
+            font-size: 7px;
+            font-weight: 700;
+            padding: 1.5px 4px;
+            border-radius: 999px;
+            background: rgba(244, 63, 94, 0.25);
+            color: #fecdd3;
+            border: 1px solid rgba(251, 113, 133, 0.45);
+        }
+
+        .badge-loop {
+            font-size: 7px;
+            font-weight: 700;
+            padding: 1.5px 4px;
+            border-radius: 999px;
+            background: rgba(34, 211, 238, 0.2);
+            color: #a5f3fc;
+            border: 1px solid rgba(103, 232, 249, 0.4);
+        }
+
+        .media-stage {
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            max-height: 108px;
+            border-radius: 10px;
+            overflow: hidden;
+            background: linear-gradient(135deg, rgba(15, 37, 84, 0.92), rgba(30, 58, 138, 0.88));
+            border: 1px solid rgba(125, 211, 252, 0.45);
+            position: relative;
+            flex-shrink: 0;
+        }
+
+        .cover-overlay {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: 4;
+            cursor: pointer;
+            transition: opacity 0.22s ease;
+        }
+
+        .cover-overlay.is-hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        #direct-player, #yt-frame {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+            object-fit: cover;
+        }
+
+        #direct-player { z-index: 3; display: none; background: #0f172a; }
+        #yt-frame { z-index: 2; display: none; }
+
+        .yt-ext-link {
+            position: absolute;
+            right: 5px;
+            bottom: 5px;
+            z-index: 5;
+            font-size: 7.5px;
+            padding: 1.5px 6px;
+            border-radius: 5px;
+            background: rgba(15, 23, 42, 0.88);
+            color: #e2e8f0;
+            text-decoration: none;
+            border: 1px solid rgba(255, 255, 255, 0.24);
+        }
+
+        .song-meta-center {
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1px;
+            flex-shrink: 0;
+        }
+
+        .vol-pill {
+            font-size: 7.5px;
+            font-weight: 600;
+            color: #fde68a;
+            background: rgba(251, 191, 36, 0.14);
+            border: 1px solid rgba(251, 191, 36, 0.35);
+            padding: 0.5px 7px;
+            border-radius: 999px;
+        }
+
+        .song-main-title {
+            width: 100%;
+            font-size: 9.5px;
+            font-weight: 700;
+            color: #ffffff;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .song-sub-artist {
+            width: 100%;
+            font-size: 8px;
+            color: #7dd3fc;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .left-transport-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 4px;
+            flex-shrink: 0;
+        }
+
+        .icon-btn {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            border: 1px solid rgba(125, 211, 252, 0.35);
+            background: rgba(23, 46, 94, 0.78);
+            color: #e2e8f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 9px;
+            transition: all 0.15s ease;
+        }
+
+        .icon-btn:hover, .icon-btn.is-active {
+            color: #00e5ff;
+            border-color: #00e5ff;
+            background: rgba(14, 165, 233, 0.28);
+        }
+
+        .center-play-btn {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            border: 1.5px solid #ffffff;
+            background: linear-gradient(135deg, #38bdf8 0%, #7dd3fc 55%, #fde68a 100%);
+            color: #0f294a;
+            font-size: 11px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 0 12px rgba(56, 189, 248, 0.55);
+        }
+
+        .left-bottom-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 5px;
+            flex-shrink: 0;
+        }
+
+        .vol-wrap {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            flex: 1;
+            min-width: 0;
+        }
+
+        .vol-wrap i { font-size: 9px; color: #38bdf8; cursor: pointer; }
+
+        input[type="range"] {
+            -webkit-appearance: none;
+            appearance: none;
+            background: transparent;
+            cursor: pointer;
+        }
+
+        input[type="range"]::-webkit-slider-runnable-track {
+            height: 3.5px;
+            border-radius: 999px;
+            background: rgba(226, 232, 240, 0.25);
+        }
+
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #00e5ff;
+            border: 1.5px solid #ffffff;
+            margin-top: -3.2px;
+        }
+
+        .vol-num { font-size: 8px; color: #cbd5e1; font-family: monospace; }
+
+        .chat-mode-btn {
+            font-size: 7.5px;
+            padding: 2px 6px;
+            border-radius: 7px;
+            border: 1px solid rgba(251, 191, 36, 0.35);
+            background: rgba(23, 46, 94, 0.78);
+            color: #fde68a;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        /* รายชื่อเพลงแนะนำฝั่งซ้าย */
+        .left-playlist-section {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            min-height: 0;
+            border-top: 1px solid rgba(125, 211, 252, 0.25);
+            padding-top: 5px;
+        }
+
+        .list-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 4px;
+            flex-shrink: 0;
+        }
+
+        .list-title {
+            font-size: 9.5px;
+            font-weight: 700;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .add-track-btn {
+            font-size: 7.5px;
+            padding: 1.5px 5px;
+            border-radius: 5px;
+            border: 1px solid rgba(0, 229, 255, 0.45);
+            background: linear-gradient(90deg, rgba(14, 165, 233, 0.35), rgba(251, 191, 36, 0.25));
+            color: #ffffff;
+            cursor: pointer;
+        }
+
+        .list-count {
+            font-size: 7.5px;
+            padding: 1px 5px;
+            border-radius: 999px;
+            background: rgba(34, 211, 238, 0.18);
+            color: #a5f3fc;
+            border: 1px solid rgba(103, 232, 249, 0.35);
+        }
+
+        .list-scroll {
+            flex: 1;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+            padding-right: 2px;
+        }
+
+        .list-scroll::-webkit-scrollbar { width: 3px; }
+        .list-scroll::-webkit-scrollbar-thumb { background: rgba(125, 211, 252, 0.35); border-radius: 99px; }
+
+        .song-row {
+            border-radius: 8px;
+            padding: 3.5px 5px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            cursor: pointer;
+        }
+
+        .song-thumb {
+            width: 24px;
+            height: 24px;
+            border-radius: 5px;
+            overflow: hidden;
+            flex-shrink: 0;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            background: #0f172a;
+        }
+
+        .song-thumb img { width: 100%; height: 100%; object-fit: cover; }
+
+        .song-row-info { flex: 1; min-width: 0; }
+
+        .song-row-title {
+            font-size: 8.5px;
+            font-weight: 600;
+            color: #f8fafc;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .song-row-sub {
+            font-size: 7.5px;
+            color: #cbd5e1;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .mp4-chip {
+            font-size: 6.5px;
+            font-weight: 700;
+            padding: 1.5px 4px;
+            border-radius: 4px;
+            background: rgba(16, 185, 129, 0.25);
+            color: #a7f3d0;
+            border: 1px solid rgba(52, 211, 153, 0.5);
+        }
+
+        .yt-chip {
+            font-size: 7px;
+            padding: 1.5px 4px;
+            border-radius: 4px;
+            background: rgba(244, 63, 94, 0.25);
+            color: #fecdd3;
+            border: 1px solid rgba(251, 113, 133, 0.45);
+        }
+
+        .list-footer {
+            margin-top: 4px;
+            padding-top: 3px;
+            border-top: 1px solid rgba(255, 255, 255, 0.14);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 7.5px;
+            flex-shrink: 0;
+        }
+
+        .status-msg { color: #fde68a; font-weight: 600; }
+        .clock-box { text-align: right; line-height: 1.05; }
+        .clock-box .t { font-weight: 700; color: #fde68a; font-size: 8.5px; }
+        .clock-box .d { color: #e2e8f0; font-size: 7px; }
+
+        /* ================= ฝั่งขวา: สไตล์เหมือน Capture.PNG ไม่มีแถบเลื่อน ================= */
+        .right-radio-card {
+            border-radius: 16px;
+            padding: 8px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 6px;
+            height: 100%;
+            overflow: hidden; /* ห้ามมีแถบเลื่อน */
+        }
+
+        /* กล่องวิทยุ Plathong โชว์ทั้งกล่องแบบในภาพตัวอย่าง */
+        .plathong-radio-box {
+            width: 100%;
+            height: 196px;
+            border-radius: 14px;
+            overflow: hidden;
+            border: 1px solid rgba(125, 211, 252, 0.45);
+            background: rgba(14, 116, 214, 0.35);
+            flex-shrink: 0;
+        }
+
+        .plathong-radio-box iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            display: block;
+        }
+
+        /* แถบปุ่มสถานีแบบวงกลม (กดแล้วรูปภาพสถานีเด้งขึ้นมาลากได้) */
+        .circle-stations-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 4px;
+            padding: 3px 6px;
+            border-radius: 999px;
+            background: rgba(10, 22, 52, 0.55);
+            border: 1px solid rgba(125, 211, 252, 0.25);
+            flex-shrink: 0;
+        }
+
+        .circle-img-btn {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            padding: 0;
+            overflow: hidden;
+            border: 2px solid rgba(125, 211, 252, 0.5);
+            background: #0f172a;
+            cursor: pointer;
+            flex-shrink: 0;
+            transition: all 0.2s ease;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.45);
+        }
+
+        .circle-img-btn:hover {
+            transform: scale(1.12);
+            border-color: #00e5ff;
+            box-shadow: 0 0 12px rgba(0, 229, 255, 0.65);
+        }
+
+        .circle-img-btn.active-circle {
+            border-color: #fde68a;
+            box-shadow: 0 0 12px rgba(253, 230, 138, 0.75);
+        }
+
+        .circle-img-btn img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            pointer-events: none;
+        }
+
+        /* ปุ่มสถานี 2 คอลัมน์สไตล์เดียวกับภาพตัวอย่าง */
+        .radio-station-switcher {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 5px;
+            flex-shrink: 0;
+        }
+
+        .btn-radio-station {
+            width: 100%;
+            padding: 6px 6px;
+            border-radius: 9px;
+            background: rgba(10, 24, 56, 0.72);
+            border: 1px solid rgba(125, 211, 252, 0.25);
+            color: #f8fafc;
+            font-size: 8.5px;
+            font-weight: 700;
+            cursor: pointer;
+            text-align: center;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            transition: all 0.18s ease;
+        }
+
+        .btn-radio-station:hover {
+            background: rgba(14, 165, 233, 0.28);
+            border-color: rgba(125, 211, 252, 0.65);
+        }
+
+        .btn-radio-station.active {
+            background: rgba(14, 116, 214, 0.55);
+            border: 1.5px solid #facc15;
+            color: #ffffff;
+            box-shadow: 0 0 10px rgba(250, 204, 21, 0.25);
+        }
+
+        /* เส้นคั่นกลางแบบในภาพตัวอย่าง */
+        .section-divider {
+            height: 1px;
+            width: 100%;
+            background: linear-gradient(90deg, transparent, rgba(125, 211, 252, 0.35), transparent);
+            flex-shrink: 0;
+        }
+
+        /* ปุ่มลิงก์ 2 คอลัมน์เท่ากัน 2 ด้าน */
+        .left-links-dock {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 5px;
+            flex-shrink: 0;
+        }
+
+        .left-link-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            padding: 5.5px 6px;
+            border-radius: 9px;
+            background: rgba(10, 24, 56, 0.72);
+            border: 1px solid rgba(125, 211, 252, 0.22);
+            color: #f1f5f9;
+            text-decoration: none;
+            font-size: 8px;
+            font-weight: 600;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            transition: all 0.18s ease;
+        }
+
+        .left-link-btn i {
+            font-size: 8.5px;
+            color: #38bdf8;
+            flex-shrink: 0;
+        }
+
+        .left-link-btn:hover {
+            background: rgba(14, 165, 233, 0.28);
+            border-color: rgba(125, 211, 252, 0.65);
+            color: #ffffff;
+        }
+
+        .left-link-btn.is-primary {
+            background: linear-gradient(90deg, rgba(14, 165, 233, 0.38), rgba(37, 99, 235, 0.38));
+            border-color: rgba(56, 189, 248, 0.55);
+            color: #ffffff;
+        }
+
+        .left-link-btn.is-primary i { color: #fde68a; }
+
+        .left-link-btn.span-2 {
+            grid-column: span 2;
+        }
+
+        /* ================= หน้าต่างภาพสถานีเด้งขึ้นมา ลากเลื่อนได้ ================= */
+        .floating-station-popup {
+            position: fixed;
+            top: 105px;
+            right: 310px;
+            width: 225px;
+            border-radius: 14px;
+            background: rgba(13, 28, 64, 0.9);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1.5px solid rgba(0, 229, 255, 0.75);
+            box-shadow: 0 14px 36px rgba(0, 0, 0, 0.65), 0 0 22px rgba(0, 229, 255, 0.3);
+            z-index: 9999;
+            display: none;
+            flex-direction: column;
+            overflow: hidden;
+            pointer-events: auto;
+            animation: popIn 0.2s ease-out;
+        }
+
+        @keyframes popIn {
+            from { opacity: 0; transform: scale(0.88); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .popup-drag-bar {
+            padding: 5px 8px;
+            background: linear-gradient(90deg, rgba(14, 165, 233, 0.55), rgba(30, 58, 138, 0.75));
+            border-bottom: 1px solid rgba(125, 211, 252, 0.35);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            cursor: grab;
+            user-select: none;
+        }
+
+        .popup-drag-bar:active { cursor: grabbing; }
+
+        .popup-title {
+            font-size: 9.5px;
+            font-weight: 700;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .popup-close-btn {
+            background: rgba(244, 63, 94, 0.4);
+            border: 1px solid rgba(251, 113, 133, 0.6);
+            color: #fecdd3;
+            width: 17px;
+            height: 17px;
+            border-radius: 50%;
+            font-size: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        .popup-close-btn:hover { background: #e11d48; color: #fff; }
+
+        .popup-img-wrap {
+            width: 100%;
+            background: #091124;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 6px;
+        }
+
+        .popup-img-wrap img {
+            width: 100%;
+            height: auto;
+            max-height: 240px;
+            object-fit: contain;
+            border-radius: 8px;
+            pointer-events: none;
+        }
+
+        /* Modal เพิ่มเพลง */
+        .modal-bg {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.72);
+            backdrop-filter: blur(6px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 99999;
+            pointer-events: auto;
+        }
+
+        .modal-box {
+            width: 310px;
+            padding: 16px;
+            border-radius: 18px;
+        }
+
+        .modal-box h4 { font-size: 13px; color: #7dd3fc; margin-bottom: 8px; }
+
+        .modal-box input {
+            width: 100%;
+            padding: 7px 9px;
+            margin-bottom: 7px;
+            border-radius: 9px;
+            border: 1px solid rgba(125, 211, 252, 0.35);
+            background: rgba(15, 23, 42, 0.8);
+            color: #fff;
+            font-size: 11px;
+        }
+
+        .modal-btns { display: flex; justify-content: flex-end; gap: 6px; margin-top: 4px; }
+
+        .btn-ok {
+            background: linear-gradient(90deg, #38bdf8, #3b82f6);
+            color: #ffffff;
+            font-weight: 700;
+            border: none;
+            padding: 5px 12px;
+            border-radius: 8px;
+            font-size: 11px;
+            cursor: pointer;
+        }
+
+        .btn-no {
+            background: rgba(255, 255, 255, 0.18);
+            color: #fff;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 8px;
+            font-size: 11px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <video id="bg-video" class="bg-video" src="" autoplay loop muted playsinline preload="auto"></video>
+
+    <!-- หน้าต่างรูปภาพสถานีเด้งขึ้นมา ลากเลื่อนได้ -->
+    <div id="stationPopup" class="floating-station-popup">
+        <div class="popup-drag-bar" id="popupDragHeader">
+            <span class="popup-title"><i class="fa-solid fa-up-down-left-right" style="color:#38bdf8;"></i> <span id="popupStationName">FARCLUB</span></span>
+            <button type="button" class="popup-close-btn" onclick="closeStationPopup()" title="ปิดรูปภาพ">&times;</button>
+        </div>
+        <div class="popup-img-wrap">
+            <img id="popupStationImg" src="https://xatimg.com/image/RrbvaVJZ1yrj.png" alt="Station Banner">
+        </div>
+    </div>
+
+    <div class="xat-split-wrapper">
+
+        <!-- ================= ฝั่งซ้าย ================= -->
+        <div class="left-column">
+            <div class="glass-panel left-main-card">
+                <div class="station-top">
+                    <div class="station-left">
+                        <div class="station-avatar">
+                            <i class="fa-solid fa-headphones-simple"></i>
+                        </div>
+                        <div style="min-width:0;">
+                            <div class="station-title">THmusic <span style="color:#7dd3fc; font-weight:400;">รวมเพลงเพราะ</span></div>
+                            <div class="station-sub"><span class="live-dot"></span> ห้องเพลงเพื่อความสุขของทุกคน</div>
+                        </div>
+                    </div>
+                    <div class="top-badges">
+                        <span class="badge-onair">ON AIR</span>
+                        <span class="badge-loop" id="loopPill">LOOP ALL</span>
+                    </div>
+                </div>
+
+                <div class="media-stage">
+                    <img id="leftCover" class="cover-overlay" src="https://i.ytimg.com/vi/RZskjmVKkzA/hqdefault.jpg" alt="THmusic" onclick="playCurrent()">
+                    <video id="direct-player" playsinline preload="auto"></video>
+                    <iframe id="yt-frame"
+                            src=""
+                            title="THmusic Player"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                            referrerpolicy="strict-origin-when-cross-origin"
+                            allowfullscreen></iframe>
+
+                    <a id="ytWatchLink" class="yt-ext-link" href="https://ia601902.us.archive.org/6/items/eh-1_20261212/EH1.mp4" target="_blank">
+                        <i class="fa-solid fa-circle-play" style="color:#34d399;"></i> เปิดไฟล์เต็ม
+                    </a>
+                </div>
+
+                <div class="song-meta-center">
+                    <div class="vol-pill" id="leftTag">Vol.1 • ไฟล์เสียงตรง MP4 (ดัง 100%)</div>
+                    <div class="song-main-title" id="leftTitle">[NEW] เพลงใหม่ล่าสุด 2026 ฟังยาวๆ | รวมเพลงฮิตในTikTok | เพลงเพราะๆ ฟังสบายๆ 2026 Vol.1</div>
+                    <div class="song-sub-artist" id="leftArtist">THmusic Direct Stream</div>
+                </div>
+
+                <div class="left-transport-row">
+                    <button type="button" class="icon-btn" id="shuffleBtn" onclick="toggleShuffle()" title="สุ่มเพลง">
+                        <i class="fa-solid fa-shuffle"></i>
+                    </button>
+                    <button type="button" class="icon-btn" onclick="prevSong()" title="เพลงก่อนหน้า">
+                        <i class="fa-solid fa-backward-step"></i>
+                    </button>
+                    <button type="button" class="center-play-btn" id="centerPlayBtn" onclick="togglePlayPause()" title="เล่น / หยุด">
+                        <i id="playIconL" class="fa-solid fa-play" style="margin-left:2px;"></i>
+                    </button>
+                    <button type="button" class="icon-btn" onclick="nextSong()" title="เพลงถัดไป">
+                        <i class="fa-solid fa-forward-step"></i>
+                    </button>
+                    <button type="button" class="icon-btn is-active" id="loopBtn" onclick="toggleLoop()" title="เล่นวนซ้ำ">
+                        <i class="fa-solid fa-repeat"></i>
+                    </button>
+                </div>
+
+                <div class="left-bottom-bar">
+                    <div class="vol-wrap">
+                        <i id="volIcon" class="fa-solid fa-volume-high" onclick="toggleMute()"></i>
+                        <input type="range" id="volRange" min="0" max="100" value="85" style="width:95px;" oninput="changeVolume(this.value)">
+                        <span class="vol-num" id="volNum">85%</span>
+                    </div>
+                    <button type="button" class="chat-mode-btn" onclick="toggleCompactLeft()" title="โหมดกรอบแชท">
+                        <i class="fa-solid fa-compress"></i> กรอบแชท
+                    </button>
+                </div>
+
+                <!-- รายชื่อเพลงแนะนำฝั่งซ้ายใต้ปุ่มกดฟังเพลงทั้งหมด -->
+                <div class="left-playlist-section">
+                    <div class="list-header">
+                        <div class="list-title">
+                            <i class="fa-solid fa-music" style="color:#fbbf24; font-size:9px;"></i>
+                            <span>รายชื่อเพลงแนะนำ</span>
+                        </div>
+                        <div style="display:flex; align-items:center; gap:3px;">
+                            <button type="button" class="add-track-btn" onclick="openAddModal()">
+                                <i class="fa-solid fa-plus" style="color:#fbbf24;"></i> เพิ่ม
+                            </button>
+                            <span class="list-count" id="songCount">8 เพลง</span>
+                        </div>
+                    </div>
+
+                    <div class="list-scroll" id="songList"></div>
+
+                    <div class="list-footer">
+                        <span class="status-msg" id="statusLabel"><i class="fa-solid fa-wave-square"></i> พร้อมเล่น</span>
+                        <div class="clock-box">
+                            <div class="t" id="clockT">00:00:00</div>
+                            <div class="d" id="clockD">16/12/2026</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= ฝั่งขวา: สไตล์ Capture.PNG + ปุ่มวงกลมเด้งรูป ลากได้ ================= -->
+        <div class="right-column">
+            <div class="glass-panel right-radio-card">
+
+                <!-- กล่องเล่นวิทยุ Plathong โชว์ทั้งกล่อง -->
+                <div class="plathong-radio-box">
+                    <iframe id="right-radio-iframe" src="https://radio.plathong.net/main/player/?server=radio9&port=7264" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+                </div>
+
+                <!-- ปุ่มวิทยุแบบวงกลม (กดแล้วรูปเด้งขึ้นมา ลากเลื่อนได้) -->
+                <div class="circle-stations-bar" title="กดปุ่มวงกลมเพื่อเด้งรูปสถานี (ลากย้ายได้)">
+                    <button type="button" class="circle-img-btn active-circle"
+                            data-img="https://xatimg.com/image/RrbvaVJZ1yrj.png"
+                            data-name="FARCLUB" title="เด้งรูป FARCLUB">
+                        <img src="https://xatimg.com/image/RrbvaVJZ1yrj.png" alt="FARCLUB">
+                    </button>
+                    <button type="button" class="circle-img-btn"
+                            data-img="https://xatimg.com/image/g0dFjZ13MhwG.png"
+                            data-name="RUKPAKTAI" title="เด้งรูป RUKPAKTAI">
+                        <img src="https://xatimg.com/image/g0dFjZ13MhwG.png" alt="RUKPAKTAI">
+                    </button>
+                    <button type="button" class="circle-img-btn"
+                            data-img="https://xatimg.com/image/ICTdgaR7KEBi.png"
+                            data-name="KONSURIN" title="เด้งรูป KONSURIN">
+                        <img src="https://xatimg.com/image/ICTdgaR7KEBi.png" alt="KONSURIN">
+                    </button>
+                    <button type="button" class="circle-img-btn"
+                            data-img="https://xatimg.com/image/khra8EWZbF4o.png"
+                            data-name="IKIWMUSIC" title="เด้งรูป IKIWMUSIC">
+                        <img src="https://xatimg.com/image/khra8EWZbF4o.png" alt="IKIWMUSIC">
+                    </button>
+                    <button type="button" class="circle-img-btn"
+                            data-img="https://xatimg.com/image/DMEYGoSgqUr0.png"
+                            data-name="SABAISABAIRADIO" title="เด้งรูป SABAISABAIRADIO">
+                        <img src="https://xatimg.com/image/DMEYGoSgqUr0.png" alt="SABAISABAIRADIO">
+                    </button>
+                    <button type="button" class="circle-img-btn"
+                            data-img="https://i.ytimg.com/vi/RZskjmVKkzA/hqdefault.jpg"
+                            data-name="THmusic (สำรอง)" title="เด้งรูป THmusic สำรอง">
+                        <img src="https://i.ytimg.com/vi/RZskjmVKkzA/hqdefault.jpg" alt="THmusic">
+                    </button>
+                </div>
+
+                <!-- ปุ่มเปลี่ยนสถานี 2 คอลัมน์ -->
+                <div class="radio-station-switcher" id="radio-station-switcher">
+                    <button type="button" class="btn-radio-station active"
+                            data-src="https://radio.plathong.net/main/player/?server=radio14&port=7030"
+                            data-img="https://xatimg.com/image/RrbvaVJZ1yrj.png"
+                            data-name="FARCLUB">📻 FARCLUB</button>
+
+                    <button type="button" class="btn-radio-station"
+                            data-src="https://radio.plathong.net/main/player/?server=radio10&port=7100"
+                            data-img="https://xatimg.com/image/g0dFjZ13MhwG.png"
+                            data-name="RUKPAKTAI">📻 RUKPAKTAI</button>
+
+                    <button type="button" class="btn-radio-station"
+                            data-src="https://radio.plathong.net/main/player/?server=radio10&port=7230"
+                            data-img="https://xatimg.com/image/ICTdgaR7KEBi.png"
+                            data-name="KONSURIN">📻 KONSURIN</button>
+
+                    <button type="button" class="btn-radio-station"
+                            data-src="https://radio.plathong.net/main/player/?server=radio14&port=7338"
+                            data-img="https://xatimg.com/image/khra8EWZbF4o.png"
+                            data-name="IKIW MUSIC">📻 IKIW MUSIC</button>
+
+                    <button type="button" class="btn-radio-station"
+                            data-src="https://radio.plathong.net/main/player/?server=radio14&port=7338"
+                            data-img="https://xatimg.com/image/DMEYGoSgqUr0.png"
+                            data-name="SABAISABAIRADIO">📻 SABAISABAIRADIO</button>
+
+                    <button type="button" class="btn-radio-station"
+                            data-src="https://radio.plathong.net/main/player/?server=radio9&port=7264"
+                            data-img="https://i.ytimg.com/vi/RZskjmVKkzA/hqdefault.jpg"
+                            data-name="THmusic (สำรอง)">📻 THmusic สำรอง</button>
+                </div>
+
+                <div class="section-divider"></div>
+
+                <!-- ปุ่มลิงก์ 2 คอลัมน์เท่ากัน 2 ด้าน -->
+                <div class="left-links-dock" aria-label="ปุ่มลิงก์วิทยุ">
+                    <a class="left-link-btn is-primary" href="https://suksonradio.blogspot.com/" target="_blank" rel="noopener noreferrer">
+                        <i class="fa-solid fa-globe"></i> เว็บไซต์ SuksonRadio
+                    </a>
+                    <a class="left-link-btn" href="https://xatimg.com/" target="_blank" rel="noopener noreferrer">
+                        <i class="fa-solid fa-image"></i> ฝากภาพ xatimg
+                    </a>
+                    <a class="left-link-btn" href="https://archive.org/details/radio_202607" target="_blank" rel="noopener noreferrer">
+                        <i class="fa-solid fa-box-archive"></i> คลังเสียง Archive
+                    </a>
+                    <a class="left-link-btn" href="https://xatradio.com/login" target="_blank" rel="noopener noreferrer">
+                        <i class="fa-solid fa-right-to-bracket"></i> xatRadio Login
+                    </a>
+                    <a class="left-link-btn" href="https://panel.arcbots.com/panel/dashboard.html" target="_blank" rel="noopener noreferrer">
+                        <i class="fa-solid fa-robot"></i> ArcBots Panel
+                    </a>
+                    <a class="left-link-btn" href="https://fexbots.com/panel#" target="_blank" rel="noopener noreferrer">
+                        <i class="fa-solid fa-sliders"></i> FexBots Panel
+                    </a>
+                    <a class="left-link-btn span-2" href="https://github.com/yokkhemradio/xatframes/blob/main/entries/yokkhemradio.html" target="_blank" rel="noopener noreferrer">
+                        <i class="fa-brands fa-github"></i> xatframes GitHub
+                    </a>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Modal เพิ่มเพลงฝั่งซ้าย -->
+    <div class="modal-bg" id="addModal">
+        <div class="glass-panel modal-box">
+            <h4><i class="fa-solid fa-circle-plus" style="color:#fbbf24;"></i> เพิ่มเพลง (ลิงก์ MP4 / MP3 / YouTube)</h4>
+            <input type="text" id="mTitle" placeholder="ชื่อเพลง">
+            <input type="text" id="mArtist" placeholder="ชื่อศิลปิน / หมวดหมู่">
+            <input type="url" id="mUrl" placeholder="ลิงก์ไฟล์ .mp4 / .mp3 หรือ YouTube">
+            <div class="modal-btns">
+                <button type="button" class="btn-no" onclick="closeAddModal()">ยกเลิก</button>
+                <button type="button" class="btn-ok" onclick="saveNewSong()">บันทึก</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /* ================= ระบบเพลย์ลิสต์ฝั่งซ้าย ================= */
+        const songs = [
+            {
+                type: "direct",
+                title: "[NEW] เพลงใหม่ล่าสุด 2026 ฟังยาวๆ | รวมเพลงฮิตในTikTok | เพลงเพราะๆ ฟังสบายๆ 2026 Vol.1",
+                artist: "THmusic Direct Stream (EH1)",
+                tag: "Vol.1 • ไฟล์เสียงตรง MP4 (ดัง 100%)",
+                mediaUrl: "https://ia601902.us.archive.org/6/items/eh-1_20261212/EH1.mp4",
+                thumb: "https://i.ytimg.com/vi/RZskjmVKkzA/hqdefault.jpg",
+                watchUrl: "https://ia601902.us.archive.org/6/items/eh-1_20261212/EH1.mp4"
+            },
+            {
+                type: "direct",
+                title: "[NEW] เพลงใหม่ล่าสุด 2026 ฟังยาวๆ | รวมเพลงฮิตในTikTok | เพลงเพราะๆ ฟังสบายๆ 2026 Vol.2",
+                artist: "THmusic Direct Stream (EH2)",
+                tag: "Vol.2 • ไฟล์เสียงตรง MP4 (ดัง 100%)",
+                mediaUrl: "https://ia600900.us.archive.org/3/items/eh2_20261212/eh2.mp4",
+                thumb: "https://i.ytimg.com/vi/h9aRYG6-UzA/hqdefault.jpg",
+                watchUrl: "https://ia600900.us.archive.org/3/items/eh2_20261212/eh2.mp4"
+            },
+            {
+                type: "direct",
+                title: "รวมเพลงใหม่ล่าสุด 2026 🎧 ฟังเพราะต่อเนื่อง | New Music 2026",
+                artist: "มุมฟังเพลง (Direct MP4)",
+                tag: "New Music 2026 • ไฟล์เสียงตรง MP4 (ดัง 100%)",
+                mediaUrl: "https://ia903203.us.archive.org/28/items/music_20261212_1517/Music.mp4",
+                thumb: "https://i.ytimg.com/vi/s28cDBryKeQ/hqdefault.jpg",
+                watchUrl: "https://ia903203.us.archive.org/28/items/music_20261212_1517/Music.mp4"
+            },
+            {
+                type: "direct",
+                title: "เพลงใหม่ล่าสุด เพราะที่สุด รวมเพลงเพราะๆ ฟังเพลง ในTikTok เพลงฮิตในtiktok ฟังชิลล์ๆ ✨️",
+                artist: "FTBchannel (Direct MP4)",
+                tag: "TikTok Hits 2026 • ไฟล์เสียงตรง MP4 (ดัง 100%)",
+                mediaUrl: "https://ia600808.us.archive.org/5/items/tiktok_20261212/tiktok.mp4",
+                thumb: "https://i.ytimg.com/vi/YTEO5BpSgTI/hqdefault.jpg",
+                watchUrl: "https://ia600808.us.archive.org/5/items/tiktok_20261212/tiktok.mp4"
+            },
+            {
+                type: "youtube",
+                title: "เพลงใต้🔥รวมเพลงใต้ เพลงใต้ เพลงใต้ใหม่ล่าสุด 🎵 เพลงเพราะๆ ฟังสบายๆ เพลงฮิตติดชาร์ท ✨️",
+                artist: "รวมเพลงใต้ฮิตติดชาร์ต",
+                tag: "เพลงใต้ใหม่ล่าสุด",
+                videoId: "PtNZYCLFYCo",
+                thumb: "https://i.ytimg.com/vi/PtNZYCLFYCo/hqdefault.jpg",
+                watchUrl: "https://www.youtube.com/watch?v=PtNZYCLFYCo&t=31s",
+                start: 31
+            },
+            {
+                type: "youtube",
+                title: "[NEW] เพลงใหม่ล่าสุด 2026 ฟังยาวๆ | รวมเพลงฮิตในTikTok | เพลงเพราะๆ ฟังสบายๆ 2026 Vol.164",
+                artist: "THmusic YouTube Mix",
+                tag: "Vol.164 • เพลงใหม่ 2026",
+                videoId: "94Pk4NoHh-A",
+                thumb: "https://i.ytimg.com/vi/94Pk4NoHh-A/hqdefault.jpg",
+                watchUrl: "https://www.youtube.com/watch?v=94Pk4NoHh-A",
+                start: 0
+            },
+            {
+                type: "youtube",
+                title: "[NEW] เพลงใหม่ล่าสุด 2026 ฟังยาวๆ | รวมเพลงฮิตในTikTok | เพลงเพราะๆ ฟังสบายๆ 2026 Vol.115",
+                artist: "THmusic YouTube Mix",
+                tag: "Vol.115 • ฟังสบายๆ",
+                videoId: "zEzTPoco5Fk",
+                thumb: "https://i.ytimg.com/vi/zEzTPoco5Fk/hqdefault.jpg",
+                watchUrl: "https://www.youtube.com/watch?v=zEzTPoco5Fk",
+                start: 0
+            },
+            {
+                type: "youtube",
+                title: "[NEW] เพลงใหม่ล่าสุด 2026 ฟังยาวๆ | รวมเพลงฮิตในTikTok | เพลงเพราะๆ ฟังสบายๆ 2026 Vol.157",
+                artist: "THmusic YouTube Mix",
+                tag: "Vol.157 • TikTok Hits 2026",
+                videoId: "rpEgq61mUQc",
+                thumb: "https://i.ytimg.com/vi/rpEgq61mUQc/hqdefault.jpg",
+                watchUrl: "https://www.youtube.com/watch?v=rpEgq61mUQc",
+                start: 0
+            }
+        ];
+
+        let currentIdx = 0;
+        let playing = false;
+        let loopAll = true;
+        let shuffleOn = false;
+        let muted = false;
+        let volVal = 85;
+        let compactLeft = false;
+
+        const leftCover = document.getElementById('leftCover');
+        const directPlayer = document.getElementById('direct-player');
+        const ytFrame = document.getElementById('yt-frame');
+        const ytWatchLink = document.getElementById('ytWatchLink');
+        const centerPlayBtn = document.getElementById('centerPlayBtn');
+
+        directPlayer.volume = volVal / 100;
+        directPlayer.addEventListener('ended', () => {
+            if (loopAll && songs.length === 1) {
+                directPlayer.currentTime = 0;
+                directPlayer.play();
+            } else {
+                nextSong();
+            }
+        });
+
+        function makeEmbedUrl(song, autoPlay) {
+            const m = muted ? 1 : 0;
+            const s = song.start > 0 ? `&start=${song.start}` : '';
+            const lp = loopAll ? `&loop=1&playlist=${song.videoId}` : '';
+            return `https://www.youtube.com/embed/${song.videoId}?autoplay=${autoPlay ? 1 : 0}&mute=${m}&rel=0&playsinline=1${lp}${s}`;
+        }
+
+        function renderList() {
+            const box = document.getElementById('songList');
+            document.getElementById('songCount').textContent = `${songs.length} เพลง`;
+            box.innerHTML = '';
+
+            songs.forEach((s, idx) => {
+                const active = idx === currentIdx;
+                const el = document.createElement('div');
+                el.className = `glass-card song-row ${active ? 'active-track' : ''}`;
+                const badge = s.type === 'direct'
+                    ? `<span class="mp4-chip">MP4</span>`
+                    : `<span class="yt-chip"><i class="fa-brands fa-youtube"></i></span>`;
+                el.innerHTML = `
+                    <div class="song-thumb">
+                        <img src="${s.thumb}" alt="">
+                    </div>
+                    <div class="song-row-info">
+                        <div class="song-row-title">${idx + 1}. ${s.title}</div>
+                        <div class="song-row-sub">${s.artist}</div>
+                    </div>
+                    ${badge}
+                `;
+                el.onclick = () => selectSong(idx, true);
+                box.appendChild(el);
+            });
+        }
+
+        function selectSong(idx, autoPlay) {
+            currentIdx = (idx + songs.length) % songs.length;
+            const s = songs[currentIdx];
+
+            leftCover.src = s.thumb;
+            document.getElementById('leftTitle').textContent = s.title;
+            document.getElementById('leftArtist').textContent = s.artist;
+            document.getElementById('leftTag').textContent = s.tag;
+            ytWatchLink.href = s.watchUrl;
+            ytWatchLink.innerHTML = s.type === 'direct'
+                ? '<i class="fa-solid fa-circle-play" style="color:#34d399;"></i> เปิดไฟล์เต็ม'
+                : '<i class="fa-brands fa-youtube" style="color:#fb7185;"></i> YouTube';
+
+            if (autoPlay) playCurrent();
+            else stopSong();
+            renderList();
+        }
+
+        function playCurrent() {
+            const s = songs[currentIdx];
+            leftCover.classList.add('is-hidden');
+
+            if (s.type === 'direct') {
+                ytFrame.style.display = 'none';
+                ytFrame.src = '';
+                directPlayer.style.display = 'block';
+                if (directPlayer.src !== s.mediaUrl) directPlayer.src = s.mediaUrl;
+                directPlayer.muted = muted;
+                directPlayer.volume = volVal / 100;
+                directPlayer.play().catch(() => {});
+            } else {
+                directPlayer.pause();
+                directPlayer.style.display = 'none';
+                ytFrame.style.display = 'block';
+                ytFrame.src = makeEmbedUrl(s, true);
+            }
+
+            playing = true;
+            syncPlayIcons();
+        }
+
+        function stopSong() {
+            directPlayer.pause();
+            directPlayer.currentTime = 0;
+            directPlayer.style.display = 'none';
+            ytFrame.src = '';
+            ytFrame.style.display = 'none';
+            leftCover.classList.remove('is-hidden');
+            playing = false;
+            syncPlayIcons();
+        }
+
+        function togglePlayPause() {
+            const s = songs[currentIdx];
+            if (playing) {
+                if (s.type === 'direct') {
+                    directPlayer.pause();
+                    playing = false;
+                    syncPlayIcons();
+                } else {
+                    stopSong();
+                }
+            } else {
+                playCurrent();
+            }
+        }
+
+        function prevSong() { selectSong(currentIdx - 1, true); }
+
+        function nextSong() {
+            if (shuffleOn) selectSong(Math.floor(Math.random() * songs.length), true);
+            else selectSong(currentIdx + 1, true);
+        }
+
+        function toggleShuffle() {
+            shuffleOn = !shuffleOn;
+            document.getElementById('shuffleBtn').classList.toggle('is-active', shuffleOn);
+        }
+
+        function toggleLoop() {
+            loopAll = !loopAll;
+            document.getElementById('loopBtn').classList.toggle('is-active', loopAll);
+            document.getElementById('loopPill').textContent = loopAll ? 'LOOP ALL' : 'NO LOOP';
+        }
+
+        function changeVolume(v) {
+            volVal = Number(v);
+            muted = volVal === 0;
+            document.getElementById('volNum').textContent = `${volVal}%`;
+            directPlayer.volume = volVal / 100;
+            directPlayer.muted = muted;
+            syncVolIcon();
+        }
+
+        function toggleMute() {
+            muted = !muted;
+            directPlayer.muted = muted;
+            syncVolIcon();
+            if (playing && songs[currentIdx].type === 'youtube') {
+                ytFrame.src = makeEmbedUrl(songs[currentIdx], true);
+            }
+        }
+
+        function syncVolIcon() {
+            const ic = document.getElementById('volIcon');
+            if (muted || volVal === 0) {
+                ic.className = 'fa-solid fa-volume-xmark';
+                ic.style.color = '#fb7185';
+            } else {
+                ic.className = 'fa-solid fa-volume-high';
+                ic.style.color = '#38bdf8';
+            }
+        }
+
+        function toggleCompactLeft() {
+            compactLeft = !compactLeft;
+            document.querySelector('.left-column').style.width = compactLeft ? '248px' : '276px';
+        }
+
+        function syncPlayIcons() {
+            const iL = document.getElementById('playIconL');
+            const st = document.getElementById('statusLabel');
+            centerPlayBtn.classList.toggle('is-playing', playing);
+            if (playing) {
+                iL.className = 'fa-solid fa-pause';
+                iL.style.marginLeft = '0';
+                st.innerHTML = '<i class="fa-solid fa-volume-high"></i> กำลังเล่นเพลง';
+            } else {
+                iL.className = 'fa-solid fa-play';
+                iL.style.marginLeft = '2px';
+                st.innerHTML = '<i class="fa-solid fa-wave-square"></i> พร้อมเล่น';
+            }
+            renderList();
+        }
+
+        function openAddModal() { document.getElementById('addModal').style.display = 'flex'; }
+        function closeAddModal() { document.getElementById('addModal').style.display = 'none'; }
+        function parseYtId(url) {
+            const m = url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
+            return m ? m[1] : null;
+        }
+        function saveNewSong() {
+            const title = document.getElementById('mTitle').value.trim();
+            const artist = document.getElementById('mArtist').value.trim() || 'THmusic Custom';
+            const url = document.getElementById('mUrl').value.trim();
+            if (!title || !url) return;
+
+            const vid = parseYtId(url);
+            if (vid) {
+                songs.push({
+                    type: "youtube", title, artist, tag: "YouTube Custom",
+                    videoId: vid, thumb: `https://i.ytimg.com/vi/${vid}/hqdefault.jpg`, watchUrl: url, start: 0
+                });
+            } else {
+                songs.push({
+                    type: "direct", title, artist, tag: "ไฟล์เสียงตรง MP4",
+                    mediaUrl: url, thumb: "https://i.ytimg.com/vi/RZskjmVKkzA/hqdefault.jpg", watchUrl: url
+                });
+            }
+
+            document.getElementById('mTitle').value = '';
+            document.getElementById('mArtist').value = '';
+            document.getElementById('mUrl').value = '';
+            closeAddModal();
+            selectSong(songs.length - 1, true);
+        }
+
+        /* ================= ระบบวิทยุฝั่งขวา + ปุ่มวงกลม + ป๊อปอัปภาพลากได้ ================= */
+        const radioButtons = document.querySelectorAll('.btn-radio-station');
+        const circleButtons = document.querySelectorAll('.circle-img-btn');
+        const rightRadioIframe = document.getElementById('right-radio-iframe');
+        const stationPopup = document.getElementById('stationPopup');
+        const popupStationImg = document.getElementById('popupStationImg');
+        const popupStationName = document.getElementById('popupStationName');
+
+        function showStationPopup(name, imgUrl) {
+            if (!imgUrl) return;
+            popupStationImg.src = imgUrl;
+            popupStationName.textContent = name || 'สถานีวิทยุ';
+            stationPopup.style.display = 'flex';
+        }
+
+        radioButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                radioButtons.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+
+                const newSrc = btn.getAttribute('data-src');
+                if (newSrc) rightRadioIframe.src = newSrc;
+
+                const imgUrl = btn.getAttribute('data-img');
+                const stName = btn.getAttribute('data-name');
+                showStationPopup(stName, imgUrl);
+            });
+        });
+
+        circleButtons.forEach(cBtn => {
+            cBtn.addEventListener('click', () => {
+                circleButtons.forEach(b => b.classList.remove('active-circle'));
+                cBtn.classList.add('active-circle');
+
+                const imgUrl = cBtn.getAttribute('data-img');
+                const stName = cBtn.getAttribute('data-name');
+                showStationPopup(stName, imgUrl);
+            });
+        });
+
+        function closeStationPopup() {
+            stationPopup.style.display = 'none';
+        }
+
+        (function makeDraggable(el, handle) {
+            let isDragging = false;
+            let offsetX = 0, offsetY = 0;
+
+            handle.addEventListener('mousedown', (e) => {
+                if (e.target.closest('button')) return;
+                isDragging = true;
+                const rect = el.getBoundingClientRect();
+                offsetX = e.clientX - rect.left;
+                offsetY = e.clientY - rect.top;
+                el.style.right = 'auto';
+                el.style.bottom = 'auto';
+                el.style.left = rect.left + 'px';
+                el.style.top = rect.top + 'px';
+            });
+
+            document.addEventListener('mousemove', (e) => {
+                if (!isDragging) return;
+                el.style.left = (e.clientX - offsetX) + 'px';
+                el.style.top = (e.clientY - offsetY) + 'px';
+            });
+
+            document.addEventListener('mouseup', () => { isDragging = false; });
+
+            handle.addEventListener('touchstart', (e) => {
+                if (e.target.closest('button')) return;
+                isDragging = true;
+                const touch = e.touches[0];
+                const rect = el.getBoundingClientRect();
+                offsetX = touch.clientX - rect.left;
+                offsetY = touch.clientY - rect.top;
+                el.style.right = 'auto';
+                el.style.bottom = 'auto';
+                el.style.left = rect.left + 'px';
+                el.style.top = rect.top + 'px';
+            }, { passive: true });
+
+            document.addEventListener('touchmove', (e) => {
+                if (!isDragging) return;
+                const touch = e.touches[0];
+                el.style.left = (touch.clientX - offsetX) + 'px';
+                el.style.top = (touch.clientY - offsetY) + 'px';
+            }, { passive: true });
+
+            document.addEventListener('touchend', () => { isDragging = false; });
+        })(stationPopup, document.getElementById('popupDragHeader'));
+
+        /* ================= นาฬิกา ================= */
+        function tickClock() {
+            const now = new Date();
+            const hh = String(now.getHours()).padStart(2, '0');
+            const mm = String(now.getMinutes()).padStart(2, '0');
+            const ss = String(now.getSeconds()).padStart(2, '0');
+            const dd = String(now.getDate()).padStart(2, '0');
+            const mo = String(now.getMonth() + 1).padStart(2, '0');
+            const yyyy = now.getFullYear();
+            document.getElementById('clockT').textContent = `${hh}:${mm}:${ss}`;
+            document.getElementById('clockD').textContent = `${dd}/${mo}/${yyyy}`;
+        }
+
+        const bgv = document.getElementById('bg-video');
+        if (bgv) bgv.play().catch(() => {});
+
+        renderList();
+        tickClock();
+        setInterval(tickClock, 1000);
+    </script>
+</body>
+</html>
