@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="th">
 <head>
@@ -516,7 +515,7 @@
         .clock-box .t { font-weight: 700; color: #fde68a; font-size: 8.5px; }
         .clock-box .d { color: #e2e8f0; font-size: 7px; }
 
-        /* ================= ฝั่งขวา: สไตล์เหมือน Capture.PNG ไม่มีแถบเลื่อน ================= */
+        /* ================= ฝั่งขวา: ไม่มีแถบเลื่อน ================= */
         .right-radio-card {
             border-radius: 16px;
             padding: 8px;
@@ -525,10 +524,9 @@
             justify-content: space-between;
             gap: 6px;
             height: 100%;
-            overflow: hidden; /* ห้ามมีแถบเลื่อน */
+            overflow: hidden;
         }
 
-        /* กล่องวิทยุ Plathong โชว์ทั้งกล่องแบบในภาพตัวอย่าง */
         .plathong-radio-box {
             width: 100%;
             height: 196px;
@@ -546,7 +544,7 @@
             display: block;
         }
 
-        /* แถบปุ่มสถานีแบบวงกลม (กดแล้วรูปภาพสถานีเด้งขึ้นมาลากได้) */
+        /* แถบปุ่มโลโก้/สถานี 6 ตัวแบบวงกลม */
         .circle-stations-bar {
             display: flex;
             align-items: center;
@@ -592,7 +590,7 @@
             pointer-events: none;
         }
 
-        /* ปุ่มสถานี 2 คอลัมน์สไตล์เดียวกับภาพตัวอย่าง */
+        /* ปุ่มสถานี 2 คอลัมน์ */
         .radio-station-switcher {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
@@ -629,7 +627,6 @@
             box-shadow: 0 0 10px rgba(250, 204, 21, 0.25);
         }
 
-        /* เส้นคั่นกลางแบบในภาพตัวอย่าง */
         .section-divider {
             height: 1px;
             width: 100%;
@@ -688,18 +685,18 @@
             grid-column: span 2;
         }
 
-        /* ================= หน้าต่างภาพสถานีเด้งขึ้นมา ลากเลื่อนได้ ================= */
+        /* ================= เด้งชิดด้านขวา ตรงกรอบด้านขวา ใต้โลโก้ 6 ตัว ไม่เข้าด้านใน ================= */
         .floating-station-popup {
             position: fixed;
-            top: 105px;
-            right: 310px;
-            width: 225px;
+            top: 342px;
+            right: 10px;
+            width: 290px;
             border-radius: 14px;
-            background: rgba(13, 28, 64, 0.9);
+            background: rgba(13, 28, 64, 0.94);
             backdrop-filter: blur(16px);
             -webkit-backdrop-filter: blur(16px);
             border: 1.5px solid rgba(0, 229, 255, 0.75);
-            box-shadow: 0 14px 36px rgba(0, 0, 0, 0.65), 0 0 22px rgba(0, 229, 255, 0.3);
+            box-shadow: 0 14px 36px rgba(0, 0, 0, 0.68), 0 0 22px rgba(0, 229, 255, 0.32);
             z-index: 9999;
             display: none;
             flex-direction: column;
@@ -709,7 +706,7 @@
         }
 
         @keyframes popIn {
-            from { opacity: 0; transform: scale(0.88); }
+            from { opacity: 0; transform: scale(0.92); }
             to { opacity: 1; transform: scale(1); }
         }
 
@@ -763,7 +760,7 @@
         .popup-img-wrap img {
             width: 100%;
             height: auto;
-            max-height: 240px;
+            max-height: 230px;
             object-fit: contain;
             border-radius: 8px;
             pointer-events: none;
@@ -829,7 +826,7 @@
 
     <video id="bg-video" class="bg-video" src="" autoplay loop muted playsinline preload="auto"></video>
 
-    <!-- หน้าต่างรูปภาพสถานีเด้งขึ้นมา ลากเลื่อนได้ -->
+    <!-- หน้าต่างรูปภาพสถานี: เด้งชิดด้านขวาตรงกรอบด้านขวา ใต้โลโก้ 6 ตัว ลากเลื่อนได้ -->
     <div id="stationPopup" class="floating-station-popup">
         <div class="popup-drag-bar" id="popupDragHeader">
             <span class="popup-title"><i class="fa-solid fa-up-down-left-right" style="color:#38bdf8;"></i> <span id="popupStationName">FARCLUB</span></span>
@@ -939,7 +936,7 @@
             </div>
         </div>
 
-        <!-- ================= ฝั่งขวา: สไตล์ Capture.PNG + ปุ่มวงกลมเด้งรูป ลากได้ ================= -->
+        <!-- ================= ฝั่งขวา: แสดงวิทยุทั้งกล่องไม่ใช้แถบเลื่อน ================= -->
         <div class="right-column">
             <div class="glass-panel right-radio-card">
 
@@ -948,71 +945,83 @@
                     <iframe id="right-radio-iframe" src="https://radio.plathong.net/main/player/?server=radio9&port=7264" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
                 </div>
 
-                <!-- ปุ่มวิทยุแบบวงกลม (กดแล้วรูปเด้งขึ้นมา ลากเลื่อนได้) -->
-                <div class="circle-stations-bar" title="กดปุ่มวงกลมเพื่อเด้งรูปสถานี (ลากย้ายได้)">
+                <!-- ปุ่มโลโก้/สถานี 6 ตัวแบบวงกลม -->
+                <div class="circle-stations-bar" id="circleStationsBar" title="กดปุ่มวงกลมเพื่อเด้งรูปสถานีชิดขวาใต้โลโก้ 6 ตัว (ลากย้ายได้)">
                     <button type="button" class="circle-img-btn active-circle"
+                            data-station-index="0"
                             data-img="https://xatimg.com/image/RrbvaVJZ1yrj.png"
-                            data-name="FARCLUB" title="เด้งรูป FARCLUB">
+                            data-name="FARCLUB" title="FARCLUB">
                         <img src="https://xatimg.com/image/RrbvaVJZ1yrj.png" alt="FARCLUB">
                     </button>
                     <button type="button" class="circle-img-btn"
+                            data-station-index="1"
                             data-img="https://xatimg.com/image/g0dFjZ13MhwG.png"
-                            data-name="RUKPAKTAI" title="เด้งรูป RUKPAKTAI">
+                            data-name="RUKPAKTAI" title="RUKPAKTAI">
                         <img src="https://xatimg.com/image/g0dFjZ13MhwG.png" alt="RUKPAKTAI">
                     </button>
                     <button type="button" class="circle-img-btn"
+                            data-station-index="2"
                             data-img="https://xatimg.com/image/ICTdgaR7KEBi.png"
-                            data-name="KONSURIN" title="เด้งรูป KONSURIN">
+                            data-name="KONSURIN" title="KONSURIN">
                         <img src="https://xatimg.com/image/ICTdgaR7KEBi.png" alt="KONSURIN">
                     </button>
                     <button type="button" class="circle-img-btn"
+                            data-station-index="3"
                             data-img="https://xatimg.com/image/khra8EWZbF4o.png"
-                            data-name="IKIWMUSIC" title="เด้งรูป IKIWMUSIC">
+                            data-name="IKIWMUSIC" title="IKIWMUSIC">
                         <img src="https://xatimg.com/image/khra8EWZbF4o.png" alt="IKIWMUSIC">
                     </button>
                     <button type="button" class="circle-img-btn"
+                            data-station-index="4"
                             data-img="https://xatimg.com/image/DMEYGoSgqUr0.png"
-                            data-name="SABAISABAIRADIO" title="เด้งรูป SABAISABAIRADIO">
+                            data-name="SABAISABAIRADIO" title="SABAISABAIRADIO">
                         <img src="https://xatimg.com/image/DMEYGoSgqUr0.png" alt="SABAISABAIRADIO">
                     </button>
                     <button type="button" class="circle-img-btn"
-                            data-img="https://i.ytimg.com/vi/RZskjmVKkzA/hqdefault.jpg"
-                            data-name="THmusic (สำรอง)" title="เด้งรูป THmusic สำรอง">
-                        <img src="https://i.ytimg.com/vi/RZskjmVKkzA/hqdefault.jpg" alt="THmusic">
+                            data-station-index="5"
+                            data-img="https://xatimg.com/image/7j7sn09FJSma.png"
+                            data-name="THmusic" title="THmusic">
+                        <img src="https://xatimg.com/image/7j7sn09FJSma.png" alt="THmusic">
                     </button>
                 </div>
 
                 <!-- ปุ่มเปลี่ยนสถานี 2 คอลัมน์ -->
                 <div class="radio-station-switcher" id="radio-station-switcher">
                     <button type="button" class="btn-radio-station active"
+                            data-station-index="0"
                             data-src="https://radio.plathong.net/main/player/?server=radio14&port=7030"
                             data-img="https://xatimg.com/image/RrbvaVJZ1yrj.png"
                             data-name="FARCLUB">📻 FARCLUB</button>
 
                     <button type="button" class="btn-radio-station"
+                            data-station-index="1"
                             data-src="https://radio.plathong.net/main/player/?server=radio10&port=7100"
                             data-img="https://xatimg.com/image/g0dFjZ13MhwG.png"
                             data-name="RUKPAKTAI">📻 RUKPAKTAI</button>
 
                     <button type="button" class="btn-radio-station"
+                            data-station-index="2"
                             data-src="https://radio.plathong.net/main/player/?server=radio10&port=7230"
                             data-img="https://xatimg.com/image/ICTdgaR7KEBi.png"
                             data-name="KONSURIN">📻 KONSURIN</button>
 
                     <button type="button" class="btn-radio-station"
+                            data-station-index="3"
                             data-src="https://radio.plathong.net/main/player/?server=radio14&port=7338"
                             data-img="https://xatimg.com/image/khra8EWZbF4o.png"
                             data-name="IKIW MUSIC">📻 IKIW MUSIC</button>
 
                     <button type="button" class="btn-radio-station"
+                            data-station-index="4"
                             data-src="https://radio.plathong.net/main/player/?server=radio14&port=7338"
                             data-img="https://xatimg.com/image/DMEYGoSgqUr0.png"
                             data-name="SABAISABAIRADIO">📻 SABAISABAIRADIO</button>
 
                     <button type="button" class="btn-radio-station"
+                            data-station-index="5"
                             data-src="https://radio.plathong.net/main/player/?server=radio9&port=7264"
-                            data-img="https://i.ytimg.com/vi/RZskjmVKkzA/hqdefault.jpg"
-                            data-name="THmusic (สำรอง)">📻 THmusic สำรอง</button>
+                            data-img="https://xatimg.com/image/7j7sn09FJSma.png"
+                            data-name="THmusic">📻 THmusic</button>
                 </div>
 
                 <div class="section-divider"></div>
@@ -1195,7 +1204,9 @@
                     </div>
                     ${badge}
                 `;
-                el.onclick = () => selectSong(idx, true);
+                el.addEventListener('click', () => {
+                    selectSong(idx, true);
+                });
                 box.appendChild(el);
             });
         }
@@ -1226,7 +1237,8 @@
                 ytFrame.style.display = 'none';
                 ytFrame.src = '';
                 directPlayer.style.display = 'block';
-                if (directPlayer.src !== s.mediaUrl) directPlayer.src = s.mediaUrl;
+                directPlayer.src = s.mediaUrl;
+                directPlayer.load();
                 directPlayer.muted = muted;
                 directPlayer.volume = volVal / 100;
                 directPlayer.play().catch(() => {});
@@ -1367,43 +1379,64 @@
             selectSong(songs.length - 1, true);
         }
 
-        /* ================= ระบบวิทยุฝั่งขวา + ปุ่มวงกลม + ป๊อปอัปภาพลากได้ ================= */
+        /* ================= ระบบวิทยุฝั่งขวา + ปุ่มวงกลม + ป๊อปอัปภาพชิดขวาใต้โลโก้ 6 ตัว ================= */
         const radioButtons = document.querySelectorAll('.btn-radio-station');
         const circleButtons = document.querySelectorAll('.circle-img-btn');
         const rightRadioIframe = document.getElementById('right-radio-iframe');
         const stationPopup = document.getElementById('stationPopup');
         const popupStationImg = document.getElementById('popupStationImg');
         const popupStationName = document.getElementById('popupStationName');
+        const circleBarEl = document.getElementById('circleStationsBar');
 
-        function showStationPopup(name, imgUrl) {
-            if (!imgUrl) return;
-            popupStationImg.src = imgUrl;
-            popupStationName.textContent = name || 'สถานีวิทยุ';
-            stationPopup.style.display = 'flex';
+        function positionPopupUnderLogos() {
+            const barRect = circleBarEl.getBoundingClientRect();
+            const rightColRect = document.querySelector('.right-column').getBoundingClientRect();
+            stationPopup.style.top = (barRect.bottom + 6) + 'px';
+            stationPopup.style.left = rightColRect.left + 'px';
+            stationPopup.style.right = 'auto';
+            stationPopup.style.bottom = 'auto';
+            stationPopup.style.width = rightColRect.width + 'px';
+        }
+
+        function setActiveStationVisual(index, name, imgUrl, srcUrl) {
+            radioButtons.forEach((b) => {
+                const bIdx = Number(b.getAttribute('data-station-index'));
+                b.classList.toggle('active', bIdx === Number(index));
+            });
+            circleButtons.forEach((c) => {
+                const cIdx = Number(c.getAttribute('data-station-index'));
+                c.classList.toggle('active-circle', cIdx === Number(index));
+            });
+
+            if (srcUrl) {
+                rightRadioIframe.src = srcUrl;
+            }
+            if (imgUrl) {
+                popupStationImg.src = imgUrl;
+                popupStationName.textContent = name || 'สถานีวิทยุ';
+                positionPopupUnderLogos();
+                stationPopup.style.display = 'flex';
+            }
         }
 
         radioButtons.forEach(btn => {
             btn.addEventListener('click', () => {
-                radioButtons.forEach(b => b.classList.remove('active'));
-                btn.classList.add('active');
-
+                const idx = btn.getAttribute('data-station-index');
                 const newSrc = btn.getAttribute('data-src');
-                if (newSrc) rightRadioIframe.src = newSrc;
-
                 const imgUrl = btn.getAttribute('data-img');
                 const stName = btn.getAttribute('data-name');
-                showStationPopup(stName, imgUrl);
+                setActiveStationVisual(idx, stName, imgUrl, newSrc);
             });
         });
 
         circleButtons.forEach(cBtn => {
             cBtn.addEventListener('click', () => {
-                circleButtons.forEach(b => b.classList.remove('active-circle'));
-                cBtn.classList.add('active-circle');
-
+                const idx = cBtn.getAttribute('data-station-index');
+                const matchedRadio = document.querySelector(`.btn-radio-station[data-station-index="${idx}"]`);
+                const newSrc = matchedRadio ? matchedRadio.getAttribute('data-src') : '';
                 const imgUrl = cBtn.getAttribute('data-img');
                 const stName = cBtn.getAttribute('data-name');
-                showStationPopup(stName, imgUrl);
+                setActiveStationVisual(idx, stName, imgUrl, newSrc);
             });
         });
 
@@ -1457,6 +1490,12 @@
 
             document.addEventListener('touchend', () => { isDragging = false; });
         })(stationPopup, document.getElementById('popupDragHeader'));
+
+        window.addEventListener('resize', () => {
+            if (stationPopup.style.display === 'flex') {
+                positionPopupUnderLogos();
+            }
+        });
 
         /* ================= นาฬิกา ================= */
         function tickClock() {
