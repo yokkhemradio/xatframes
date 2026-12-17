@@ -32,6 +32,8 @@
             height: 100%;
             display: flex;
             justify-content: space-between;
+            align-items: flex-start;
+            gap: 12px;
             padding: 90px 10px 10px 50px;
             pointer-events: none;
         }
@@ -44,6 +46,35 @@
             pointer-events: auto;
             position: relative;
             z-index: 70;
+            flex-shrink: 0;
+        }
+
+        /* ================= ตรงกลางระหว่างวิทยุซ้าย-ขวา (ปิดเสียง) ================= */
+        .center-banner-slot {
+            flex: 1;
+            min-width: 0;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding-top: 0;
+            pointer-events: none;
+            position: relative;
+            z-index: 65;
+        }
+
+        .center-banner-media {
+            width: 728px;
+            height: 486px;
+            max-width: 100%;
+            max-height: 100%;
+            aspect-ratio: 728 / 486;
+            object-fit: cover;
+            border-radius: 14px;
+            border: 1px solid rgba(125, 211, 252, 0.4);
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+            background: rgba(16, 36, 80, 0.45);
+            pointer-events: auto;
         }
 
         .right-column {
@@ -54,6 +85,7 @@
             pointer-events: auto;
             position: relative;
             z-index: 70;
+            flex-shrink: 0;
         }
 
         .glass-panel {
@@ -566,16 +598,16 @@
             pointer-events: none;
         }
 
-        /* กล่องโลโก้เด้งตามภาพ: พื้นหลังบางๆ หมุนเต็มวงไม่มีรูตรงกลาง */
+        /* กล่องโลโก้เด้งตามภาพ: ปรับขนาดโลโก้ให้ใหญ่พอดีกรอบใต้วิทยุ */
         .cd-pop-box {
             display: flex;
             flex-direction: column;
             align-items: center;
-            justify-content: center;
+            justify-content: space-between;
             gap: 4px;
             flex: 1;
             min-height: 0;
-            padding: 5px 8px;
+            padding: 6px;
             border-radius: 12px;
             position: relative;
             overflow: hidden;
@@ -615,7 +647,7 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
-            font-size: 8.5px;
+            font-size: 9px;
             font-weight: 700;
             color: #ffffff;
             flex-shrink: 0;
@@ -625,10 +657,10 @@
             background: rgba(255, 255, 255, 0.14);
             border: 1px solid rgba(255, 255, 255, 0.28);
             color: #ffffff;
-            width: 16px;
-            height: 16px;
+            width: 18px;
+            height: 18px;
             border-radius: 50%;
-            font-size: 9px;
+            font-size: 10px;
             line-height: 1;
             cursor: pointer;
         }
@@ -637,12 +669,24 @@
             background: rgba(244, 63, 94, 0.65);
         }
 
-        /* หมุนเต็มวง ไม่มีรูตรงกลาง */
-        .cd-disc {
+        /* กรอบกลางช่วยคุมขนาดวงกลมโลโก้ให้ใหญ่เต็มพื้นที่กล่อง */
+        .cd-disc-wrap {
             position: relative;
             z-index: 1;
-            width: 104px;
-            height: 104px;
+            flex: 1;
+            width: 100%;
+            min-height: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* หมุนเต็มวง ไม่มีรูตรงกลาง ขยายใหญ่เต็มกรอบ */
+        .cd-disc {
+            height: 100%;
+            max-height: 220px;
+            max-width: 100%;
+            aspect-ratio: 1 / 1;
             border-radius: 50%;
             padding: 3px;
             background: linear-gradient(135deg, rgba(253, 224, 71, 0.9), rgba(251, 146, 60, 0.85), rgba(56, 189, 248, 0.85));
@@ -670,11 +714,11 @@
             flex-shrink: 0;
         }
 
-        /* ปุ่มลิงก์ด้านล่าง */
+        /* ปุ่มลิงก์ด้านล่าง: ขยายขนาดให้ใหญ่ขึ้น */
         .left-links-dock {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
-            gap: 4px;
+            gap: 5px;
             flex-shrink: 0;
         }
 
@@ -682,21 +726,27 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 4px;
-            padding: 4.5px 6px;
-            border-radius: 8px;
+            gap: 5px;
+            padding: 8px 8px;
+            border-radius: 10px;
             background: rgba(22, 48, 102, 0.72);
-            border: 1px solid rgba(125, 211, 252, 0.22);
+            border: 1px solid rgba(125, 211, 252, 0.28);
             color: #f1f5f9;
             text-decoration: none;
-            font-size: 7.5px;
+            font-size: 10px;
             font-weight: 600;
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
+            transition: background-color 0.15s ease, border-color 0.15s ease;
         }
 
-        .left-link-btn i { font-size: 8px; color: #38bdf8; flex-shrink: 0; }
+        .left-link-btn:hover {
+            background: rgba(14, 165, 233, 0.3);
+            border-color: rgba(125, 211, 252, 0.65);
+        }
+
+        .left-link-btn i { font-size: 11.5px; color: #38bdf8; flex-shrink: 0; }
 
         .left-link-btn.is-primary {
             background: linear-gradient(90deg, rgba(14, 165, 233, 0.38), rgba(37, 99, 235, 0.38));
@@ -862,6 +912,18 @@
             </div>
         </div>
 
+        <!-- ================= ภาพ/วิดีโอตรงกลาง (728x486 ปิดเสียง) ================= -->
+        <div class="center-banner-slot">
+            <video id="centerBannerVideo"
+                   class="center-banner-media"
+                   src="https://ia800909.us.archive.org/23/items/ha_20261217/ha.mp4"
+                   autoplay
+                   loop
+                   muted
+                   playsinline
+                   preload="auto"></video>
+        </div>
+
         <!-- ================= ฝั่งขวา: ไม่มีแถบเลื่อน ================= -->
         <div class="right-column">
             <div class="glass-panel right-radio-card">
@@ -917,14 +979,16 @@
                     </button>
                 </div>
 
-                <!-- กล่องโลโก้เด้งตามภาพ: พื้นหลังบางๆ หมุนเต็มวงไม่มีรูตรงกลาง -->
+                <!-- กล่องโลโก้เด้งตามภาพ: พื้นหลังบางๆ หมุนเต็มวงขนาดใหญ่พอดีกรอบ -->
                 <div class="cd-pop-box" id="cdPopBox">
                     <div class="cd-pop-header">
                         <span><i class="fa-solid fa-arrows-up-down-left-right" style="color:#93c5fd;"></i> <span id="cdStationLabel">FARCLUB</span></span>
                         <button type="button" class="cd-pop-close" onclick="closeCdBox()" title="ปิด">&times;</button>
                     </div>
-                    <div class="cd-disc">
-                        <img id="cdStationImg" src="https://xatimg.com/image/RrbvaVJZ1yrj.png" alt="Station Logo">
+                    <div class="cd-disc-wrap">
+                        <div class="cd-disc">
+                            <img id="cdStationImg" src="https://xatimg.com/image/RrbvaVJZ1yrj.png" alt="Station Logo">
+                        </div>
                     </div>
                 </div>
 
@@ -1068,6 +1132,13 @@
         const ytWatchLink = document.getElementById('ytWatchLink');
         const centerPlayBtn = document.getElementById('centerPlayBtn');
         const songListBox = document.getElementById('songList');
+        const centerBannerVideo = document.getElementById('centerBannerVideo');
+
+        if (centerBannerVideo) {
+            centerBannerVideo.muted = true;
+            centerBannerVideo.volume = 0;
+            centerBannerVideo.play().catch(() => {});
+        }
 
         directPlayer.volume = volVal / 100;
         directPlayer.addEventListener('ended', () => {
