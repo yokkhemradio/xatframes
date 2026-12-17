@@ -539,7 +539,7 @@
 
         .plathong-radio-box {
             width: 100%;
-            height: 132px;
+            height: 200px;
             border-radius: 12px;
             overflow: hidden;
             border: 1px solid rgba(125, 211, 252, 0.45);
@@ -598,38 +598,23 @@
             pointer-events: none;
         }
 
-        /* กล่องโลโก้ใต้วิทยุ: ขยายขนาดโลโก้ให้เต็มพื้นที่กรอบด้านล่าง */
+        /* กรอบโลโก้ขนาดพอดีกับโลโก้ ไม่มีข้อความและปุ่มปิด */
         .cd-pop-box {
-            display: flex;
-            flex-direction: column;
+            display: inline-flex;
             align-items: center;
             justify-content: center;
-            gap: 4px;
-            flex: 1;
-            min-height: 120px;
-            width: 100%;
-            padding: 6px 8px;
-            border-radius: 12px;
+            align-self: center;
+            padding: 4px;
+            border-radius: 50%;
             position: relative;
             overflow: hidden;
-            background:
-                radial-gradient(circle at 25% 20%, rgba(125, 211, 252, 0.16), transparent 55%),
-                linear-gradient(145deg, rgba(22, 48, 102, 0.55), rgba(33, 70, 140, 0.45));
+            background: rgba(22, 48, 102, 0.45);
             border: 1px solid rgba(125, 211, 252, 0.45);
+            flex-shrink: 0;
         }
 
         .cd-pop-box.is-hidden {
             display: none;
-        }
-
-        .cd-pop-box::before {
-            content: "";
-            position: absolute;
-            inset: 0;
-            background-image: radial-gradient(rgba(255, 255, 255, 0.12) 1px, transparent 1px);
-            background-size: 10px 10px;
-            opacity: 0.45;
-            pointer-events: none;
         }
 
         .cd-pop-box.pop-animate {
@@ -641,45 +626,14 @@
             100% { opacity: 1; transform: scale(1); }
         }
 
-        .cd-pop-header {
-            position: relative;
-            z-index: 1;
-            width: 100%;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            font-size: 9px;
-            font-weight: 700;
-            color: #ffffff;
-            flex-shrink: 0;
-        }
-
-        .cd-pop-close {
-            background: rgba(255, 255, 255, 0.14);
-            border: 1px solid rgba(255, 255, 255, 0.28);
-            color: #ffffff;
-            width: 17px;
-            height: 17px;
-            border-radius: 50%;
-            font-size: 9.5px;
-            line-height: 1;
-            cursor: pointer;
-        }
-
-        .cd-pop-close:hover {
-            background: rgba(244, 63, 94, 0.65);
-        }
-
-        /* หมุนเต็มวง ขนาดใหญ่รับกรอบด้านล่าง */
+        /* หมุนเต็มวง ขนาดพอดีกับกรอบโลโก้ */
         .cd-disc {
             position: relative;
             z-index: 1;
-            width: min(132px, 100%);
-            aspect-ratio: 1 / 1;
-            height: auto;
-            max-height: 132px;
+            width: 112px;
+            height: 112px;
             border-radius: 50%;
-            padding: 3.5px;
+            padding: 3px;
             background: linear-gradient(135deg, rgba(253, 224, 71, 0.9), rgba(251, 146, 60, 0.85), rgba(56, 189, 248, 0.85));
             animation: spinFullLogo 5s linear infinite;
             flex-shrink: 0;
@@ -969,12 +923,8 @@
                     </button>
                 </div>
 
-                <!-- กล่องโลโก้ใต้วิทยุ: ขยายขนาดโลโก้ให้เต็มพื้นที่กรอบด้านล่าง หมุนเต็มวงไม่มีรูตรงกลาง -->
+                <!-- กรอบโลโก้ขนาดพอดีกับโลโก้ หมุนเต็มวงไม่มีข้อความและปุ่มปิด -->
                 <div class="cd-pop-box" id="cdPopBox">
-                    <div class="cd-pop-header">
-                        <span><i class="fa-solid fa-arrows-up-down-left-right" style="color:#93c5fd;"></i> <span id="cdStationLabel">FARCLUB</span></span>
-                        <button type="button" class="cd-pop-close" onclick="closeCdBox()" title="ปิด">&times;</button>
-                    </div>
                     <div class="cd-disc">
                         <img id="cdStationImg" src="https://xatimg.com/image/RrbvaVJZ1yrj.png" alt="Station Logo">
                     </div>
@@ -1348,7 +1298,6 @@
         const rightRadioIframe = document.getElementById('right-radio-iframe');
         const cdPopBox = document.getElementById('cdPopBox');
         const cdStationImg = document.getElementById('cdStationImg');
-        const cdStationLabel = document.getElementById('cdStationLabel');
 
         function activateStation(index, name, imgUrl, srcUrl) {
             const targetIdx = Number(index);
@@ -1361,16 +1310,11 @@
             }
             if (imgUrl) {
                 cdStationImg.src = imgUrl;
-                cdStationLabel.textContent = name || 'yokkhemradio';
                 cdPopBox.classList.remove('is-hidden');
                 cdPopBox.classList.remove('pop-animate');
                 void cdPopBox.offsetWidth;
                 cdPopBox.classList.add('pop-animate');
             }
-        }
-
-        function closeCdBox() {
-            cdPopBox.classList.add('is-hidden');
         }
 
         circleButtons.forEach(cBtn => {
