@@ -196,7 +196,7 @@
             color: #ffffff;
         }
 
-        /* ================= ฝั่งขวา: กล่องเพลงKONSURIN + โลโก้เด้งตามภาพ + ลิงก์ 4 เว็บ ================= */
+        /* ================= ฝั่งขวา: กล่องเพลงKONSURIN + โลโก้หมุนขนาดเท่ากรอบ + ลิงก์ 4 เว็บ ================= */
         .right-konsurin-card {
             border-radius: 16px;
             padding: 10px;
@@ -292,101 +292,44 @@
             display: block;
         }
 
-        /* การ์ดโลโก้เด้งตำแหน่งและขนาดตามภาพ (ลากเลื่อนได้) */
-        .logo-popup-card {
-            position: fixed;
-            top: 342px;
-            right: 10px;
-            width: 290px;
-            border-radius: 14px;
-            background: rgba(7, 23, 58, 0.96);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            border: 1.5px solid rgba(34, 211, 238, 0.72);
-            box-shadow: 0 14px 34px rgba(0, 0, 0, 0.7), 0 0 20px rgba(34, 211, 238, 0.25);
-            z-index: 9999;
-            display: none;
-            flex-direction: column;
-            overflow: hidden;
-            pointer-events: auto;
-            animation: logoPopShow 0.2s ease-out;
-        }
-
-        @keyframes logoPopShow {
-            from { opacity: 0; transform: translateY(6px) scale(0.96); }
-            to { opacity: 1; transform: translateY(0) scale(1); }
-        }
-
-        .logo-popup-bar {
-            padding: 6px 10px;
-            background: linear-gradient(90deg, rgba(14, 116, 144, 0.75), rgba(15, 42, 92, 0.9));
-            border-bottom: 1px solid rgba(125, 211, 252, 0.3);
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            cursor: grab;
-            user-select: none;
-        }
-
-        .logo-popup-bar:active {
-            cursor: grabbing;
-        }
-
-        .logo-popup-title {
-            font-size: 10.5px;
-            font-weight: 700;
-            color: #ffffff;
-            letter-spacing: 0.4px;
-            display: flex;
-            align-items: center;
-            gap: 6px;
-        }
-
-        .logo-popup-close {
-            width: 20px;
-            height: 20px;
-            border-radius: 50%;
-            border: 1px solid rgba(251, 113, 133, 0.65);
-            background: rgba(225, 29, 72, 0.55);
-            color: #fecdd3;
-            font-size: 11px;
-            font-weight: 700;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            line-height: 1;
-        }
-
-        .logo-popup-close:hover {
-            background: #e11d48;
-            color: #ffffff;
-        }
-
-        .logo-popup-stage {
+        /* 🔄 กรอบโลโก้หมุนขนาดเต็มพื้นที่ใต้วิทยุ */
+        .konsurin-spin-stage {
+            flex: 1;
+            min-height: 120px;
             width: 100%;
-            padding: 12px;
-            background: radial-gradient(circle at center, rgba(16, 42, 94, 0.95) 0%, rgba(5, 13, 33, 0.99) 100%);
+            border-radius: 14px;
+            border: 1px solid rgba(125, 211, 252, 0.45);
+            background: radial-gradient(circle at center, rgba(16, 42, 94, 0.78) 0%, rgba(5, 13, 33, 0.92) 100%);
             display: flex;
             align-items: center;
             justify-content: center;
+            padding: 8px;
+            overflow: hidden;
+            box-shadow: inset 0 0 18px rgba(34, 211, 238, 0.18);
         }
 
-        .logo-popup-stage img {
-            width: 215px;
-            height: 215px;
+        .konsurin-spin-logo {
+            width: 100%;
+            height: 100%;
+            max-width: 100%;
+            max-height: 100%;
             object-fit: contain;
-            border-radius: 12px;
+            border-radius: 50%;
+            filter: drop-shadow(0 0 14px rgba(253, 230, 138, 0.42));
+            animation: spinLogo 10s linear infinite;
             display: block;
-            pointer-events: none;
-            filter: drop-shadow(0 6px 18px rgba(0, 0, 0, 0.65));
         }
 
-        /* 🔗 ปุ่มลิงก์ 4 เว็บ */
+        @keyframes spinLogo {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        /* 🔗 ปุ่มลิงก์ 4 เว็บ (ขยายขนาดให้ใหญ่ขึ้น) */
         .right-links-grid {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
-            gap: 7px;
+            gap: 8px;
             margin-top: auto;
             flex-shrink: 0;
         }
@@ -395,43 +338,34 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 5px;
-            padding: 8px 8px;
-            border-radius: 10px;
-            background: rgba(10, 24, 56, 0.78);
-            border: 1px solid rgba(125, 211, 252, 0.32);
+            gap: 6px;
+            padding: 13px 10px;
+            border-radius: 12px;
+            background: rgba(10, 24, 56, 0.85);
+            border: 1.5px solid rgba(125, 211, 252, 0.4);
             color: #f8fafc;
             text-decoration: none;
-            font-size: 9px;
+            font-size: 11.5px;
             font-weight: 700;
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
             transition: all 0.18s ease;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.28);
         }
 
         .btn-site-link:hover {
-            background: rgba(14, 165, 233, 0.35);
+            background: rgba(14, 165, 233, 0.42);
             border-color: #fde68a;
             color: #ffffff;
-            transform: translateY(-1px);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(14, 165, 233, 0.35);
         }
     </style>
 </head>
 <body>
 
     <video id="bg-video" class="bg-video" src="" autoplay loop muted playsinline preload="auto"></video>
-
-    <!-- หน้าต่างโลโก้เด้งตำแหน่งและขนาดตามภาพ (ลากเลื่อนได้) -->
-    <div id="konsurinLogoPopup" class="logo-popup-card">
-        <div class="logo-popup-bar" id="logoPopupDragBar">
-            <span class="logo-popup-title"><i class="fa-solid fa-up-down-left-right" style="color:#38bdf8;"></i> KONSURIN</span>
-            <button type="button" class="logo-popup-close" onclick="closeKonsurinLogoPopup()" title="ปิด">&times;</button>
-        </div>
-        <div class="logo-popup-stage">
-            <img src="https://xatimg.com/image/ICTdgaR7KEBi.png" alt="โลโก้ KONSURIN">
-        </div>
-    </div>
 
     <div class="xat-split-wrapper">
 
@@ -468,7 +402,7 @@
             </div>
         </div>
 
-        <!-- ================= ฝั่งขวา: กล่องเพลงKONSURIN + ลิงก์ 4 เว็บ ================= -->
+        <!-- ================= ฝั่งขวา: กล่องเพลงKONSURIN + โลโก้หมุน + ลิงก์ 4 เว็บ ================= -->
         <div class="right-column">
             <div class="glass-panel right-konsurin-card" id="rightKonsurinCard">
 
@@ -478,7 +412,7 @@
                         <div class="konsurin-name">เพลงKONSURIN</div>
                         <div class="konsurin-sub">KONSURIN ฟังเพลง....สบาย.. สบาย</div>
                     </div>
-                    <button type="button" class="konsurin-play-trigger" id="playSongTriggerBtn" onclick="playSongAndPopLogo()" title="กดเล่นเพลงและเด้งโลโก้">
+                    <button type="button" class="konsurin-play-trigger" id="playSongTriggerBtn" onclick="playSong()" title="กดเล่นเพลง">
                         <i class="fa-solid fa-play"></i> เล่นเพลง
                     </button>
                 </div>
@@ -489,6 +423,11 @@
                             frameborder="0"
                             allow="autoplay; encrypted-media"
                             allowfullscreen></iframe>
+                </div>
+
+                <!-- 🔄 โลโก้ KONSURIN ขนาดเท่ากรอบ แบบหมุน ใต้วิทยุ -->
+                <div class="konsurin-spin-stage">
+                    <img class="konsurin-spin-logo" src="https://xatimg.com/image/ICTdgaR7KEBi.png" alt="โลโก้ KONSURIN แบบหมุน">
                 </div>
 
                 <!-- 🔗 ปุ่มลิงก์ 4 เว็บ -->
@@ -537,105 +476,10 @@
         updateGrifDateTime();
         setInterval(updateGrifDateTime, 1000);
 
-        /* กดเล่นเพลงแล้วเด้งโลโก้ตรงจุดตามภาพและลากเลื่อนได้ */
-        const logoPopup = document.getElementById('konsurinLogoPopup');
-        const logoPopupDragBar = document.getElementById('logoPopupDragBar');
         const radioIframe = document.getElementById('konsurin-radio-iframe');
-        const radioBox = document.getElementById('konsurinRadioBox');
-        let hasDraggedPopup = false;
-
-        function placeLogoPopupAtImageSpot() {
-            if (hasDraggedPopup) return;
-            const boxRect = radioBox.getBoundingClientRect();
-            const rightColRect = document.querySelector('.right-column').getBoundingClientRect();
-            logoPopup.style.top = (boxRect.bottom + 8) + 'px';
-            logoPopup.style.left = rightColRect.left + 'px';
-            logoPopup.style.right = 'auto';
-            logoPopup.style.bottom = 'auto';
-            logoPopup.style.width = rightColRect.width + 'px';
-        }
-
-        function showKonsurinLogoPopup() {
-            placeLogoPopupAtImageSpot();
-            logoPopup.style.display = 'flex';
-        }
-
-        function closeKonsurinLogoPopup() {
-            logoPopup.style.display = 'none';
-        }
-
-        function playSongAndPopLogo() {
+        function playSong() {
             radioIframe.src = 'https://radio.plathong.net/main/player/?server=radio10&port=7230&autoplay=1';
-            showKonsurinLogoPopup();
         }
-
-        /* ตรวจจับการกดเล่นใน iframe/พื้นที่วิทยุเพื่อเด้งโลโก้ */
-        radioBox.addEventListener('pointerdown', () => {
-            showKonsurinLogoPopup();
-        });
-
-        window.addEventListener('blur', () => {
-            if (document.activeElement === radioIframe) {
-                showKonsurinLogoPopup();
-            }
-        });
-
-        /* ลากเลื่อนการ์ดโลโก้ */
-        (function makePopupDraggable(el, handle) {
-            let dragging = false;
-            let offsetX = 0;
-            let offsetY = 0;
-
-            handle.addEventListener('mousedown', (e) => {
-                if (e.target.closest('button')) return;
-                dragging = true;
-                hasDraggedPopup = true;
-                const rect = el.getBoundingClientRect();
-                offsetX = e.clientX - rect.left;
-                offsetY = e.clientY - rect.top;
-                el.style.right = 'auto';
-                el.style.bottom = 'auto';
-                el.style.left = rect.left + 'px';
-                el.style.top = rect.top + 'px';
-            });
-
-            document.addEventListener('mousemove', (e) => {
-                if (!dragging) return;
-                el.style.left = (e.clientX - offsetX) + 'px';
-                el.style.top = (e.clientY - offsetY) + 'px';
-            });
-
-            document.addEventListener('mouseup', () => { dragging = false; });
-
-            handle.addEventListener('touchstart', (e) => {
-                if (e.target.closest('button')) return;
-                dragging = true;
-                hasDraggedPopup = true;
-                const t = e.touches[0];
-                const rect = el.getBoundingClientRect();
-                offsetX = t.clientX - rect.left;
-                offsetY = t.clientY - rect.top;
-                el.style.right = 'auto';
-                el.style.bottom = 'auto';
-                el.style.left = rect.left + 'px';
-                el.style.top = rect.top + 'px';
-            }, { passive: true });
-
-            document.addEventListener('touchmove', (e) => {
-                if (!dragging) return;
-                const t = e.touches[0];
-                el.style.left = (t.clientX - offsetX) + 'px';
-                el.style.top = (t.clientY - offsetY) + 'px';
-            }, { passive: true });
-
-            document.addEventListener('touchend', () => { dragging = false; });
-        })(logoPopup, logoPopupDragBar);
-
-        window.addEventListener('resize', () => {
-            if (logoPopup.style.display === 'flex' && !hasDraggedPopup) {
-                placeLogoPopupAtImageSpot();
-            }
-        });
     </script>
 </body>
 </html>
