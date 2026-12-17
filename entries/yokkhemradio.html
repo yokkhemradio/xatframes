@@ -31,8 +31,8 @@
             width: 100%;
             height: 100%;
             display: flex;
-            justify-content: space-between;
             align-items: flex-start;
+            justify-content: space-between;
             gap: 12px;
             padding: 90px 10px 10px 50px;
             pointer-events: none;
@@ -49,31 +49,30 @@
             flex-shrink: 0;
         }
 
-        /* ================= ตรงกลางระหว่างวิทยุซ้าย-ขวา (ปิดเสียง) ================= */
-        .center-banner-slot {
+        /* วางภาพ/สื่อตรงกลางระหว่างซ้าย-ขวา ห่างจากด้านบนเท่ากัน ขนาด 728x428 px */
+        .center-column {
             flex: 1;
             min-width: 0;
             height: 100%;
             display: flex;
-            justify-content: center;
-            align-items: flex-start;
-            padding-top: 0;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
             pointer-events: none;
             position: relative;
             z-index: 65;
+            overflow: hidden;
         }
 
-        .center-banner-media {
+        /* ปรับภาพตรงกลางลงมาอีก 20px (แก้ค่า margin-top ตรงนี้ได้เอง) */
+        .center-media-raw {
             width: 728px;
-            height: 486px;
             max-width: 100%;
+            height: 428px;
             max-height: 100%;
-            aspect-ratio: 728 / 486;
+            margin-top: 20px;
             object-fit: cover;
-            border-radius: 14px;
-            border: 1px solid rgba(125, 211, 252, 0.4);
-            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
-            background: rgba(16, 36, 80, 0.45);
+            display: block;
             pointer-events: auto;
         }
 
@@ -529,17 +528,17 @@
         /* ================= ฝั่งขวา: ไม่มีแถบเลื่อน ================= */
         .right-radio-card {
             border-radius: 16px;
-            padding: 7px;
+            padding: 8px;
             display: flex;
             flex-direction: column;
-            gap: 5px;
+            gap: 6px;
             height: 100%;
             overflow: hidden;
         }
 
         .plathong-radio-box {
             width: 100%;
-            height: 158px;
+            height: 132px;
             border-radius: 12px;
             overflow: hidden;
             border: 1px solid rgba(125, 211, 252, 0.45);
@@ -568,8 +567,8 @@
         }
 
         .circle-img-btn {
-            width: 30px;
-            height: 30px;
+            width: 28px;
+            height: 28px;
             border-radius: 50%;
             padding: 0;
             overflow: hidden;
@@ -598,16 +597,17 @@
             pointer-events: none;
         }
 
-        /* กล่องโลโก้เด้งตามภาพ: ปรับขนาดโลโก้ให้ใหญ่พอดีกรอบใต้วิทยุ */
+        /* กล่องโลโก้ใต้วิทยุ: ขยายขนาดโลโก้ให้เต็มพื้นที่กรอบด้านล่าง */
         .cd-pop-box {
             display: flex;
             flex-direction: column;
             align-items: center;
-            justify-content: space-between;
+            justify-content: center;
             gap: 4px;
             flex: 1;
-            min-height: 0;
-            padding: 6px;
+            min-height: 120px;
+            width: 100%;
+            padding: 6px 8px;
             border-radius: 12px;
             position: relative;
             overflow: hidden;
@@ -657,10 +657,10 @@
             background: rgba(255, 255, 255, 0.14);
             border: 1px solid rgba(255, 255, 255, 0.28);
             color: #ffffff;
-            width: 18px;
-            height: 18px;
+            width: 17px;
+            height: 17px;
             border-radius: 50%;
-            font-size: 10px;
+            font-size: 9.5px;
             line-height: 1;
             cursor: pointer;
         }
@@ -669,26 +669,16 @@
             background: rgba(244, 63, 94, 0.65);
         }
 
-        /* กรอบกลางช่วยคุมขนาดวงกลมโลโก้ให้ใหญ่เต็มพื้นที่กล่อง */
-        .cd-disc-wrap {
+        /* หมุนเต็มวง ขนาดใหญ่รับกรอบด้านล่าง */
+        .cd-disc {
             position: relative;
             z-index: 1;
-            flex: 1;
-            width: 100%;
-            min-height: 0;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        /* หมุนเต็มวง ไม่มีรูตรงกลาง ขยายใหญ่เต็มกรอบ */
-        .cd-disc {
-            height: 100%;
-            max-height: 220px;
-            max-width: 100%;
+            width: min(132px, 100%);
             aspect-ratio: 1 / 1;
+            height: auto;
+            max-height: 132px;
             border-radius: 50%;
-            padding: 3px;
+            padding: 3.5px;
             background: linear-gradient(135deg, rgba(253, 224, 71, 0.9), rgba(251, 146, 60, 0.85), rgba(56, 189, 248, 0.85));
             animation: spinFullLogo 5s linear infinite;
             flex-shrink: 0;
@@ -714,11 +704,11 @@
             flex-shrink: 0;
         }
 
-        /* ปุ่มลิงก์ด้านล่าง: ขยายขนาดให้ใหญ่ขึ้น */
+        /* ปุ่มลิงก์ด้านล่าง: ขยายให้ใหญ่ขึ้นชัดเจน */
         .left-links-dock {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
-            gap: 5px;
+            gap: 6px;
             flex-shrink: 0;
         }
 
@@ -726,37 +716,43 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 5px;
-            padding: 8px 8px;
+            gap: 6px;
+            min-height: 30px;
+            padding: 6.5px 8px;
             border-radius: 10px;
-            background: rgba(22, 48, 102, 0.72);
+            background: rgba(22, 48, 102, 0.78);
             border: 1px solid rgba(125, 211, 252, 0.28);
-            color: #f1f5f9;
+            color: #f8fafc;
             text-decoration: none;
-            font-size: 10px;
+            font-size: 9.5px;
             font-weight: 600;
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
-            transition: background-color 0.15s ease, border-color 0.15s ease;
+            transition: transform 0.14s ease, background-color 0.14s ease, border-color 0.14s ease;
         }
 
         .left-link-btn:hover {
-            background: rgba(14, 165, 233, 0.3);
-            border-color: rgba(125, 211, 252, 0.65);
+            transform: translateY(-1px);
+            background: rgba(14, 165, 233, 0.28);
+            border-color: rgba(125, 211, 252, 0.6);
         }
 
-        .left-link-btn i { font-size: 11.5px; color: #38bdf8; flex-shrink: 0; }
+        .left-link-btn i { font-size: 10.5px; color: #38bdf8; flex-shrink: 0; }
 
         .left-link-btn.is-primary {
-            background: linear-gradient(90deg, rgba(14, 165, 233, 0.38), rgba(37, 99, 235, 0.38));
-            border-color: rgba(56, 189, 248, 0.55);
+            background: linear-gradient(90deg, rgba(14, 165, 233, 0.42), rgba(37, 99, 235, 0.42));
+            border-color: rgba(56, 189, 248, 0.6);
             color: #ffffff;
         }
 
         .left-link-btn.is-primary i { color: #fde68a; }
 
-        .left-link-btn.span-2 { grid-column: span 2; }
+        .left-link-btn.span-2 {
+            grid-column: span 2;
+            min-height: 32px;
+            font-size: 10px;
+        }
 
         .modal-bg {
             position: fixed;
@@ -912,16 +908,9 @@
             </div>
         </div>
 
-        <!-- ================= ภาพ/วิดีโอตรงกลาง (728x486 ปิดเสียง) ================= -->
-        <div class="center-banner-slot">
-            <video id="centerBannerVideo"
-                   class="center-banner-media"
-                   src="https://ia800909.us.archive.org/23/items/ha_20261217/ha.mp4"
-                   autoplay
-                   loop
-                   muted
-                   playsinline
-                   preload="auto"></video>
+        <!-- ================= ตรงกลางระหว่างวิทยุซ้าย-ขวา (ไม่ใส่กรอบ ไม่มีปุ่มปิดเสียง) ================= -->
+        <div class="center-column">
+            <video class="center-media-raw" src="https://ia800909.us.archive.org/23/items/ha_20261217/ha.mp4" autoplay loop muted playsinline></video>
         </div>
 
         <!-- ================= ฝั่งขวา: ไม่มีแถบเลื่อน ================= -->
@@ -979,22 +968,20 @@
                     </button>
                 </div>
 
-                <!-- กล่องโลโก้เด้งตามภาพ: พื้นหลังบางๆ หมุนเต็มวงขนาดใหญ่พอดีกรอบ -->
+                <!-- กล่องโลโก้ใต้วิทยุ: ขยายขนาดโลโก้ให้เต็มพื้นที่กรอบด้านล่าง หมุนเต็มวงไม่มีรูตรงกลาง -->
                 <div class="cd-pop-box" id="cdPopBox">
                     <div class="cd-pop-header">
                         <span><i class="fa-solid fa-arrows-up-down-left-right" style="color:#93c5fd;"></i> <span id="cdStationLabel">FARCLUB</span></span>
                         <button type="button" class="cd-pop-close" onclick="closeCdBox()" title="ปิด">&times;</button>
                     </div>
-                    <div class="cd-disc-wrap">
-                        <div class="cd-disc">
-                            <img id="cdStationImg" src="https://xatimg.com/image/RrbvaVJZ1yrj.png" alt="Station Logo">
-                        </div>
+                    <div class="cd-disc">
+                        <img id="cdStationImg" src="https://xatimg.com/image/RrbvaVJZ1yrj.png" alt="Station Logo">
                     </div>
                 </div>
 
                 <div class="section-divider"></div>
 
-                <!-- ปุ่มลิงก์ด้านล่าง -->
+                <!-- ปุ่มลิงก์ด้านล่าง (ขนาดใหญ่ขึ้น) -->
                 <div class="left-links-dock" aria-label="ปุ่มลิงก์วิทยุ">
                     <a class="left-link-btn is-primary" href="https://suksonradio.blogspot.com/" target="_blank" rel="noopener noreferrer">
                         <i class="fa-solid fa-globe"></i> เว็บไซต์ SuksonRadio
@@ -1132,13 +1119,6 @@
         const ytWatchLink = document.getElementById('ytWatchLink');
         const centerPlayBtn = document.getElementById('centerPlayBtn');
         const songListBox = document.getElementById('songList');
-        const centerBannerVideo = document.getElementById('centerBannerVideo');
-
-        if (centerBannerVideo) {
-            centerBannerVideo.muted = true;
-            centerBannerVideo.volume = 0;
-            centerBannerVideo.play().catch(() => {});
-        }
 
         directPlayer.volume = volVal / 100;
         directPlayer.addEventListener('ended', () => {
