@@ -6,9 +6,17 @@
     <title>yokkhemradio • XatFrame Radio Widget</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Orbitron:wght@400;900&family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <style>
+        :root {
+            --xat-lila: #FFCC00;
+            --neon-lila: #FFCC00;
+            --rosa-neon: #ffff00;
+            --lavanda-neon: #ffff00;
+            --accent-pink: #FFCC00;
+        }
+
         * {
             box-sizing: border-box;
             margin: 0;
@@ -49,7 +57,6 @@
             flex-shrink: 0;
         }
 
-        /* วางภาพ/สื่อตรงกลางระหว่างซ้าย-ขวา ห่างจากด้านบนเท่ากัน */
         .center-column {
             flex: 1;
             min-width: 0;
@@ -64,14 +71,13 @@
             overflow: hidden;
         }
 
-        /* ปรับภาพตรงกลาง (แก้ขนาด สูง/กว้าง และตำแหน่งได้ที่นี่) */
         .center-media-raw {
             width: 760px;
             max-width: 760%;
-            height: 550px;                /* <-- ปรับความสูงตรงนี้ (550px) */
+            height: 550px;
             max-height: 100%;
-            margin-top: 20px;             /* <-- ปรับเลื่อนลงมาด้านล่างตรงนี้ */
-            transform: translateX(-30px);  /* <-- ย้ายไปด้านซ้าย 8px (ใส่ค่าบวกเพื่อขยับขวา) */
+            margin-top: 20px;
+            transform: translateX(-30px);
             object-fit: cover;
             display: block;
             pointer-events: auto;
@@ -526,131 +532,180 @@
         .clock-box .t { font-weight: 700; color: #fde68a; font-size: 8.5px; }
         .clock-box .d { color: #e2e8f0; font-size: 7px; }
 
-        /* ================= ฝั่งขวา: ไม่มีแถบเลื่อน ================= */
+        /* ================= ฝั่งขวา: วิทยุ FARCLUB (ฝังตรง ไม่ใช้ iframe) ================= */
         .right-radio-card {
             border-radius: 16px;
             padding: 8px;
             display: flex;
             flex-direction: column;
-            gap: 6px;
+            gap: 8px;
             height: 100%;
             overflow: hidden;
         }
 
-        .plathong-radio-box {
-            width: 100%;
-            height: 200px;
-            border-radius: 12px;
+        .farclub-stage {
+            width: 272px;
+            height: 175px;
+            border-radius: 14px;
             overflow: hidden;
-            border: 1px solid rgba(125, 211, 252, 0.45);
-            background: rgba(23, 52, 108, 0.45);
+            position: relative;
+            background: transparent;
             flex-shrink: 0;
         }
 
-        .plathong-radio-box iframe {
-            width: 100%;
-            height: 100%;
-            border: none;
-            display: block;
-            overflow: hidden;
+        .fc-scaler {
+            width: 750px;
+            height: 480px;
+            transform: scale(0.362);
+            transform-origin: top left;
+            position: relative;
         }
 
-        .circle-stations-bar {
+        .fc-glass-card {
+            width: 750px;
+            height: 480px;
+            background: rgba(14, 24, 54, 0.88);
+            border-radius: 60px;
             display: flex;
             align-items: center;
-            justify-content: space-between;
-            gap: 3px;
-            padding: 3px 6px;
-            border-radius: 999px;
-            background: rgba(22, 48, 102, 0.58);
-            border: 1px solid rgba(125, 211, 252, 0.3);
-            flex-shrink: 0;
-        }
-
-        .circle-img-btn {
-            width: 28px;
-            height: 28px;
-            border-radius: 50%;
-            padding: 0;
+            padding: 30px;
+            position: relative;
+            border: 5px solid var(--xat-lila);
+            box-shadow: 0 0 25px var(--neon-lila), inset 0 0 20px var(--neon-lila);
+            animation: fcNeonPulse 3s infinite alternate;
             overflow: hidden;
-            border: 2px solid rgba(125, 211, 252, 0.5);
-            background: rgba(29, 64, 134, 0.65);
-            cursor: pointer;
-            flex-shrink: 0;
-            transition: transform 0.15s ease, border-color 0.15s ease;
         }
 
-        .circle-img-btn:hover {
-            transform: scale(1.08);
-            border-color: #38bdf8;
+        @keyframes fcNeonPulse {
+            from { box-shadow: 0 0 15px var(--neon-lila), inset 0 0 10px var(--neon-lila); }
+            to { box-shadow: 0 0 35px var(--neon-lila), inset 0 0 25px var(--neon-lila); }
         }
 
-        .circle-img-btn.active-circle {
-            border-color: #fde047;
-            box-shadow: 0 0 8px rgba(253, 224, 71, 0.75);
+        #fc-particle-box { position: absolute; inset: 0; pointer-events: none; z-index: 5; }
+        .fc-heart { position: absolute; opacity: 0; animation: fcFloatUp 6s ease-in infinite; }
+
+        @keyframes fcFloatUp {
+            0% { transform: translateY(-20px) scale(0.5); opacity: 0; }
+            20% { opacity: 0.9; }
+            100% { transform: translateY(500px) scale(1.3) rotate(20deg); opacity: 0; }
         }
 
-        .circle-img-btn img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            display: block;
-            pointer-events: none;
-        }
-
-        /* กรอบโลโก้ขนาดพอดีกับโลโก้ ไม่มีข้อความและปุ่มปิด */
-        .cd-pop-box {
-            display: inline-flex;
-            align-items: center;
+        .fc-visualizer {
+            position: relative;
+            width: 300px;
+            height: 300px;
+            display: flex;
             justify-content: center;
-            align-self: center;
-            padding: 4px;
+            align-items: center;
+            z-index: 10;
+            flex-shrink: 0;
+        }
+
+        .fc-lightning {
+            position: absolute;
+            width: 290px;
+            height: 290px;
             border-radius: 50%;
-            position: relative;
+            background: conic-gradient(from 0deg, var(--rosa-neon), var(--neon-lila), var(--lavanda-neon), var(--rosa-neon));
+            -webkit-mask: radial-gradient(circle, transparent 65%, black 66%);
+            mask: radial-gradient(circle, transparent 65%, black 66%);
+            animation: fcRotateAnillo 3s linear infinite;
+            box-shadow: 0 0 15px var(--rosa-neon);
+        }
+
+        .fc-album-wrap {
+            width: 250px;
+            height: 250px;
+            border-radius: 50%;
             overflow: hidden;
-            background: rgba(22, 48, 102, 0.45);
-            border: 1px solid rgba(125, 211, 252, 0.45);
-            flex-shrink: 0;
+            border: 4px solid #fff;
+            z-index: 15;
         }
 
-        .cd-pop-box.is-hidden {
-            display: none;
-        }
+        .fc-album-wrap img { width: 100%; height: 100%; object-fit: cover; }
 
-        .cd-pop-box.pop-animate {
-            animation: popShow 0.22s ease-out;
-        }
-
-        @keyframes popShow {
-            0% { opacity: 0; transform: scale(0.92); }
-            100% { opacity: 1; transform: scale(1); }
-        }
-
-        /* หมุนเต็มวง ขนาดพอดีกับกรอบโลโก้ */
-        .cd-disc {
+        .fc-content {
+            flex: 1;
+            padding-left: 20px;
+            display: flex;
+            flex-direction: column;
+            height: 360px;
+            z-index: 20;
             position: relative;
-            z-index: 1;
-            width: 112px;
-            height: 112px;
-            border-radius: 50%;
-            padding: 3px;
-            background: linear-gradient(135deg, rgba(253, 224, 71, 0.9), rgba(251, 146, 60, 0.85), rgba(56, 189, 248, 0.85));
-            animation: spinFullLogo 5s linear infinite;
-            flex-shrink: 0;
+            font-family: 'Orbitron', sans-serif;
         }
 
-        .cd-disc img {
+        .fc-greeting {
+            transform: translate(-45px, -15px);
+            color: white;
+            text-shadow: 0 0 10px #fff, 0 0 20px var(--xat-lila);
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        #fc-g-text { font-weight: 900; font-family: 'Orbitron', sans-serif; }
+        #fc-w-icon { font-size: 1.3rem; margin-right: 10px; vertical-align: middle; color: #fff; }
+        #fc-full-date { font-family: 'Orbitron', sans-serif; }
+
+        .fc-station-box { position: relative; display: inline-block; width: fit-content; margin-top: 25px; }
+        .fc-gif-right { position: absolute; right: -30px; top: -55px; width: 75px; z-index: 25; }
+
+        .fc-station-name {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 3.5rem;
+            font-weight: 900;
+            font-style: italic;
+            margin: 5px 0;
+            background: linear-gradient(-45deg, #fff, var(--xat-lila), var(--accent-pink), #fff);
+            background-size: 300%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0px 5px 15px rgba(238, 130, 238, 0.8);
+            animation: fcXatScroll 5s ease infinite;
+        }
+
+        #fc-track-name {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            margin-top: 42px;
+            margin-bottom: 10px;
+            color: #fff;
+            min-height: 1.2em;
+            font-weight: bold;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            max-width: 380px;
+            text-shadow: 0 0 10px rgba(255,255,255,0.9), 0 0 15px var(--neon-lila);
+        }
+
+        .fc-controls-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: auto;
             width: 100%;
-            height: 100%;
-            border-radius: 50%;
-            object-fit: cover;
-            display: block;
         }
 
-        @keyframes spinFullLogo {
-            0% { transform: rotate(0deg); }
-            100% { transform: rotate(360deg); }
+        #fc-play-btn {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            border: 3px solid var(--xat-lila);
+            background: rgba(238, 130, 238, 0.15);
+            color: #fff;
+            font-size: 1.6rem;
+            cursor: pointer;
+            transition: 0.3s ease;
         }
+
+        #fc-play-btn:hover { box-shadow: 0 0 30px var(--neon-lila); transform: scale(1.1); }
+
+        .fc-couple-box { width: 130px; height: 130px; position: relative; z-index: 150; }
+        .fc-couple-gif { width: 100%; height: 100%; background: url('https://xatimg.com/image/G1JFWpXRE2Ps.gif') no-repeat center/contain; }
+
+        @keyframes fcRotateAnillo { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+        @keyframes fcXatScroll { 0% { background-position: 0% 50%; } 100% { background-position: 100% 50%; } }
 
         .section-divider {
             height: 1px;
@@ -659,7 +714,6 @@
             flex-shrink: 0;
         }
 
-        /* ปุ่มลิงก์ด้านล่าง: ขยายให้ใหญ่ขึ้นชัดเจน */
         .left-links-dock {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
@@ -863,76 +917,57 @@
             </div>
         </div>
 
-        <!-- ================= ตรงกลางระหว่างวิทยุซ้าย-ขวา (ไม่ใส่กรอบ ไม่มีปุ่มปิดเสียง) ================= -->
+        <!-- ================= ตรงกลางระหว่างวิทยุซ้าย-ขวา ================= -->
         <div class="center-column">
             <video class="center-media-raw" src="https://ia601403.us.archive.org/17/items/hail_20261218/hail.mp4" autoplay loop muted playsinline></video>
         </div>
 
-        <!-- ================= ฝั่งขวา: ไม่มีแถบเลื่อน ================= -->
+        <!-- ================= ฝั่งขวา: วิทยุ FARCLUB + ปุ่มลิงก์ ================= -->
         <div class="right-column">
             <div class="glass-panel right-radio-card">
 
-                <!-- กล่องเล่นวิทยุ Plathong -->
-                <div class="plathong-radio-box">
-                    <iframe id="right-radio-iframe" src="https://radio.plathong.net/main/player/?server=radio9&port=7264" frameborder="0" scrolling="no" allow="autoplay; encrypted-media" allowfullscreen></iframe>
-                </div>
+                <div class="farclub-stage" onclick="fcUnmuteOnClick()">
+                    <div class="fc-scaler">
+                        <div class="fc-glass-card">
+                            <div id="fc-particle-box"></div>
 
-                <!-- ปุ่มโลโก้ 6 ตัวแบบวงกลม -->
-                <div class="circle-stations-bar" id="circleStationsBar">
-                    <button type="button" class="circle-img-btn active-circle"
-                            data-station-index="0"
-                            data-src="https://radio.plathong.net/main/player/?server=radio14&port=7030"
-                            data-img="https://xatimg.com/image/RrbvaVJZ1yrj.png"
-                            data-name="FARCLUB" title="FARCLUB">
-                        <img src="https://xatimg.com/image/RrbvaVJZ1yrj.png" alt="FARCLUB">
-                    </button>
-                    <button type="button" class="circle-img-btn"
-                            data-station-index="1"
-                            data-src="https://radio.plathong.net/main/player/?server=radio10&port=7100"
-                            data-img="https://xatimg.com/image/g0dFjZ13MhwG.png"
-                            data-name="RUKPAKTAI" title="RUKPAKTAI">
-                        <img src="https://xatimg.com/image/g0dFjZ13MhwG.png" alt="RUKPAKTAI">
-                    </button>
-                    <button type="button" class="circle-img-btn"
-                            data-station-index="2"
-                            data-src="https://radio.plathong.net/main/player/?server=radio10&port=7230"
-                            data-img="https://xatimg.com/image/ICTdgaR7KEBi.png"
-                            data-name="KONSURIN" title="KONSURIN">
-                        <img src="https://xatimg.com/image/ICTdgaR7KEBi.png" alt="KONSURIN">
-                    </button>
-                    <button type="button" class="circle-img-btn"
-                            data-station-index="3"
-                            data-src="https://radio.plathong.net/main/player/?server=radio14&port=7338"
-                            data-img="https://xatimg.com/image/khra8EWZbF4o.png"
-                            data-name="IKIWMUSIC" title="IKIWMUSIC">
-                        <img src="https://xatimg.com/image/khra8EWZbF4o.png" alt="IKIWMUSIC">
-                    </button>
-                    <button type="button" class="circle-img-btn"
-                            data-station-index="4"
-                            data-src="https://radio.plathong.net/main/player/?server=radio9&port=7264"
-                            data-img="https://xatimg.com/image/DMEYGoSgqUr0.png"
-                            data-name="SABAISABAIRADIO" title="SABAISABAIRADIO">
-                        <img src="https://xatimg.com/image/DMEYGoSgqUr0.png" alt="SABAISABAIRADIO">
-                    </button>
-                    <button type="button" class="circle-img-btn"
-                            data-station-index="5"
-                            data-src="https://radio.plathong.net/main/player/?server=radio9&port=7264"
-                            data-img="https://xatimg.com/image/7j7sn09FJSma.png"
-                            data-name="yokkhemradio" title="yokkhemradio">
-                        <img src="https://xatimg.com/image/7j7sn09FJSma.png" alt="yokkhemradio">
-                    </button>
-                </div>
+                            <div class="fc-visualizer">
+                                <div class="fc-lightning"></div>
+                                <div class="fc-album-wrap">
+                                    <img src="https://xatimg.com/image/zwLtYEIzUi9Q.gif" alt="FARCLUB">
+                                </div>
+                            </div>
 
-                <!-- กรอบโลโก้ขนาดพอดีกับโลโก้ หมุนเต็มวงไม่มีข้อความและปุ่มปิด -->
-                <div class="cd-pop-box" id="cdPopBox">
-                    <div class="cd-disc">
-                        <img id="cdStationImg" src="https://xatimg.com/image/RrbvaVJZ1yrj.png" alt="Station Logo">
+                            <div class="fc-content">
+                                <div class="fc-greeting">
+                                    <div><i id="fc-w-icon" class="fas fa-sun"></i><span id="fc-g-text">...</span></div>
+                                    <span id="fc-full-date" style="font-size: 0.7rem; display: block; margin-top: 3px; opacity: 0.9;">...</span>
+                                </div>
+
+                                <div class="fc-station-box">
+                                    <img src="https://xatimg.com/image/VoJXIx7Vbl4f.gif" class="fc-gif-right" alt="">
+                                    <h1 class="fc-station-name">FARCLUB</h1>
+                                </div>
+
+                                <div id="fc-track-name">MUSIC FOR THE HEART ...</div>
+
+                                <div class="fc-controls-row">
+                                    <div style="display:flex; align-items:center; gap:15px;">
+                                        <i class="fas fa-volume-up" style="color:var(--xat-lila); width:35px; text-align:center;"></i>
+                                        <input type="range" id="fc-vol" min="0" max="1" step="0.01" value="0.75" oninput="fcUpdateVol(this.value)" style="cursor:pointer; accent-color:var(--xat-lila); width:90px;">
+                                        <button type="button" id="fc-play-btn" onclick="fcTogglePlay(event)"><i id="fc-play-icon" class="fas fa-play"></i></button>
+                                    </div>
+                                    <div class="fc-couple-box"><div class="fc-couple-gif"></div></div>
+                                </div>
+                            </div>
+                        </div>
                     </div>
+                    <audio id="fc-radio" src="https://radio14.plathong.net/7030/stream" preload="auto"></audio>
                 </div>
 
                 <div class="section-divider"></div>
 
-                <!-- ปุ่มลิงก์ด้านล่าง (ขนาดใหญ่ขึ้น) -->
+                <!-- ปุ่มลิงก์ด้านล่าง -->
                 <div class="left-links-dock" aria-label="ปุ่มลิงก์วิทยุ">
                     <a class="left-link-btn is-primary" href="https://suksonradio.blogspot.com/" target="_blank" rel="noopener noreferrer">
                         <i class="fa-solid fa-globe"></i> เว็บไซต์ SuksonRadio
@@ -1293,40 +1328,79 @@
             selectSong(songs.length - 1, true);
         }
 
-        /* ================= วิทยุฝั่งขวา: โลโก้ 6 ตัว + กล่องเด้งหมุนเต็มวง ================= */
-        const circleButtons = document.querySelectorAll('.circle-img-btn');
-        const rightRadioIframe = document.getElementById('right-radio-iframe');
-        const cdPopBox = document.getElementById('cdPopBox');
-        const cdStationImg = document.getElementById('cdStationImg');
+        /* ================= วิทยุ FARCLUB ฝั่งขวา ================= */
+        const fcAudio = document.getElementById('fc-radio');
+        const fcPlayIcon = document.getElementById('fc-play-icon');
+        const fcTrackDisplay = document.getElementById('fc-track-name');
+        const fcParticleBox = document.getElementById('fc-particle-box');
+        let fcFirstClicked = false;
 
-        function activateStation(index, name, imgUrl, srcUrl) {
-            const targetIdx = Number(index);
-            circleButtons.forEach((c) => {
-                c.classList.toggle('active-circle', Number(c.getAttribute('data-station-index')) === targetIdx);
-            });
+        fcAudio.volume = 0.75;
 
-            if (srcUrl && rightRadioIframe.src !== srcUrl) {
-                rightRadioIframe.src = srcUrl;
-            }
-            if (imgUrl) {
-                cdStationImg.src = imgUrl;
-                cdPopBox.classList.remove('is-hidden');
-                cdPopBox.classList.remove('pop-animate');
-                void cdPopBox.offsetWidth;
-                cdPopBox.classList.add('pop-animate');
+        function fcUnmuteOnClick() {
+            if (!fcFirstClicked && fcAudio.paused) {
+                fcFirstClicked = true;
+                fcAudio.play().then(() => {
+                    fcPlayIcon.className = "fas fa-pause";
+                }).catch(() => {});
             }
         }
 
-        circleButtons.forEach(cBtn => {
-            cBtn.addEventListener('click', () => {
-                activateStation(
-                    cBtn.getAttribute('data-station-index'),
-                    cBtn.getAttribute('data-name'),
-                    cBtn.getAttribute('data-img'),
-                    cBtn.getAttribute('data-src')
-                );
-            });
-        });
+        function fcUpdateVol(v) {
+            fcAudio.volume = Number(v);
+        }
+
+        function fcTogglePlay(e) {
+            if (e) e.stopPropagation();
+            fcFirstClicked = true;
+            if (fcAudio.paused) {
+                fcAudio.play().then(() => {
+                    fcPlayIcon.className = "fas fa-pause";
+                }).catch(() => {});
+            } else {
+                fcAudio.pause();
+                fcPlayIcon.className = "fas fa-play";
+            }
+        }
+
+        function fcSpawnParticles() {
+            const h = document.createElement('div');
+            h.innerHTML = Math.random() > 0.5 ? '💛' : '🤍';
+            h.className = 'fc-heart';
+            h.style.left = Math.random() * 100 + '%';
+            h.style.fontSize = (Math.random() * 12 + 10) + 'px';
+            fcParticleBox.appendChild(h);
+            setTimeout(() => h.remove(), 6000);
+        }
+        setInterval(fcSpawnParticles, 450);
+
+        function fcUpdateClock() {
+            const now = new Date();
+            const opciones = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+            document.getElementById('fc-full-date').innerText = `${now.toLocaleDateString('es-ES', opciones).toUpperCase()} | ${now.toLocaleTimeString('es-ES')}`;
+            const h = now.getHours();
+            const gt = document.getElementById('fc-g-text');
+            if (h >= 6 && h < 12) gt.innerText = "BUENOS DÍAS";
+            else if (h >= 12 && h < 19) gt.innerText = "BUENAS TARDES";
+            else gt.innerText = "BUENAS NOCHES";
+        }
+        setInterval(fcUpdateClock, 1000);
+        fcUpdateClock();
+
+        function fcFetchSong() {
+            const script = document.createElement('script');
+            script.src = 'https://radio14.plathong.net/7030/stats?sid=1&json=1&callback=fcUpdateTrack';
+            document.body.appendChild(script);
+            setTimeout(() => script.remove(), 2000);
+        }
+
+        window.fcUpdateTrack = function(data) {
+            if (data && data.songtitle) {
+                fcTrackDisplay.innerText = data.songtitle.toUpperCase();
+            }
+        };
+        setInterval(fcFetchSong, 15000);
+        fcFetchSong();
 
         function tickClock() {
             const now = new Date();
