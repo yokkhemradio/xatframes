@@ -10,11 +10,10 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <style>
         :root {
-            --xat-lila: #FFCC00;
-            --neon-lila: #FFCC00;
-            --rosa-neon: #ffff00;
-            --lavanda-neon: #ffff00;
-            --accent-pink: #FFCC00;
+            --fc-main: #FFCC00;
+            --fc-glow: #FFCC00;
+            --fc-ring: #ffff00;
+            --fc-accent: #FFCC00;
         }
 
         * {
@@ -114,6 +113,32 @@
         .active-track {
             background: linear-gradient(90deg, rgba(56, 189, 248, 0.25) 0%, rgba(251, 191, 36, 0.16) 100%);
             border-color: rgba(56, 189, 248, 0.75);
+        }
+
+        /* ================= ตัววิ่งชื่อเพลง ================= */
+        .marquee-box {
+            width: 100%;
+            overflow: hidden;
+            position: relative;
+            white-space: nowrap;
+        }
+
+        .marquee-track {
+            display: inline-flex;
+            align-items: center;
+            gap: 28px;
+            padding-left: 100%;
+            animation: textMarquee 14s linear infinite;
+            will-change: transform;
+        }
+
+        .marquee-box:hover .marquee-track {
+            animation-play-state: paused;
+        }
+
+        @keyframes textMarquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-100%); }
         }
 
         /* ================= ฝั่งซ้าย ================= */
@@ -269,7 +294,7 @@
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 1px;
+            gap: 2px;
             flex-shrink: 0;
         }
 
@@ -283,14 +308,14 @@
             border-radius: 999px;
         }
 
-        .song-main-title {
-            width: 100%;
+        .song-main-marquee {
             font-size: 9.5px;
             font-weight: 700;
             color: #ffffff;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
+            background: rgba(15, 23, 42, 0.55);
+            border: 1px solid rgba(125, 211, 252, 0.28);
+            border-radius: 7px;
+            padding: 2px 0;
         }
 
         .song-sub-artist {
@@ -532,180 +557,194 @@
         .clock-box .t { font-weight: 700; color: #fde68a; font-size: 8.5px; }
         .clock-box .d { color: #e2e8f0; font-size: 7px; }
 
-        /* ================= ฝั่งขวา: วิทยุ FARCLUB (ฝังตรง ไม่ใช้ iframe) ================= */
+        /* ================= ฝั่งขวา: เต็มพื้นที่พอดี ไม่มีช่องว่าง ================= */
         .right-radio-card {
             border-radius: 16px;
-            padding: 8px;
+            padding: 7px 8px 6px;
             display: flex;
             flex-direction: column;
-            gap: 8px;
+            gap: 5px;
             height: 100%;
             overflow: hidden;
         }
 
-        .farclub-stage {
-            width: 272px;
-            height: 175px;
-            border-radius: 14px;
-            overflow: hidden;
+        .fc-card-shell {
             position: relative;
-            background: transparent;
-            flex-shrink: 0;
-        }
-
-        .fc-scaler {
-            width: 750px;
-            height: 480px;
-            transform: scale(0.362);
-            transform-origin: top left;
-            position: relative;
-        }
-
-        .fc-glass-card {
-            width: 750px;
-            height: 480px;
-            background: rgba(14, 24, 54, 0.88);
-            border-radius: 60px;
+            width: 100%;
+            height: 146px;
+            border-radius: 16px;
+            background: rgba(12, 20, 48, 0.92);
+            border: 2.5px solid var(--fc-main);
+            box-shadow: 0 0 14px var(--fc-glow), inset 0 0 10px rgba(255, 204, 0, 0.35);
+            padding: 8px 9px;
             display: flex;
             align-items: center;
-            padding: 30px;
-            position: relative;
-            border: 5px solid var(--xat-lila);
-            box-shadow: 0 0 25px var(--neon-lila), inset 0 0 20px var(--neon-lila);
-            animation: fcNeonPulse 3s infinite alternate;
+            gap: 8px;
             overflow: hidden;
-        }
-
-        @keyframes fcNeonPulse {
-            from { box-shadow: 0 0 15px var(--neon-lila), inset 0 0 10px var(--neon-lila); }
-            to { box-shadow: 0 0 35px var(--neon-lila), inset 0 0 25px var(--neon-lila); }
-        }
-
-        #fc-particle-box { position: absolute; inset: 0; pointer-events: none; z-index: 5; }
-        .fc-heart { position: absolute; opacity: 0; animation: fcFloatUp 6s ease-in infinite; }
-
-        @keyframes fcFloatUp {
-            0% { transform: translateY(-20px) scale(0.5); opacity: 0; }
-            20% { opacity: 0.9; }
-            100% { transform: translateY(500px) scale(1.3) rotate(20deg); opacity: 0; }
-        }
-
-        .fc-visualizer {
-            position: relative;
-            width: 300px;
-            height: 300px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            z-index: 10;
             flex-shrink: 0;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
         }
 
-        .fc-lightning {
+        #fc-particles { position: absolute; inset: 0; pointer-events: none; z-index: 2; }
+        .fc-float-icon {
             position: absolute;
-            width: 290px;
-            height: 290px;
-            border-radius: 50%;
-            background: conic-gradient(from 0deg, var(--rosa-neon), var(--neon-lila), var(--lavanda-neon), var(--rosa-neon));
-            -webkit-mask: radial-gradient(circle, transparent 65%, black 66%);
-            mask: radial-gradient(circle, transparent 65%, black 66%);
-            animation: fcRotateAnillo 3s linear infinite;
-            box-shadow: 0 0 15px var(--rosa-neon);
+            top: -18px;
+            opacity: 0;
+            animation: fcFall 5s linear forwards;
         }
 
-        .fc-album-wrap {
-            width: 250px;
-            height: 250px;
+        @keyframes fcFall {
+            0% { transform: translateY(0) scale(0.6); opacity: 0; }
+            20% { opacity: 0.9; }
+            100% { transform: translateY(170px) scale(1.2) rotate(20deg); opacity: 0; }
+        }
+
+        .fc-disc-wrap {
+            position: relative;
+            width: 82px;
+            height: 82px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            z-index: 4;
+        }
+
+        .fc-ring {
+            position: absolute;
+            inset: 0;
+            border-radius: 50%;
+            background: conic-gradient(from 0deg, var(--fc-ring), var(--fc-main), #ffffff, var(--fc-ring));
+            -webkit-mask: radial-gradient(circle, transparent 62%, black 64%);
+            mask: radial-gradient(circle, transparent 62%, black 64%);
+            animation: fcSpin 3.5s linear infinite;
+        }
+
+        @keyframes fcSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+        .fc-logo-circle {
+            width: 68px;
+            height: 68px;
             border-radius: 50%;
             overflow: hidden;
-            border: 4px solid #fff;
-            z-index: 15;
+            border: 2.5px solid #ffffff;
+            z-index: 5;
+            background: #0f172a;
         }
 
-        .fc-album-wrap img { width: 100%; height: 100%; object-fit: cover; }
+        .fc-logo-circle img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
-        .fc-content {
+        .fc-info-col {
             flex: 1;
-            padding-left: 20px;
+            min-width: 0;
+            height: 100%;
             display: flex;
             flex-direction: column;
-            height: 360px;
-            z-index: 20;
-            position: relative;
-            font-family: 'Orbitron', sans-serif;
+            justify-content: space-between;
+            z-index: 5;
         }
 
-        .fc-greeting {
-            transform: translate(-45px, -15px);
-            color: white;
-            text-shadow: 0 0 10px #fff, 0 0 20px var(--xat-lila);
-            font-family: 'Orbitron', sans-serif;
+        .fc-top-meta {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 4px;
+            font-size: 7.5px;
+            color: #fef08a;
         }
 
-        #fc-g-text { font-weight: 900; font-family: 'Orbitron', sans-serif; }
-        #fc-w-icon { font-size: 1.3rem; margin-right: 10px; vertical-align: middle; color: #fff; }
-        #fc-full-date { font-family: 'Orbitron', sans-serif; }
+        .fc-station-row { display: flex; align-items: center; gap: 4px; min-width: 0; }
 
-        .fc-station-box { position: relative; display: inline-block; width: fit-content; margin-top: 25px; }
-        .fc-gif-right { position: absolute; right: -30px; top: -55px; width: 75px; z-index: 25; }
-
-        .fc-station-name {
-            font-family: 'Orbitron', sans-serif;
-            font-size: 3.5rem;
+        .fc-station-title {
+            font-family: 'Orbitron', 'Prompt', sans-serif;
+            font-size: 14.5px;
             font-weight: 900;
             font-style: italic;
-            margin: 5px 0;
-            background: linear-gradient(-45deg, #fff, var(--xat-lila), var(--accent-pink), #fff);
-            background-size: 300%;
+            background: linear-gradient(90deg, #ffffff, var(--fc-main), #fef08a);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
-            text-shadow: 0px 5px 15px rgba(238, 130, 238, 0.8);
-            animation: fcXatScroll 5s ease infinite;
-        }
-
-        #fc-track-name {
-            font-family: 'Orbitron', sans-serif;
-            font-size: 0.95rem;
-            text-transform: uppercase;
-            margin-top: 42px;
-            margin-bottom: 10px;
-            color: #fff;
-            min-height: 1.2em;
-            font-weight: bold;
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
-            max-width: 380px;
-            text-shadow: 0 0 10px rgba(255,255,255,0.9), 0 0 15px var(--neon-lila);
         }
 
-        .fc-controls-row {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-top: auto;
-            width: 100%;
+        .fc-mini-gif { width: 20px; height: 20px; object-fit: contain; flex-shrink: 0; }
+
+        .fc-track-marquee {
+            font-size: 8.5px;
+            font-weight: 700;
+            color: #ffffff;
+            background: rgba(15, 23, 42, 0.72);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 7px;
+            padding: 2.5px 0;
         }
+
+        .fc-controls { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+        .fc-vol-box { display: flex; align-items: center; gap: 5px; flex: 1; min-width: 0; }
+        .fc-vol-box i { color: var(--fc-main); font-size: 10px; cursor: pointer; }
+        #fc-vol-slider { width: 100%; accent-color: var(--fc-main); }
 
         #fc-play-btn {
-            width: 70px;
-            height: 70px;
+            width: 30px;
+            height: 30px;
             border-radius: 50%;
-            border: 3px solid var(--xat-lila);
-            background: rgba(238, 130, 238, 0.15);
-            color: #fff;
-            font-size: 1.6rem;
+            border: 2px solid var(--fc-main);
+            background: rgba(255, 204, 0, 0.18);
+            color: #ffffff;
+            font-size: 11px;
             cursor: pointer;
-            transition: 0.3s ease;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
         }
 
-        #fc-play-btn:hover { box-shadow: 0 0 30px var(--neon-lila); transform: scale(1.1); }
+        .station-grid-6 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 3.5px;
+            flex-shrink: 0;
+        }
 
-        .fc-couple-box { width: 130px; height: 130px; position: relative; z-index: 150; }
-        .fc-couple-gif { width: 100%; height: 100%; background: url('https://xatimg.com/image/G1JFWpXRE2Ps.gif') no-repeat center/contain; }
+        .station-pick-btn {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            padding: 3px 5px;
+            border-radius: 999px;
+            border: 1.5px solid rgba(125, 211, 252, 0.45);
+            background: rgba(22, 48, 102, 0.78);
+            color: #f8fafc;
+            cursor: pointer;
+            min-width: 0;
+            transition: transform 0.14s ease, border-color 0.14s ease;
+        }
 
-        @keyframes fcRotateAnillo { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
-        @keyframes fcXatScroll { 0% { background-position: 0% 50%; } 100% { background-position: 100% 50%; } }
+        .station-pick-btn:hover { transform: translateY(-1px); border-color: #fde047; }
+        .station-pick-btn.is-active {
+            border-color: #fde047;
+            background: rgba(255, 204, 0, 0.22);
+            box-shadow: 0 0 8px rgba(253, 224, 71, 0.55);
+        }
+
+        .station-pick-btn img {
+            width: 17px;
+            height: 17px;
+            border-radius: 50%;
+            object-fit: cover;
+            flex-shrink: 0;
+            border: 1px solid rgba(255, 255, 255, 0.45);
+        }
+
+        .station-pick-btn span {
+            font-size: 7px;
+            font-weight: 700;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            color: #ffffff;
+        }
 
         .section-divider {
             height: 1px;
@@ -717,7 +756,7 @@
         .left-links-dock {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
-            gap: 6px;
+            gap: 4px;
             flex-shrink: 0;
         }
 
@@ -725,42 +764,159 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 6px;
-            min-height: 30px;
-            padding: 6.5px 8px;
-            border-radius: 10px;
+            gap: 4px;
+            min-height: 24px;
+            padding: 3.5px 6px;
+            border-radius: 8px;
             background: rgba(22, 48, 102, 0.78);
             border: 1px solid rgba(125, 211, 252, 0.28);
             color: #f8fafc;
             text-decoration: none;
-            font-size: 9.5px;
+            font-size: 8.5px;
             font-weight: 600;
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
-            transition: transform 0.14s ease, background-color 0.14s ease, border-color 0.14s ease;
         }
 
-        .left-link-btn:hover {
-            transform: translateY(-1px);
-            background: rgba(14, 165, 233, 0.28);
-            border-color: rgba(125, 211, 252, 0.6);
-        }
-
-        .left-link-btn i { font-size: 10.5px; color: #38bdf8; flex-shrink: 0; }
-
+        .left-link-btn:hover { background: rgba(14, 165, 233, 0.28); border-color: rgba(125, 211, 252, 0.6); }
+        .left-link-btn i { font-size: 9.5px; color: #38bdf8; flex-shrink: 0; }
         .left-link-btn.is-primary {
             background: linear-gradient(90deg, rgba(14, 165, 233, 0.42), rgba(37, 99, 235, 0.42));
             border-color: rgba(56, 189, 248, 0.6);
+        }
+        .left-link-btn.is-primary i { color: #fde68a; }
+        .left-link-btn.span-2 { grid-column: span 2; min-height: 25px; }
+
+        /* กล่องติดต่อ + โปรโมท + ตารางแยก 2 ชุด + ลิขสิทธิ์ (เต็มพื้นที่ว่าง) */
+        .promo-dock-box {
+            flex: 1;
+            min-height: 0;
+            border-radius: 12px;
+            padding: 6px 7px;
+            background: linear-gradient(160deg, rgba(15, 34, 76, 0.9), rgba(24, 52, 112, 0.82));
+            border: 1px solid rgba(253, 224, 71, 0.45);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 4px;
+            overflow: hidden;
+        }
+
+        .contact-strip {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(10, 20, 48, 0.72);
+            border: 1px solid rgba(125, 211, 252, 0.35);
+            border-radius: 9px;
+            padding: 4px 6px;
+            flex-shrink: 0;
+        }
+
+        .promo-host-gif {
+            width: 34px;
+            height: 34px;
+            border-radius: 7px;
+            object-fit: cover;
+            flex-shrink: 0;
+            border: 1px solid rgba(253, 224, 71, 0.6);
+        }
+
+        .contact-text {
+            font-size: 9.2px;
+            font-weight: 700;
+            color: #fef08a;
+            line-height: 1.25;
+        }
+
+        .contact-sub {
+            font-size: 8.2px;
+            color: #e2e8f0;
+            font-weight: 600;
+        }
+
+        .promo-headline {
+            font-size: 9.8px;
+            font-weight: 800;
+            line-height: 1.28;
+            color: #ffffff;
+            text-align: center;
+            background: rgba(255, 204, 0, 0.14);
+            border: 1px solid rgba(253, 224, 71, 0.38);
+            border-radius: 8px;
+            padding: 4px 5px;
+            flex-shrink: 0;
+        }
+
+        .promo-headline span { color: #fde047; }
+
+        .dual-rate-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 4px;
+            flex: 1;
+            min-height: 0;
+        }
+
+        .rate-block {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid rgba(125, 211, 252, 0.35);
+            background: rgba(10, 22, 52, 0.78);
+        }
+
+        .rate-block-title {
+            font-size: 8.8px;
+            font-weight: 800;
+            text-align: center;
+            padding: 2px 4px;
+            color: #0f294a;
+            background: linear-gradient(90deg, #fde047, #7dd3fc);
+            letter-spacing: 0.3px;
+        }
+
+        .rate-block.is-game .rate-block-title {
+            background: linear-gradient(90deg, #38bdf8, #a78bfa);
             color: #ffffff;
         }
 
-        .left-link-btn.is-primary i { color: #fde68a; }
+        .promo-table {
+            width: 100%;
+            border-collapse: collapse;
+            table-layout: fixed;
+            font-size: 8.8px;
+            text-align: center;
+        }
 
-        .left-link-btn.span-2 {
-            grid-column: span 2;
-            min-height: 32px;
-            font-size: 10px;
+        .promo-table th {
+            background: rgba(56, 189, 248, 0.24);
+            color: #fef08a;
+            font-weight: 700;
+            padding: 2.5px 3px;
+            border: 1px solid rgba(125, 211, 252, 0.25);
+        }
+
+        .promo-table td {
+            color: #ffffff;
+            font-weight: 800;
+            font-size: 9.5px;
+            padding: 3px 3px;
+            border: 1px solid rgba(125, 211, 252, 0.22);
+        }
+
+        .copyright-bar {
+            text-align: center;
+            font-size: 8.5px;
+            font-weight: 700;
+            color: #fde047;
+            letter-spacing: 0.4px;
+            padding-top: 2px;
+            border-top: 1px solid rgba(255, 255, 255, 0.16);
+            flex-shrink: 0;
         }
 
         .modal-bg {
@@ -774,14 +930,8 @@
             pointer-events: auto;
         }
 
-        .modal-box {
-            width: 310px;
-            padding: 16px;
-            border-radius: 18px;
-        }
-
+        .modal-box { width: 310px; padding: 16px; border-radius: 18px; }
         .modal-box h4 { font-size: 13px; color: #7dd3fc; margin-bottom: 8px; }
-
         .modal-box input {
             width: 100%;
             padding: 7px 9px;
@@ -794,7 +944,6 @@
         }
 
         .modal-btns { display: flex; justify-content: flex-end; gap: 6px; margin-top: 4px; }
-
         .btn-ok {
             background: linear-gradient(90deg, #38bdf8, #3b82f6);
             color: #ffffff;
@@ -805,7 +954,6 @@
             font-size: 11px;
             cursor: pointer;
         }
-
         .btn-no {
             background: rgba(255, 255, 255, 0.18);
             color: #fff;
@@ -826,9 +974,7 @@
             <div class="glass-panel left-main-card">
                 <div class="station-top">
                     <div class="station-left">
-                        <div class="station-avatar">
-                            <i class="fa-solid fa-headphones-simple"></i>
-                        </div>
+                        <div class="station-avatar"><i class="fa-solid fa-headphones-simple"></i></div>
                         <div style="min-width:0;">
                             <div class="station-title">yokkhemradio</div>
                             <div class="station-sub"><span class="live-dot"></span> ห้องเพลงเพื่อความสุขของทุกคน</div>
@@ -857,26 +1003,20 @@
 
                 <div class="song-meta-center">
                     <div class="vol-pill" id="leftTag">Vol.1 • ไฟล์เสียงตรง MP4 (ดัง 100%)</div>
-                    <div class="song-main-title" id="leftTitle">[NEW] เพลงใหม่ล่าสุด 2026 ฟังยาวๆ | รวมเพลงฮิตในTikTok | เพลงเพราะๆ ฟังสบายๆ 2026 Vol.1</div>
+                    <div class="marquee-box song-main-marquee">
+                        <div class="marquee-track" id="leftTitleMarquee">[NEW] เพลงใหม่ล่าสุด 2026 ฟังยาวๆ | รวมเพลงฮิตในTikTok | เพลงเพราะๆ ฟังสบายๆ 2026 Vol.1</div>
+                    </div>
                     <div class="song-sub-artist" id="leftArtist">yokkhemradio Direct Stream</div>
                 </div>
 
                 <div class="left-transport-row">
-                    <button type="button" class="icon-btn" id="shuffleBtn" onclick="toggleShuffle()" title="สุ่มเพลง">
-                        <i class="fa-solid fa-shuffle"></i>
-                    </button>
-                    <button type="button" class="icon-btn" onclick="prevSong()" title="เพลงก่อนหน้า">
-                        <i class="fa-solid fa-backward-step"></i>
-                    </button>
+                    <button type="button" class="icon-btn" id="shuffleBtn" onclick="toggleShuffle()" title="สุ่มเพลง"><i class="fa-solid fa-shuffle"></i></button>
+                    <button type="button" class="icon-btn" onclick="prevSong()" title="เพลงก่อนหน้า"><i class="fa-solid fa-backward-step"></i></button>
                     <button type="button" class="center-play-btn" id="centerPlayBtn" onclick="togglePlayPause()" title="เล่น / หยุด">
                         <i id="playIconL" class="fa-solid fa-play" style="margin-left:2px;"></i>
                     </button>
-                    <button type="button" class="icon-btn" onclick="nextSong()" title="เพลงถัดไป">
-                        <i class="fa-solid fa-forward-step"></i>
-                    </button>
-                    <button type="button" class="icon-btn is-active" id="loopBtn" onclick="toggleLoop()" title="เล่นวนซ้ำ">
-                        <i class="fa-solid fa-repeat"></i>
-                    </button>
+                    <button type="button" class="icon-btn" onclick="nextSong()" title="เพลงถัดไป"><i class="fa-solid fa-forward-step"></i></button>
+                    <button type="button" class="icon-btn is-active" id="loopBtn" onclick="toggleLoop()" title="เล่นวนซ้ำ"><i class="fa-solid fa-repeat"></i></button>
                 </div>
 
                 <div class="left-bottom-bar">
@@ -910,64 +1050,86 @@
                         <span class="status-msg" id="statusLabel"><i class="fa-solid fa-wave-square"></i> พร้อมเล่น</span>
                         <div class="clock-box">
                             <div class="t" id="clockT">00:00:00</div>
-                            <div class="d" id="clockD">16/12/2026</div>
+                            <div class="d" id="clockD">20/12/2026</div>
                         </div>
                     </div>
                 </div>
             </div>
         </div>
 
-        <!-- ================= ตรงกลางระหว่างวิทยุซ้าย-ขวา ================= -->
+        <!-- ================= ตรงกลาง ================= -->
         <div class="center-column">
             <video class="center-media-raw" src="https://ia601403.us.archive.org/17/items/hail_20261218/hail.mp4" autoplay loop muted playsinline></video>
         </div>
 
-        <!-- ================= ฝั่งขวา: วิทยุ FARCLUB + ปุ่มลิงก์ ================= -->
+        <!-- ================= ฝั่งขวา ================= -->
         <div class="right-column">
             <div class="glass-panel right-radio-card">
 
-                <div class="farclub-stage" onclick="fcUnmuteOnClick()">
-                    <div class="fc-scaler">
-                        <div class="fc-glass-card">
-                            <div id="fc-particle-box"></div>
-
-                            <div class="fc-visualizer">
-                                <div class="fc-lightning"></div>
-                                <div class="fc-album-wrap">
-                                    <img src="https://xatimg.com/image/zwLtYEIzUi9Q.gif" alt="FARCLUB">
-                                </div>
-                            </div>
-
-                            <div class="fc-content">
-                                <div class="fc-greeting">
-                                    <div><i id="fc-w-icon" class="fas fa-sun"></i><span id="fc-g-text">...</span></div>
-                                    <span id="fc-full-date" style="font-size: 0.7rem; display: block; margin-top: 3px; opacity: 0.9;">...</span>
-                                </div>
-
-                                <div class="fc-station-box">
-                                    <img src="https://xatimg.com/image/VoJXIx7Vbl4f.gif" class="fc-gif-right" alt="">
-                                    <h1 class="fc-station-name">FARCLUB</h1>
-                                </div>
-
-                                <div id="fc-track-name">MUSIC FOR THE HEART ...</div>
-
-                                <div class="fc-controls-row">
-                                    <div style="display:flex; align-items:center; gap:15px;">
-                                        <i class="fas fa-volume-up" style="color:var(--xat-lila); width:35px; text-align:center;"></i>
-                                        <input type="range" id="fc-vol" min="0" max="1" step="0.01" value="0.75" oninput="fcUpdateVol(this.value)" style="cursor:pointer; accent-color:var(--xat-lila); width:90px;">
-                                        <button type="button" id="fc-play-btn" onclick="fcTogglePlay(event)"><i id="fc-play-icon" class="fas fa-play"></i></button>
-                                    </div>
-                                    <div class="fc-couple-box"><div class="fc-couple-gif"></div></div>
-                                </div>
-                            </div>
+                <!-- การ์ดวิทยุสไตล์ FARCLUB -->
+                <div class="fc-card-shell" id="fcShell">
+                    <div id="fc-particles"></div>
+                    <div class="fc-disc-wrap">
+                        <div class="fc-ring"></div>
+                        <div class="fc-logo-circle">
+                            <img id="fc-logo-img" src="https://xatimg.com/image/RrbvaVJZ1yrj.png" alt="FARCLUB">
                         </div>
                     </div>
-                    <audio id="fc-radio" src="https://radio14.plathong.net/7030/stream" preload="auto"></audio>
+
+                    <div class="fc-info-col">
+                        <div class="fc-top-meta">
+                            <span id="fc-greeting">LIVE</span>
+                            <span id="fc-clock">00:00:00</span>
+                        </div>
+
+                        <div class="fc-station-row">
+                            <div class="fc-station-title" id="fc-station-name">FARCLUB</div>
+                            <img class="fc-mini-gif" src="https://xatimg.com/image/VoJXIx7Vbl4f.gif" alt="">
+                        </div>
+
+                        <div class="marquee-box fc-track-marquee">
+                            <div class="marquee-track" id="fc-track-marquee">MUSIC FOR THE HEART ...</div>
+                        </div>
+
+                        <div class="fc-controls">
+                            <div class="fc-vol-box">
+                                <i id="fc-vol-icon" class="fas fa-volume-up" onclick="fcToggleMute()"></i>
+                                <input type="range" id="fc-vol-slider" min="0" max="1" step="0.01" value="0.75" oninput="fcSetVolume(this.value)">
+                            </div>
+                            <button type="button" id="fc-play-btn" onclick="fcTogglePlay()" title="เล่น / หยุด">
+                                <i id="fc-play-icon" class="fas fa-play"></i>
+                            </button>
+                        </div>
+                    </div>
                 </div>
+
+                <!-- ปุ่ม 6 ช่องใต้วิทยุ: โลโก้ + ชื่อวิทยุ -->
+                <div class="station-grid-6" id="stationGrid6">
+                    <button type="button" class="station-pick-btn is-active" data-idx="0" title="FARCLUB">
+                        <img src="https://xatimg.com/image/RrbvaVJZ1yrj.png" alt="FARCLUB"><span>FARCLUB</span>
+                    </button>
+                    <button type="button" class="station-pick-btn" data-idx="1" title="RUKPAKTAI">
+                        <img src="https://xatimg.com/image/g0dFjZ13MhwG.png" alt="RUKPAKTAI"><span>RUKPAKTAI</span>
+                    </button>
+                    <button type="button" class="station-pick-btn" data-idx="2" title="KONSURIN">
+                        <img src="https://xatimg.com/image/ICTdgaR7KEBi.png" alt="KONSURIN"><span>KONSURIN</span>
+                    </button>
+                    <button type="button" class="station-pick-btn" data-idx="3" title="IKIWMUSIC">
+                        <img src="https://xatimg.com/image/khra8EWZbF4o.png" alt="IKIWMUSIC"><span>IKIWMUSIC</span>
+                    </button>
+                    <button type="button" class="station-pick-btn" data-idx="4" title="SABAISABAIRADIO">
+                        <img src="https://xatimg.com/image/DMEYGoSgqUr0.png" alt="SABAISABAI"><span>SABAISABAI</span>
+                    </button>
+                    <button type="button" class="station-pick-btn" data-idx="5" title="yokkhemradio">
+                        <img src="https://xatimg.com/image/7j7sn09FJSma.png" alt="yokkhemradio"><span>yokkhemradio</span>
+                    </button>
+                </div>
+
+                <audio id="fc-audio" src="https://radio14.plathong.net/7030/stream" preload="none"></audio>
 
                 <div class="section-divider"></div>
 
-                <!-- ปุ่มลิงก์ด้านล่าง -->
+                <!-- ปุ่มลิงก์ -->
                 <div class="left-links-dock" aria-label="ปุ่มลิงก์วิทยุ">
                     <a class="left-link-btn is-primary" href="https://suksonradio.blogspot.com/" target="_blank" rel="noopener noreferrer">
                         <i class="fa-solid fa-globe"></i> เว็บไซต์ SuksonRadio
@@ -990,6 +1152,50 @@
                     <a class="left-link-btn span-2" href="https://github.com/yokkhemradio/xatframes/blob/main/entries/yokkhemradio.html" target="_blank" rel="noopener noreferrer">
                         <i class="fa-brands fa-github"></i> xatframes GitHub
                     </a>
+                </div>
+
+                <!-- กล่องติดต่อ -> โปรโมท (ย้ายมาล่างติดต่อ) -> ตารางแยก 2 ชุด -> ลิขสิทธิ์ -->
+                <div class="promo-dock-box">
+                    <div class="contact-strip">
+                        <img class="promo-host-gif" src="https://xatimg.com/image/6kKRaVOwhM10.gif" alt="คนทำวิทยุ">
+                        <div>
+                            <div class="contact-text">ติดต่อ ไอดี yokkhemradio</div>
+                            <div class="contact-sub">(379075726)</div>
+                        </div>
+                    </div>
+
+                    <div class="promo-headline">
+                        สนใจทำ<span>วิทยุด้านข้างห้องแชทด้านบน</span><br>
+                        <span>เกมส์ด้านล่างห้องแชท</span>
+                    </div>
+
+                    <div class="dual-rate-grid">
+                        <div class="rate-block">
+                            <div class="rate-block-title">ตารางวิทยุ</div>
+                            <table class="promo-table">
+                                <thead>
+                                    <tr><th>เงินโอน</th><th>แชท</th><th>วัน</th></tr>
+                                </thead>
+                                <tbody>
+                                    <tr><td>50</td><td>500</td><td>33</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div class="rate-block is-game">
+                            <div class="rate-block-title">ตารางเกมส์</div>
+                            <table class="promo-table">
+                                <thead>
+                                    <tr><th>เงินโอน</th><th>แชท</th><th>วัน</th></tr>
+                                </thead>
+                                <tbody>
+                                    <tr><td>50</td><td>500</td><td>33</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="copyright-bar">© ลิขสิทธิ์ หยกเข้มเรดิโอ</div>
                 </div>
 
             </div>
@@ -1105,6 +1311,14 @@
         const ytWatchLink = document.getElementById('ytWatchLink');
         const centerPlayBtn = document.getElementById('centerPlayBtn');
         const songListBox = document.getElementById('songList');
+        const leftTitleMarquee = document.getElementById('leftTitleMarquee');
+
+        function setMarqueeText(el, text) {
+            el.textContent = text;
+            el.style.animation = 'none';
+            void el.offsetWidth;
+            el.style.animation = 'textMarquee 14s linear infinite';
+        }
 
         directPlayer.volume = volVal / 100;
         directPlayer.addEventListener('ended', () => {
@@ -1142,9 +1356,7 @@
                     ? `<span class="mp4-chip">MP4</span>`
                     : `<span class="yt-chip"><i class="fa-brands fa-youtube"></i></span>`;
                 el.innerHTML = `
-                    <div class="song-thumb">
-                        <img src="${s.thumb}" alt="">
-                    </div>
+                    <div class="song-thumb"><img src="${s.thumb}" alt=""></div>
                     <div class="song-row-info">
                         <div class="song-row-title">${idx + 1}. ${s.title}</div>
                         <div class="song-row-sub">${s.artist}</div>
@@ -1164,7 +1376,7 @@
             const s = songs[currentIdx];
 
             leftCover.src = s.thumb;
-            document.getElementById('leftTitle').textContent = s.title;
+            setMarqueeText(leftTitleMarquee, s.title);
             document.getElementById('leftArtist').textContent = s.artist;
             document.getElementById('leftTag').textContent = s.tag;
             ytWatchLink.href = s.watchUrl;
@@ -1228,23 +1440,19 @@
         }
 
         function prevSong() { selectSong(currentIdx - 1, true); }
-
         function nextSong() {
             if (shuffleOn) selectSong(Math.floor(Math.random() * songs.length), true);
             else selectSong(currentIdx + 1, true);
         }
-
         function toggleShuffle() {
             shuffleOn = !shuffleOn;
             document.getElementById('shuffleBtn').classList.toggle('is-active', shuffleOn);
         }
-
         function toggleLoop() {
             loopAll = !loopAll;
             document.getElementById('loopBtn').classList.toggle('is-active', loopAll);
             document.getElementById('loopPill').textContent = loopAll ? 'LOOP ALL' : 'NO LOOP';
         }
-
         function changeVolume(v) {
             volVal = Number(v);
             muted = volVal === 0;
@@ -1253,7 +1461,6 @@
             directPlayer.muted = muted;
             syncVolIcon();
         }
-
         function toggleMute() {
             muted = !muted;
             directPlayer.muted = muted;
@@ -1262,7 +1469,6 @@
                 ytFrame.src = makeEmbedUrl(songs[currentIdx], true);
             }
         }
-
         function syncVolIcon() {
             const ic = document.getElementById('volIcon');
             if (muted || volVal === 0) {
@@ -1273,12 +1479,10 @@
                 ic.style.color = '#38bdf8';
             }
         }
-
         function toggleCompactLeft() {
             compactLeft = !compactLeft;
             document.querySelector('.left-column').style.width = compactLeft ? '248px' : '276px';
         }
-
         function syncPlayIcons() {
             const iL = document.getElementById('playIconL');
             const st = document.getElementById('statusLabel');
@@ -1294,7 +1498,6 @@
             }
             updateActiveRow();
         }
-
         function openAddModal() { document.getElementById('addModal').style.display = 'flex'; }
         function closeAddModal() { document.getElementById('addModal').style.display = 'none'; }
         function parseYtId(url) {
@@ -1328,79 +1531,134 @@
             selectSong(songs.length - 1, true);
         }
 
-        /* ================= วิทยุ FARCLUB ฝั่งขวา ================= */
-        const fcAudio = document.getElementById('fc-radio');
+        /* ================= วิทยุ 6 ช่อง แบบ FARCLUB ฝั่งขวา ================= */
+        const fcStations = [
+            { name: "FARCLUB", logo: "https://xatimg.com/image/RrbvaVJZ1yrj.png", stream: "https://radio14.plathong.net/7030/stream", stats: "https://radio14.plathong.net/7030/stats?sid=1&json=1&callback=fcStatsCb", color: "#FFCC00", ring: "#ffff00" },
+            { name: "RUKPAKTAI", logo: "https://xatimg.com/image/g0dFjZ13MhwG.png", stream: "https://radio10.plathong.net/7100/stream", stats: "https://radio10.plathong.net/7100/stats?sid=1&json=1&callback=fcStatsCb", color: "#38bdf8", ring: "#7dd3fc" },
+            { name: "KONSURIN", logo: "https://xatimg.com/image/ICTdgaR7KEBi.png", stream: "https://radio10.plathong.net/7230/stream", stats: "https://radio10.plathong.net/7230/stats?sid=1&json=1&callback=fcStatsCb", color: "#34d399", ring: "#a7f3d0" },
+            { name: "IKIWMUSIC", logo: "https://xatimg.com/image/khra8EWZbF4o.png", stream: "https://radio14.plathong.net/7338/stream", stats: "https://radio14.plathong.net/7338/stats?sid=1&json=1&callback=fcStatsCb", color: "#f472b6", ring: "#fbcfe8" },
+            { name: "SABAISABAI", logo: "https://xatimg.com/image/DMEYGoSgqUr0.png", stream: "https://radio9.plathong.net/7264/stream", stats: "https://radio9.plathong.net/7264/stats?sid=1&json=1&callback=fcStatsCb", color: "#fb923c", ring: "#fed7aa" },
+            { name: "yokkhemradio", logo: "https://xatimg.com/image/7j7sn09FJSma.png", stream: "https://radio9.plathong.net/7264/stream", stats: "https://radio9.plathong.net/7264/stats?sid=1&json=1&callback=fcStatsCb", color: "#a78bfa", ring: "#ddd6fe" }
+        ];
+
+        let fcCurrentIdx = 0;
+        let fcPlaying = false;
+        const fcAudio = document.getElementById('fc-audio');
+        const fcShell = document.getElementById('fcShell');
+        const fcLogoImg = document.getElementById('fc-logo-img');
+        const fcStationName = document.getElementById('fc-station-name');
+        const fcTrackMarquee = document.getElementById('fc-track-marquee');
         const fcPlayIcon = document.getElementById('fc-play-icon');
-        const fcTrackDisplay = document.getElementById('fc-track-name');
-        const fcParticleBox = document.getElementById('fc-particle-box');
-        let fcFirstClicked = false;
+        const fcVolSlider = document.getElementById('fc-vol-slider');
+        const fcVolIcon = document.getElementById('fc-vol-icon');
+        const fcParticles = document.getElementById('fc-particles');
+        const stationButtons = document.querySelectorAll('.station-pick-btn');
 
         fcAudio.volume = 0.75;
 
-        function fcUnmuteOnClick() {
-            if (!fcFirstClicked && fcAudio.paused) {
-                fcFirstClicked = true;
+        function fcApplyTheme(st) {
+            fcShell.style.setProperty('--fc-main', st.color);
+            fcShell.style.setProperty('--fc-glow', st.color);
+            fcShell.style.setProperty('--fc-ring', st.ring);
+        }
+
+        function fcSelectStation(idx, autoPlay) {
+            fcCurrentIdx = (idx + fcStations.length) % fcStations.length;
+            const st = fcStations[fcCurrentIdx];
+
+            stationButtons.forEach((btn) => {
+                btn.classList.toggle('is-active', Number(btn.dataset.idx) === fcCurrentIdx);
+            });
+
+            fcLogoImg.src = st.logo;
+            fcStationName.textContent = st.name;
+            setMarqueeText(fcTrackMarquee, `กำลังเชื่อมต่อ ${st.name} ...`);
+            fcApplyTheme(st);
+
+            fcAudio.pause();
+            fcAudio.src = st.stream;
+            fcAudio.load();
+
+            if (autoPlay) {
                 fcAudio.play().then(() => {
-                    fcPlayIcon.className = "fas fa-pause";
-                }).catch(() => {});
+                    fcPlaying = true;
+                    fcPlayIcon.className = 'fas fa-pause';
+                }).catch(() => {
+                    fcPlaying = false;
+                    fcPlayIcon.className = 'fas fa-play';
+                });
+            } else {
+                fcPlaying = false;
+                fcPlayIcon.className = 'fas fa-play';
             }
+
+            fcFetchStats();
         }
 
-        function fcUpdateVol(v) {
-            fcAudio.volume = Number(v);
-        }
-
-        function fcTogglePlay(e) {
-            if (e) e.stopPropagation();
-            fcFirstClicked = true;
-            if (fcAudio.paused) {
+        function fcTogglePlay() {
+            if (!fcPlaying) {
                 fcAudio.play().then(() => {
-                    fcPlayIcon.className = "fas fa-pause";
+                    fcPlaying = true;
+                    fcPlayIcon.className = 'fas fa-pause';
                 }).catch(() => {});
             } else {
                 fcAudio.pause();
-                fcPlayIcon.className = "fas fa-play";
+                fcPlaying = false;
+                fcPlayIcon.className = 'fas fa-play';
             }
         }
 
-        function fcSpawnParticles() {
-            const h = document.createElement('div');
-            h.innerHTML = Math.random() > 0.5 ? '💛' : '🤍';
-            h.className = 'fc-heart';
-            h.style.left = Math.random() * 100 + '%';
-            h.style.fontSize = (Math.random() * 12 + 10) + 'px';
-            fcParticleBox.appendChild(h);
-            setTimeout(() => h.remove(), 6000);
-        }
-        setInterval(fcSpawnParticles, 450);
-
-        function fcUpdateClock() {
-            const now = new Date();
-            const opciones = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
-            document.getElementById('fc-full-date').innerText = `${now.toLocaleDateString('es-ES', opciones).toUpperCase()} | ${now.toLocaleTimeString('es-ES')}`;
-            const h = now.getHours();
-            const gt = document.getElementById('fc-g-text');
-            if (h >= 6 && h < 12) gt.innerText = "BUENOS DÍAS";
-            else if (h >= 12 && h < 19) gt.innerText = "BUENAS TARDES";
-            else gt.innerText = "BUENAS NOCHES";
-        }
-        setInterval(fcUpdateClock, 1000);
-        fcUpdateClock();
-
-        function fcFetchSong() {
-            const script = document.createElement('script');
-            script.src = 'https://radio14.plathong.net/7030/stats?sid=1&json=1&callback=fcUpdateTrack';
-            document.body.appendChild(script);
-            setTimeout(() => script.remove(), 2000);
+        function fcSetVolume(v) {
+            fcAudio.volume = Number(v);
+            fcAudio.muted = fcAudio.volume === 0;
+            fcVolIcon.className = fcAudio.muted ? 'fas fa-volume-mute' : 'fas fa-volume-up';
         }
 
-        window.fcUpdateTrack = function(data) {
+        function fcToggleMute() {
+            fcAudio.muted = !fcAudio.muted;
+            fcVolIcon.className = fcAudio.muted ? 'fas fa-volume-mute' : 'fas fa-volume-up';
+            if (!fcAudio.muted && fcAudio.volume === 0) {
+                fcAudio.volume = 0.75;
+                fcVolSlider.value = 0.75;
+            }
+        }
+
+        window.fcStatsCb = function(data) {
+            const st = fcStations[fcCurrentIdx];
             if (data && data.songtitle) {
-                fcTrackDisplay.innerText = data.songtitle.toUpperCase();
+                setMarqueeText(fcTrackMarquee, String(data.songtitle).toUpperCase());
+            } else {
+                setMarqueeText(fcTrackMarquee, `${st.name} • LIVE STREAM`);
             }
         };
-        setInterval(fcFetchSong, 15000);
-        fcFetchSong();
+
+        function fcFetchStats() {
+            const st = fcStations[fcCurrentIdx];
+            const old = document.getElementById('fc-stats-jsonp');
+            if (old) old.remove();
+            const s = document.createElement('script');
+            s.id = 'fc-stats-jsonp';
+            s.src = st.stats;
+            s.onerror = () => setMarqueeText(fcTrackMarquee, `${st.name} • LIVE STREAM`);
+            document.body.appendChild(s);
+        }
+
+        stationButtons.forEach((btn) => {
+            btn.addEventListener('click', () => fcSelectStation(Number(btn.dataset.idx), true));
+        });
+
+        setInterval(() => {
+            const el = document.createElement('div');
+            el.className = 'fc-float-icon';
+            el.textContent = Math.random() > 0.5 ? '♪' : '✦';
+            el.style.left = Math.random() * 92 + '%';
+            el.style.fontSize = (Math.random() * 7 + 9) + 'px';
+            el.style.color = fcStations[fcCurrentIdx].color;
+            fcParticles.appendChild(el);
+            setTimeout(() => el.remove(), 5000);
+        }, 700);
+
+        setInterval(fcFetchStats, 15000);
 
         function tickClock() {
             const now = new Date();
@@ -1412,9 +1670,13 @@
             const yyyy = now.getFullYear();
             document.getElementById('clockT').textContent = `${hh}:${mm}:${ss}`;
             document.getElementById('clockD').textContent = `${dd}/${mo}/${yyyy}`;
+            document.getElementById('fc-clock').textContent = `${hh}:${mm}:${ss}`;
+            document.getElementById('fc-greeting').textContent =
+                now.getHours() < 12 ? 'MORNING' : (now.getHours() < 18 ? 'AFTERNOON' : 'NIGHT');
         }
 
         renderList();
+        fcSelectStation(0, false);
         tickClock();
         setInterval(tickClock, 1000);
     </script>
