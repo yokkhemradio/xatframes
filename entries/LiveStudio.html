@@ -222,7 +222,7 @@
         .hub-icon.music { background: linear-gradient(135deg, #38bdf8, #2563eb); }
         .hub-icon.snooker { background: linear-gradient(135deg, #10b981, #047857); color: #fef08a; }
         .hub-icon.bird { background: linear-gradient(135deg, #fbbf24, #ea580c); color: #0f172a; }
-        .hub-icon.lotto { background: linear-gradient(135deg, #f97316, #ea580c); }
+        .hub-icon.lotto { background: linear-gradient(135deg, #1877f2, #0d47a1); color: #fff; }
         .hub-card-title { font-size: 10.5px; font-weight: 700; color: #fff; line-height: 1.2; }
         .hub-card-desc { font-size: 7.8px; color: #cbd5e1; margin-top: 1px; }
 
@@ -333,21 +333,13 @@
         .sn-btn.shoot { background: #10b981; }
         .sn-btn.reset { background: #0284c7; }
 
-        /* ตรวจลอตเตอรี่ */
-        .lotto-card { flex: 1; min-height: 0; border-radius: 15px; padding: 10px; background: rgba(12, 28, 66, 0.92); border: 1px solid rgba(251, 146, 60, 0.45); display: flex; flex-direction: column; gap: 8px; overflow-y: auto; }
-        .lotto-head { display: flex; align-items: center; justify-content: space-between; }
-        .lotto-title { font-size: 12px; font-weight: 800; color: #fdba74; }
-        .lotto-input-row { display: flex; gap: 5px; }
-        .lotto-input-row input { flex: 1; min-width: 0; padding: 6px 9px; border-radius: 9px; border: 1px solid rgba(125, 211, 252, 0.35); background: rgba(8, 20, 46, 0.9); color: #fde047; font-size: 13px; font-weight: 800; text-align: center; letter-spacing: 2px; }
-        .lotto-btn { border: none; border-radius: 9px; padding: 6px 10px; font-size: 9.5px; font-weight: 700; cursor: pointer; color: #fff; background: linear-gradient(90deg, #f97316, #ea580c); white-space: nowrap; }
-        .lotto-btn.sec { background: rgba(56, 189, 248, 0.22); border: 1px solid rgba(125, 211, 252, 0.45); color: #bae6fd; font-size: 8.5px; padding: 4px 8px; }
-        .lotto-result { padding: 8px; border-radius: 10px; text-align: center; font-size: 10px; font-weight: 700; background: rgba(15, 23, 42, 0.72); border: 1px solid rgba(255, 255, 255, 0.14); color: #e2e8f0; }
-        .lotto-result.win { background: rgba(16, 185, 129, 0.22); border-color: #34d399; color: #a7f3d0; }
-        .lotto-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
-        .lotto-prize { background: rgba(8, 20, 46, 0.85); border: 1px solid rgba(125, 211, 252, 0.22); border-radius: 9px; padding: 6px; text-align: center; }
-        .lotto-prize.span-2 { grid-column: span 2; border-color: rgba(253, 224, 71, 0.45); }
-        .lotto-prize-label { font-size: 8px; color: #cbd5e1; }
-        .lotto-prize-num { font-size: 13px; font-weight: 900; color: #fde047; letter-spacing: 1.5px; font-family: 'Orbitron', monospace; margin-top: 2px; }
+        /* เพจ Facebook (kontairadio) */
+        .lotto-card { flex: 1; min-height: 0; border-radius: 15px; padding: 8px; background: rgba(12, 28, 66, 0.92); border: 1px solid rgba(56, 189, 248, 0.45); display: flex; flex-direction: column; gap: 6px; overflow: hidden; }
+        .lotto-head { display: flex; align-items: center; justify-content: space-between; flex-shrink: 0; }
+        .lotto-title { font-size: 11px; font-weight: 800; color: #7dd3fc; display: flex; align-items: center; gap: 5px; }
+        .lotto-btn { border: none; border-radius: 9px; padding: 4px 8px; font-size: 8.5px; font-weight: 700; cursor: pointer; color: #fff; background: linear-gradient(90deg, #1877f2, #0d47a1); white-space: nowrap; text-decoration: none; display: inline-flex; align-items: center; gap: 4px; }
+        .fb-embed-wrap { flex: 1; min-height: 0; border-radius: 10px; overflow: hidden; background: #ffffff; border: 1px solid rgba(125, 211, 252, 0.35); }
+        .fb-embed-wrap iframe { width: 100%; height: 100%; border: none; display: block; }
 
         /* ================= ฝั่งขวา (คงเดิม) ================= */
         .right-radio-card { border-radius: 16px; padding: 7px 8px 6px; display: flex; flex-direction: column; gap: 5px; height: 100%; overflow: hidden; }
@@ -463,17 +455,17 @@
                             </div>
                         </button>
                         <button type="button" class="hub-card" onclick="switchPortalView('lotto')">
-                            <div class="hub-icon lotto"><i class="fa-solid fa-ticket"></i></div>
+                            <div class="hub-icon lotto"><i class="fa-brands fa-facebook-f"></i></div>
                             <div>
-                                <div class="hub-card-title">ตรวจลอตเตอรี่ (Lottery Check)</div>
-                                <div class="hub-card-desc">กรอกเลข 6 หลักตรวจรางวัล + สุ่มงวดตัวอย่าง</div>
+                                <div class="hub-card-title">เพจ Facebook (kontairadio)</div>
+                                <div class="hub-card-desc">ติดตามข่าวสารและโพสต์จากเพจในกรอบนี้ได้ทันที</div>
                             </div>
                         </button>
                     </div>
 
                     <div class="hub-footer">
                         <div class="hub-status"><i class="fa-solid fa-shield-halved"></i> Ready for Chat Frame</div>
-                        <button type="button" class="hub-lotto-btn" onclick="switchPortalView('lotto')">เปิดตรวจหวย</button>
+                        <button type="button" class="hub-lotto-btn" onclick="switchPortalView('lotto')">เปิดเพจ FB</button>
                     </div>
                 </div>
 
@@ -584,23 +576,24 @@
                     </div>
                 </div>
 
-                <!-- VIEW 5: ตรวจลอตเตอรี่ -->
+                <!-- VIEW 5: เพจ Facebook (kontairadio) -->
                 <div class="portal-view" id="view-lotto">
                     <div class="lotto-card">
                         <div class="lotto-head">
-                            <span class="lotto-title"><i class="fa-solid fa-ticket"></i> ตรวจลอตเตอรี่</span>
-                            <button type="button" class="lotto-btn sec" onclick="lottoRandomDraw()">สุ่มงวดตัวอย่าง</button>
+                            <span class="lotto-title"><i class="fa-brands fa-facebook"></i> kontairadio</span>
+                            <a class="lotto-btn" href="https://www.facebook.com/kontairadio/" target="_blank" rel="noopener noreferrer">
+                                <i class="fa-solid fa-arrow-up-right-from-square"></i> เปิดเพจเต็ม
+                            </a>
                         </div>
-                        <div class="lotto-input-row">
-                            <input type="text" id="lottoInput" maxlength="6" placeholder="000000" inputmode="numeric">
-                            <button type="button" class="lotto-btn" onclick="lottoCheck()">ตรวจผล</button>
-                        </div>
-                        <div class="lotto-result" id="lottoResult">กรอกเลขสลาก 6 หลัก แล้วกด "ตรวจผล"</div>
-                        <div class="lotto-grid">
-                            <div class="lotto-prize span-2"><div class="lotto-prize-label">รางวัลที่ 1 (งวดตัวอย่าง)</div><div class="lotto-prize-num" id="lzFirst">123456</div></div>
-                            <div class="lotto-prize"><div class="lotto-prize-label">เลขหน้า 3 ตัว</div><div class="lotto-prize-num" id="lzFront3">123 / 456</div></div>
-                            <div class="lotto-prize"><div class="lotto-prize-label">เลขท้าย 3 ตัว</div><div class="lotto-prize-num" id="lzBack3">789 / 012</div></div>
-                            <div class="lotto-prize span-2"><div class="lotto-prize-label">เลขท้าย 2 ตัว</div><div class="lotto-prize-num" id="lzBack2">56</div></div>
+                        <div class="fb-embed-wrap">
+                            <iframe
+                                src="https://www.facebook.com/plugins/page.php?href=https%3A%2F%2Fwww.facebook.com%2Fkontairadio%2F&tabs=timeline&width=244&height=430&small_header=true&adapt_container_width=true&hide_cover=false&show_facepile=true&appId"
+                                scrolling="no"
+                                frameborder="0"
+                                allowfullscreen="true"
+                                allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
+                                title="Facebook Page kontairadio">
+                            </iframe>
                         </div>
                     </div>
                 </div>
@@ -822,7 +815,6 @@
         });
 
         function birdDraw() {
-            // ท้องฟ้า + ภูเขา + หญ้า
             const sky = birdCtx.createLinearGradient(0, 0, 0, birdH);
             sky.addColorStop(0, '#0284c7');
             sky.addColorStop(0.75, '#7dd3fc');
@@ -845,7 +837,6 @@
             birdCtx.fillStyle = '#15803d';
             birdCtx.fillRect(0, birdH - 24, birdW, 24);
 
-            // วาดนก
             for (const b of birds) {
                 const dir = b.vx >= 0 ? 1 : -1;
                 const wingY = Math.sin(b.flap) * 7;
@@ -854,13 +845,11 @@
                 birdCtx.translate(b.x, b.y);
                 birdCtx.scale(dir, 1);
 
-                // ปีก
                 birdCtx.fillStyle = b.wing;
                 birdCtx.beginPath();
                 birdCtx.ellipse(-2, wingY * 0.5, 9, 5, -0.35, 0, Math.PI * 2);
                 birdCtx.fill();
 
-                // ลำตัว
                 birdCtx.fillStyle = b.color;
                 birdCtx.beginPath();
                 birdCtx.ellipse(0, 0, 14, 10, 0, 0, Math.PI * 2);
@@ -869,7 +858,6 @@
                 birdCtx.lineWidth = 1.2;
                 birdCtx.stroke();
 
-                // จะงอยปาก
                 birdCtx.fillStyle = '#f97316';
                 birdCtx.beginPath();
                 birdCtx.moveTo(12, -3);
@@ -878,7 +866,6 @@
                 birdCtx.closePath();
                 birdCtx.fill();
 
-                // ตา
                 birdCtx.fillStyle = '#0f172a';
                 birdCtx.beginPath();
                 birdCtx.arc(6, -3, 2.2, 0, Math.PI * 2);
@@ -887,7 +874,6 @@
                 birdCtx.restore();
             }
 
-            // ข้อความคะแนนลอย
             for (const p of birdPopups) {
                 birdCtx.globalAlpha = Math.max(0, p.life);
                 birdCtx.fillStyle = '#fde047';
@@ -897,7 +883,6 @@
                 birdCtx.globalAlpha = 1;
             }
 
-            // เป้าเล็ง
             if (birdAim.active && !birdOver) {
                 const r = birdShotFlash > 0 ? 15 : 11;
                 birdCtx.strokeStyle = birdShotFlash > 0 ? '#fde047' : '#ef4444';
@@ -1117,18 +1102,6 @@
         snCanvas.addEventListener('pointermove', (e) => { if (snMoving) return; const r = snCanvas.getBoundingClientRect(); const cue = snBalls[0]; if (cue && !cue.potted) { snAimAngle = Math.atan2((e.clientY - r.top) * (snH / r.height) - cue.y, (e.clientX - r.left) * (snW / r.width) - cue.x); snookerDraw(); } });
         snCanvas.addEventListener('pointerdown', (e) => { if (snMoving) return; const r = snCanvas.getBoundingClientRect(); const cue = snBalls[0]; if (cue && !cue.potted) { snAimAngle = Math.atan2((e.clientY - r.top) * (snH / r.height) - cue.y, (e.clientX - r.left) * (snW / r.width) - cue.x); snookerShoot(); } });
 
-        /* ================= ตรวจลอตเตอรี่ ================= */
-        let lottoDraw = { first: '123456', front3: ['123', '456'], back3: ['789', '012'], back2: '56' };
-        function randDigits(n) { let s = ''; for (let i = 0; i < n; i++) s += Math.floor(Math.random() * 10); return s; }
-        function lottoRenderDraw() { document.getElementById('lzFirst').textContent = lottoDraw.first; document.getElementById('lzFront3').textContent = lottoDraw.front3.join(' / '); document.getElementById('lzBack3').textContent = lottoDraw.back3.join(' / '); document.getElementById('lzBack2').textContent = lottoDraw.back2; }
-        function lottoRandomDraw() { lottoDraw = { first: randDigits(6), front3: [randDigits(3), randDigits(3)], back3: [randDigits(3), randDigits(3)], back2: randDigits(2) }; lottoRenderDraw(); const res = document.getElementById('lottoResult'); res.className = 'lotto-result'; res.textContent = 'สุ่มงวดตัวอย่างใหม่แล้ว กรอกเลข 6 หลักเพื่อตรวจ'; }
-        function lottoCheck() {
-            const num = document.getElementById('lottoInput').value.trim(), res = document.getElementById('lottoResult');
-            if (!/^\d{6}$/.test(num)) { res.className = 'lotto-result'; res.textContent = 'กรุณากรอกตัวเลขให้ครบ 6 หลัก'; return; }
-            const wins = []; if (num === lottoDraw.first) wins.push('รางวัลที่ 1'); if (lottoDraw.front3.includes(num.slice(0, 3))) wins.push('เลขหน้า 3 ตัว'); if (lottoDraw.back3.includes(num.slice(3))) wins.push('เลขท้าย 3 ตัว'); if (num.slice(4) === lottoDraw.back2) wins.push('เลขท้าย 2 ตัว');
-            res.className = wins.length ? 'lotto-result win' : 'lotto-result'; res.textContent = wins.length ? `ยินดีด้วย! ถูกรางวัล: ${wins.join(', ')}` : `เลข ${num} ไม่ถูกรางวัลในงวดตัวอย่างนี้`;
-        }
-
         /* ================= วิทยุฝั่งขวา ================= */
         const fcStations = [
             { name: "FARCLUB", logo: "https://xatimg.com/image/RrbvaVJZ1yrj.png", stream: "https://radio14.plathong.net/7030/stream", stats: "https://radio14.plathong.net/7030/stats?sid=1&json=1&callback=fcStatsCb", color: "#FFCC00", ring: "#ffff00" },
@@ -1168,7 +1141,6 @@
 
         renderList();
         snookerReset();
-        lottoRenderDraw();
         fcSelectStation(0, false);
         birdStartGame();
         switchPortalView('bird');
@@ -1178,3 +1150,6 @@
     </script>
 </body>
 </html>
+```[cite: 1]
+
+หมายเหตุ: หากเปิดผ่านบางเบราว์เซอร์หรือกรอบฝัง (เช่น XatFrame) แล้ว Facebook บล็อกการแสดงผลใน `<iframe>` ให้กดปุ่ม **เปิดเพจเต็ม** ที่มุมขวาบนของหน้าเพจได้เลยครับ[cite: 1]
