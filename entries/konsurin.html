@@ -6,7 +6,7 @@
     <title>KONSURIN ฟังเพลง....สบาย.. สบาย</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Orbitron:wght@700;900&family=Prompt:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <style>
         * {
@@ -77,126 +77,314 @@
                 inset 0 1px 1px rgba(255, 255, 255, 0.22);
         }
 
-        /* ================= ฝั่งซ้าย: วันที่เวลาด้านบน + ปลากราฟ ================= */
-        .left-grif-card {
+        /* ================= ฝั่งซ้าย: KONSURIN Portal + เกมยิงนก + สนุกเกอร์ 22 ลูก + แบนเนอร์แบบ 22_2.PNG ================= */
+        .left-portal-card {
             border-radius: 16px;
-            padding: 10px;
+            padding: 8px;
             display: flex;
             flex-direction: column;
-            gap: 8px;
+            gap: 6px;
             height: 100%;
             overflow: hidden;
+            background: rgba(12, 23, 49, 0.94);
+            border: 1.5px solid rgba(250, 204, 21, 0.45);
         }
 
-        .grif-datetime-bar {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 8px;
-            padding: 8px 12px;
-            border-radius: 10px;
-            background: rgba(10, 22, 52, 0.65);
-            border: 1px solid rgba(125, 211, 252, 0.28);
-            flex-shrink: 0;
-        }
-
-        .grif-date-text {
-            font-size: 13.5px;
-            color: #e2e8f0;
-            font-weight: 600;
-            display: flex;
-            align-items: center;
-            gap: 5px;
-        }
-
-        .grif-time-text {
-            font-size: 15px;
-            color: #fde68a;
-            font-weight: 700;
-            font-family: monospace;
-            display: flex;
-            align-items: center;
-            gap: 5px;
-        }
-
-        .grif-header {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 6px;
-            flex-shrink: 0;
-        }
-
-        .grif-title {
-            font-size: 11px;
-            font-weight: 700;
-            color: #ffffff;
-            display: flex;
-            align-items: center;
-            gap: 6px;
-        }
-
-        .grif-badge {
-            font-size: 8px;
-            font-weight: 700;
-            padding: 2px 7px;
-            border-radius: 999px;
-            background: rgba(34, 211, 238, 0.2);
-            color: #a5f3fc;
-            border: 1px solid rgba(103, 232, 249, 0.45);
-        }
-
-        .grif-stage {
-            flex: 1;
-            width: 100%;
-            min-height: 0;
+        .portal-nav {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 4px;
+            background: rgba(6, 13, 29, 0.85);
+            padding: 3px;
             border-radius: 12px;
-            overflow: hidden;
-            border: 1px solid rgba(125, 211, 252, 0.45);
-            background: rgba(9, 17, 36, 0.85);
-            position: relative;
-        }
-
-        .grif-video {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            display: block;
-        }
-
-        .grif-controls {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 6px;
+            border: 1px solid rgba(125, 211, 252, 0.22);
             flex-shrink: 0;
         }
 
-        .grif-btn {
-            flex: 1;
-            padding: 6px 8px;
+        .portal-tab {
+            border: none;
             border-radius: 9px;
-            border: 1px solid rgba(125, 211, 252, 0.35);
-            background: rgba(10, 24, 56, 0.78);
-            color: #f8fafc;
+            padding: 5px 4px;
             font-size: 8.5px;
-            font-weight: 600;
+            font-weight: 700;
+            color: #cbd5e1;
+            background: transparent;
             cursor: pointer;
-            display: inline-flex;
+            display: flex;
             align-items: center;
             justify-content: center;
-            gap: 4px;
-            text-decoration: none;
-            transition: all 0.18s ease;
+            gap: 3px;
         }
 
-        .grif-btn:hover {
-            background: rgba(14, 165, 233, 0.32);
-            border-color: rgba(125, 211, 252, 0.7);
+        .portal-tab.is-active {
+            color: #09172e;
+            background: linear-gradient(90deg, #fde047, #67e8f9);
+        }
+
+        .portal-view {
+            display: none;
+            flex: 1;
+            min-height: 0;
+            flex-direction: column;
+            gap: 6px;
+            overflow: hidden;
+        }
+
+        .portal-view.is-active {
+            display: flex;
+        }
+
+        .hub-hero {
+            border-radius: 12px;
+            padding: 8px 10px;
+            background: linear-gradient(145deg, rgba(20, 41, 82, 0.92), rgba(11, 24, 52, 0.95));
+            border: 1.5px solid rgba(250, 204, 21, 0.55);
+            flex-shrink: 0;
+        }
+
+        .hub-hero-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 2px;
+        }
+
+        .hub-badge {
+            font-size: 7.5px;
+            font-weight: 800;
+            padding: 1.5px 7px;
+            border-radius: 999px;
+            background: rgba(16, 185, 129, 0.25);
+            color: #6ee7b7;
+            border: 1px solid rgba(52, 211, 153, 0.45);
+        }
+
+        .hub-clock {
+            font-family: 'Orbitron', monospace;
+            font-size: 10.5px;
+            font-weight: 900;
+            color: #fde047;
+        }
+
+        .hub-title {
+            font-size: 14px;
+            font-weight: 900;
+            color: #fde047;
+            line-height: 1.15;
+            letter-spacing: 0.4px;
+        }
+
+        .hub-sub {
+            font-size: 8.5px;
+            color: #cbd5e1;
+            margin-top: 2px;
+        }
+
+        .hub-cards {
+            flex: 1;
+            min-height: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .hub-card {
+            flex: 1;
+            min-height: 0;
+            width: 100%;
+            text-align: left;
+            border-radius: 12px;
+            padding: 8px 10px;
+            border: 1px solid rgba(125, 211, 252, 0.25);
+            background: rgba(11, 26, 56, 0.88);
+            color: #f8fafc;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 9px;
+        }
+
+        .hub-card:hover {
+            border-color: #fde047;
+            background: rgba(18, 40, 84, 0.96);
+        }
+
+        .hub-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            color: #fff;
+            flex-shrink: 0;
+        }
+
+        .hub-icon.bird { background: linear-gradient(135deg, #f59e0b, #ea580c); }
+        .hub-icon.snooker { background: linear-gradient(135deg, #10b981, #047857); }
+
+        .hub-card-title { font-size: 10.5px; font-weight: 800; color: #fff; }
+        .hub-card-desc { font-size: 8px; color: #cbd5e1; margin-top: 1px; }
+
+        /* แบนเนอร์แนวนอนแบบ 22_2.PNG (โลโก้สีเดียวกับด้านบน + ข้อความ ไม่มีลิงก์) */
+        .konsurin-ribbon-card {
+            position: relative;
+            width: 100%;
+            height: 68px;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1.5px solid rgba(250, 204, 21, 0.65);
+            background:
+                linear-gradient(90deg, rgba(16, 38, 84, 0.95) 0%, rgba(28, 18, 66, 0.92) 55%, rgba(12, 27, 62, 0.95) 100%);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 6px 10px;
+            flex-shrink: 0;
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+        }
+
+        .konsurin-ribbon-logo {
+            width: 54px;
+            height: 54px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2.5px solid #fde047;
+            box-shadow: 0 0 12px rgba(253, 224, 71, 0.5);
+            flex-shrink: 0;
+            background: #0f172a;
+        }
+
+        .konsurin-ribbon-text {
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            line-height: 1.15;
+        }
+
+        .konsurin-ribbon-title {
+            font-size: 16px;
+            font-weight: 900;
+            color: #fde047;
+            text-shadow: 0 0 10px rgba(253, 224, 71, 0.45);
+        }
+
+        .konsurin-ribbon-sub {
+            font-size: 10px;
+            font-weight: 700;
             color: #ffffff;
+            margin-top: 1px;
         }
 
-        /* ================= ฝั่งขวา: กล่องเพลงKONSURIN + โลโก้หมุน + ลิงก์ 4 เว็บ ================= */
+        .konsurin-ribbon-tag {
+            font-size: 10px;
+            font-weight: 800;
+            color: #7dd3fc;
+        }
+
+        /* เกมยิงนก & สนุกเกอร์ 22 ลูก */
+        .game-card {
+            flex: 1;
+            min-height: 0;
+            border-radius: 12px;
+            padding: 7px;
+            background: rgba(9, 24, 52, 0.94);
+            border: 1px solid rgba(125, 211, 252, 0.35);
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            overflow: hidden;
+        }
+
+        .game-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 4px;
+            flex-shrink: 0;
+        }
+
+        .game-title { font-size: 10.5px; font-weight: 800; color: #fde047; }
+        .game-badges { display: flex; gap: 4px; }
+
+        .game-pill {
+            font-family: 'Orbitron', monospace;
+            font-size: 7.5px;
+            font-weight: 800;
+            padding: 1.5px 6px;
+            border-radius: 999px;
+            background: rgba(15, 23, 42, 0.75);
+            color: #e0f2fe;
+            border: 1px solid rgba(125, 211, 252, 0.4);
+        }
+
+        .game-stage {
+            flex: 1;
+            min-height: 0;
+            border-radius: 9px;
+            overflow: hidden;
+            border: 1px solid rgba(125, 211, 252, 0.35);
+            background: #0ea5e9;
+        }
+
+        #birdCanvas, #snookerCanvas {
+            width: 100%;
+            height: 100%;
+            display: block;
+            cursor: crosshair;
+            touch-action: none;
+        }
+
+        .game-power-row {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 8px;
+            color: #e2e8f0;
+            flex-shrink: 0;
+        }
+
+        .game-power-row input[type="range"] { flex: 1; accent-color: #fde047; }
+
+        .game-foot {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 4px;
+            flex-shrink: 0;
+        }
+
+        .game-status {
+            font-size: 7.5px;
+            color: #cbd5e1;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .game-btns { display: flex; gap: 4px; flex-shrink: 0; }
+
+        .g-btn {
+            border: none;
+            border-radius: 6px;
+            padding: 3.5px 7px;
+            font-size: 8px;
+            font-weight: 800;
+            cursor: pointer;
+            color: #09172e;
+            background: #fde047;
+        }
+
+        .g-btn.sec {
+            background: rgba(56, 189, 248, 0.25);
+            color: #e0f2fe;
+            border: 1px solid rgba(125, 211, 252, 0.45);
+        }
+
+        .g-btn.shoot { background: #10b981; color: #fff; }
+
+        /* ================= ฝั่งขวา: คงเดิมทุกอย่างตาม konsurin.html ================= */
         .right-konsurin-card {
             border-radius: 16px;
             padding: 10px;
@@ -231,10 +419,7 @@
             display: block;
         }
 
-        .konsurin-brand-text {
-            min-width: 0;
-            flex: 1;
-        }
+        .konsurin-brand-text { min-width: 0; flex: 1; }
 
         .konsurin-name {
             font-size: 11px;
@@ -292,7 +477,6 @@
             display: block;
         }
 
-        /* 🔄 กรอบโลโก้หมุนสไตล์วงกลมมีขอบเรืองแสงแบบภาพตัวอย่าง */
         .konsurin-spin-stage {
             flex: 1;
             min-height: 152px;
@@ -344,7 +528,6 @@
             to { transform: rotate(360deg); }
         }
 
-        /* 🔗 ปุ่มลิงก์ 4 เว็บ */
         .right-links-grid {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
@@ -388,40 +571,109 @@
 
     <div class="xat-split-wrapper">
 
-        <!-- ================= ฝั่งซ้าย: วันที่เวลาด้านบน + ปลากราฟ ================= -->
+        <!-- ================= ฝั่งซ้าย: KONSURIN + เกมยิงนก + สนุกเกอร์ 22 ลูก + แบนเนอร์แบบ 22_2.PNG ================= -->
         <div class="left-column">
-            <div class="glass-panel left-grif-card">
-                <div class="grif-datetime-bar">
-                    <span class="grif-date-text"><i class="fa-regular fa-calendar" style="color:#38bdf8;"></i> <span id="grifDate">--/--/----</span></span>
-                    <span class="grif-time-text"><i class="fa-regular fa-clock" style="color:#fde68a;"></i> <span id="grifTime">--:--:--</span></span>
-                </div>
-
-                <div class="grif-header">
-                    <div class="grif-title">
-                        <i class="fa-solid fa-fish" style="color:#38bdf8;"></i>
-                        <span>ปลากราฟ</span>
-                    </div>
-                    <span class="grif-badge">KONSURIN</span>
-                </div>
-
-                <div class="grif-stage">
-                    <video id="grif-video" class="grif-video"
-                           src="https://ia600809.us.archive.org/12/items/konsurin/konsurin.mp4"
-                           autoplay loop muted playsinline preload="auto"></video>
-                </div>
-
-                <div class="grif-controls">
-                    <button type="button" class="grif-btn" onclick="toggleGrifMute()" id="grifMuteBtn">
-                        <i class="fa-solid fa-volume-xmark"></i> เปิดเสียง
+            <div class="left-portal-card">
+                <div class="portal-nav" role="tablist">
+                    <button type="button" class="portal-tab is-active" data-view="home" onclick="switchPortalView('home')">
+                        <i class="fa-solid fa-house"></i> หน้าแรก
                     </button>
-                    <a class="grif-btn" href="https://ia600809.us.archive.org/12/items/konsurin/konsurin.mp4" target="_blank" rel="noopener noreferrer">
-                        <i class="fa-solid fa-up-right-from-square"></i> เปิดไฟล์
-                    </a>
+                    <button type="button" class="portal-tab" data-view="bird" onclick="switchPortalView('bird')">
+                        <i class="fa-solid fa-dove"></i> ยิงนก
+                    </button>
+                    <button type="button" class="portal-tab" data-view="snooker" onclick="switchPortalView('snooker')">
+                        <i class="fa-regular fa-circle-dot"></i> สนุกเกอร์
+                    </button>
+                </div>
+
+                <div class="portal-view is-active" id="view-home">
+                    <div class="hub-hero">
+                        <div class="hub-hero-top">
+                            <span class="hub-badge">KONSURIN PORTAL</span>
+                            <span class="hub-clock" id="hubClock">00:00:00</span>
+                        </div>
+                        <div class="hub-title">KONSURIN</div>
+                        <div class="hub-sub" id="hubDate">--/--/---- • เลือกเกมด้านข้างห้องแชท</div>
+                    </div>
+
+                    <div class="hub-cards">
+                        <button type="button" class="hub-card" onclick="switchPortalView('bird')">
+                            <div class="hub-icon bird"><i class="fa-solid fa-dove"></i></div>
+                            <div>
+                                <div class="hub-card-title">เกมเล็งยิงนก</div>
+                                <div class="hub-card-desc">นกบินความเร็วพอดี เล็งเป้าแล้วคลิกยิง</div>
+                            </div>
+                        </button>
+
+                        <button type="button" class="hub-card" onclick="switchPortalView('snooker')">
+                            <div class="hub-icon snooker"><i class="fa-solid fa-circle-dot"></i></div>
+                            <div>
+                                <div class="hub-card-title">เกมโต๊ะสนุกเกอร์ 22 ลูก</div>
+                                <div class="hub-card-desc">มีเส้นเล็ง ไม้คิว ปรับแรงยิง และฟิสิกส์ลงหลุม</div>
+                            </div>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="portal-view" id="view-bird">
+                    <div class="game-card">
+                        <div class="game-head">
+                            <span class="game-title"><i class="fa-solid fa-crosshairs"></i> เล็งยิงนก</span>
+                            <div class="game-badges">
+                                <span class="game-pill" id="birdScore">0 PTS</span>
+                                <span class="game-pill" id="birdTime">45s</span>
+                            </div>
+                        </div>
+                        <div class="game-stage">
+                            <canvas id="birdCanvas" width="248" height="330"></canvas>
+                        </div>
+                        <div class="game-foot">
+                            <span class="game-status" id="birdStatus">เลื่อนเมาส์เล็ง แล้วคลิกยิงนก</span>
+                            <div class="game-btns">
+                                <button type="button" class="g-btn" onclick="birdStartGame()">เริ่มใหม่</button>
+                                <button type="button" class="g-btn sec" onclick="birdTogglePause()" id="birdPauseBtn">พัก</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="portal-view" id="view-snooker">
+                    <div class="game-card">
+                        <div class="game-head">
+                            <span class="game-title">22-Ball Snooker</span>
+                            <span class="game-pill" id="snookerTurn">YOUR TURN</span>
+                        </div>
+                        <div class="game-stage" style="background:#093c4a;">
+                            <canvas id="snookerCanvas" width="236" height="310"></canvas>
+                        </div>
+                        <div class="game-power-row">
+                            <span>แรงยิง</span>
+                            <input type="range" id="snookerPower" min="20" max="100" value="70" oninput="document.getElementById('snookerPowerVal').textContent = this.value + '%'">
+                            <span id="snookerPowerVal" style="font-family:monospace; color:#fde047;">70%</span>
+                        </div>
+                        <div class="game-foot">
+                            <span class="game-status" id="snookerStatus">22/22 Balls • Aim &amp; Click</span>
+                            <div class="game-btns">
+                                <button type="button" class="g-btn shoot" onclick="snookerShoot()">SHOOT</button>
+                                <button type="button" class="g-btn sec" onclick="snookerReset()">RESET</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- แบนเนอร์แนวนอนแบบ 22_2.PNG (โลโก้สีเดียวกับด้านบน + ข้อความ ไม่มีลิงก์) -->
+                <div class="konsurin-ribbon-card">
+                    <img class="konsurin-ribbon-logo" src="https://xatimg.com/image/ICTdgaR7KEBi.png" alt="โลโก้ KONSURIN">
+                    <div class="konsurin-ribbon-text">
+                        <div class="konsurin-ribbon-title">KONSURIN</div>
+                        <div class="konsurin-ribbon-sub">ฟังเพลงเพราะๆ</div>
+                        <div class="konsurin-ribbon-tag">รับทำเวปไซต์</div>
+                    </div>
                 </div>
             </div>
         </div>
 
-        <!-- ================= ฝั่งขวา: กล่องเพลงKONSURIN + โลโก้หมุน + ลิงก์ 4 เว็บ ================= -->
+        <!-- ================= ฝั่งขวา: คงเดิมทุกอย่างตาม konsurin.html ================= -->
         <div class="right-column">
             <div class="glass-panel right-konsurin-card" id="rightKonsurinCard">
 
@@ -444,12 +696,10 @@
                             allowfullscreen></iframe>
                 </div>
 
-                <!-- 🔄 โลโก้ KONSURIN แบบหมุน ใต้วิทยุ -->
                 <div class="konsurin-spin-stage">
                     <img class="konsurin-spin-logo" src="https://xatimg.com/image/ICTdgaR7KEBi.png" alt="โลโก้ KONSURIN แบบหมุน">
                 </div>
 
-                <!-- 🔗 ปุ่มลิงก์ 4 เว็บ -->
                 <div class="right-links-grid" id="right-site-links">
                     <a href="https://www.notradio.in.th/u/konsurin" target="_blank" rel="noopener noreferrer" class="btn-site-link" title="เวบไซต์ nidjung">🌐 เวบไซต์</a>
                     <a href="https://xatimg.com/" target="_blank" rel="noopener noreferrer" class="btn-site-link" title="ฝากภาพ xatimg">🖼️ ฝากภาพ</a>
@@ -463,24 +713,22 @@
     </div>
 
     <script>
+        let activeView = 'home';
+
+        function switchPortalView(view) {
+            activeView = view;
+            document.querySelectorAll('.portal-view').forEach(el => el.classList.remove('is-active'));
+            const target = document.getElementById('view-' + view);
+            if (target) target.classList.add('is-active');
+            document.querySelectorAll('.portal-tab').forEach(btn => btn.classList.toggle('is-active', btn.dataset.view === view));
+            if (view === 'snooker') snookerDraw();
+            if (view === 'bird') birdDraw();
+        }
+
         const bgv = document.getElementById('bg-video');
         if (bgv) bgv.play().catch(() => {});
 
-        const grifVideo = document.getElementById('grif-video');
-        const grifMuteBtn = document.getElementById('grifMuteBtn');
-        if (grifVideo) grifVideo.play().catch(() => {});
-
-        function toggleGrifMute() {
-            if (!grifVideo) return;
-            grifVideo.muted = !grifVideo.muted;
-            grifVideo.play().catch(() => {});
-            grifMuteBtn.innerHTML = grifVideo.muted
-                ? '<i class="fa-solid fa-volume-xmark"></i> เปิดเสียง'
-                : '<i class="fa-solid fa-volume-high"></i> ปิดเสียง';
-        }
-
-        /* วันที่และเวลาในปลากราฟด้านบน */
-        function updateGrifDateTime() {
+        function updateClock() {
             const now = new Date();
             const dd = String(now.getDate()).padStart(2, '0');
             const mm = String(now.getMonth() + 1).padStart(2, '0');
@@ -488,17 +736,266 @@
             const hh = String(now.getHours()).padStart(2, '0');
             const min = String(now.getMinutes()).padStart(2, '0');
             const ss = String(now.getSeconds()).padStart(2, '0');
-
-            document.getElementById('grifDate').textContent = `${dd}/${mm}/${yyyy}`;
-            document.getElementById('grifTime').textContent = `${hh}:${min}:${ss}`;
+            document.getElementById('hubClock').textContent = `${hh}:${min}:${ss}`;
+            document.getElementById('hubDate').textContent = `${dd}/${mm}/${yyyy} • เลือกเกมด้านข้างห้องแชท`;
         }
-        updateGrifDateTime();
-        setInterval(updateGrifDateTime, 1000);
+        updateClock();
+        setInterval(updateClock, 1000);
 
         const radioIframe = document.getElementById('konsurin-radio-iframe');
         function playSong() {
             radioIframe.src = 'https://radio.plathong.net/main/player/?server=radio10&port=7230&autoplay=1';
         }
+
+        /* ================= เกมเล็งยิงนก ================= */
+        const birdCanvas = document.getElementById('birdCanvas');
+        const birdCtx = birdCanvas.getContext('2d');
+        const birdW = birdCanvas.width, birdH = birdCanvas.height;
+        let birds = [], birdPopups = [], birdScore = 0, birdTimeLeft = 45, birdPaused = false, birdOver = false;
+        let birdAim = { x: birdW / 2, y: birdH / 2, active: false }, birdShotFlash = 0, birdLastFrame = performance.now(), birdTimerAcc = 0;
+
+        const birdPalette = [
+            { body: '#f8fafc', wing: '#e2e8f0', pts: 10, speed: 0.72 },
+            { body: '#fde047', wing: '#facc15', pts: 15, speed: 0.88 },
+            { body: '#fb7185', wing: '#f43f5e', pts: 25, speed: 1.05 }
+        ];
+
+        function spawnBird(randomX = false) {
+            const type = birdPalette[Math.floor(Math.random() * birdPalette.length)];
+            const fromLeft = Math.random() < 0.5;
+            const y = 36 + Math.random() * (birdH - 100);
+            const x = randomX ? Math.random() * birdW : (fromLeft ? -24 : birdW + 24);
+            birds.push({ x, y, baseY: y, vx: (fromLeft ? 1 : -1) * type.speed, phase: Math.random() * Math.PI * 2, radius: 14, color: type.body, wing: type.wing, pts: type.pts, flap: 0 });
+        }
+
+        function birdStartGame() {
+            birds = []; birdPopups = []; birdScore = 0; birdTimeLeft = 45; birdPaused = false; birdOver = false; birdTimerAcc = 0;
+            document.getElementById('birdPauseBtn').textContent = 'พัก';
+            document.getElementById('birdStatus').textContent = 'เลื่อนเมาส์เล็ง แล้วคลิกยิงนก';
+            for (let i = 0; i < 4; i++) spawnBird(true);
+            updateBirdHud(); birdDraw();
+        }
+
+        function birdTogglePause() {
+            if (birdOver) { birdStartGame(); return; }
+            birdPaused = !birdPaused;
+            document.getElementById('birdPauseBtn').textContent = birdPaused ? 'ต่อ' : 'พัก';
+            document.getElementById('birdStatus').textContent = birdPaused ? 'พักเกมอยู่' : 'เลื่อนเมาส์เล็ง แล้วคลิกยิงนก';
+        }
+
+        function updateBirdHud() {
+            document.getElementById('birdScore').textContent = `${birdScore} PTS`;
+            document.getElementById('birdTime').textContent = `${Math.max(0, Math.ceil(birdTimeLeft))}s`;
+        }
+
+        function birdPos(e) {
+            const r = birdCanvas.getBoundingClientRect();
+            return { x: (e.clientX - r.left) * (birdW / r.width), y: (e.clientY - r.top) * (birdH / r.height) };
+        }
+
+        birdCanvas.addEventListener('pointermove', (e) => { const p = birdPos(e); birdAim = { x: p.x, y: p.y, active: true }; });
+        birdCanvas.addEventListener('pointerleave', () => { birdAim.active = false; });
+        birdCanvas.addEventListener('pointerdown', (e) => {
+            const p = birdPos(e); birdAim = { x: p.x, y: p.y, active: true };
+            if (birdOver) { birdStartGame(); return; }
+            if (birdPaused) return;
+            birdShotFlash = 1;
+            for (let i = birds.length - 1; i >= 0; i--) {
+                const b = birds[i];
+                if (Math.hypot(p.x - b.x, p.y - b.y) <= b.radius + 7) {
+                    birds.splice(i, 1); birdScore += b.pts;
+                    birdPopups.push({ x: b.x, y: b.y, text: `+${b.pts}`, life: 1 });
+                    document.getElementById('birdStatus').textContent = `โดนแล้ว! +${b.pts} คะแนน`;
+                    spawnBird(false); updateBirdHud(); return;
+                }
+            }
+            document.getElementById('birdStatus').textContent = 'พลาดเป้า ลองเล็งใหม่อีกที';
+        });
+
+        function birdDraw() {
+            const sky = birdCtx.createLinearGradient(0, 0, 0, birdH);
+            sky.addColorStop(0, '#0284c7'); sky.addColorStop(0.75, '#7dd3fc'); sky.addColorStop(1, '#bae6fd');
+            birdCtx.fillStyle = sky; birdCtx.fillRect(0, 0, birdW, birdH);
+            birdCtx.fillStyle = '#15803d'; birdCtx.fillRect(0, birdH - 20, birdW, 20);
+
+            for (const b of birds) {
+                const dir = b.vx >= 0 ? 1 : -1;
+                birdCtx.save(); birdCtx.translate(b.x, b.y); birdCtx.scale(dir, 1);
+                birdCtx.fillStyle = b.wing; birdCtx.beginPath(); birdCtx.ellipse(-2, Math.sin(b.flap) * 3.5, 9, 5, -0.35, 0, Math.PI * 2); birdCtx.fill();
+                birdCtx.fillStyle = b.color; birdCtx.beginPath(); birdCtx.ellipse(0, 0, 14, 10, 0, 0, Math.PI * 2); birdCtx.fill();
+                birdCtx.fillStyle = '#f97316'; birdCtx.beginPath(); birdCtx.moveTo(12, -3); birdCtx.lineTo(20, 0); birdCtx.lineTo(12, 3); birdCtx.closePath(); birdCtx.fill();
+                birdCtx.fillStyle = '#0f172a'; birdCtx.beginPath(); birdCtx.arc(6, -3, 2.2, 0, Math.PI * 2); birdCtx.fill();
+                birdCtx.restore();
+            }
+
+            for (const p of birdPopups) {
+                birdCtx.globalAlpha = Math.max(0, p.life);
+                birdCtx.fillStyle = '#fde047'; birdCtx.font = '800 12px Prompt, sans-serif'; birdCtx.textAlign = 'center';
+                birdCtx.fillText(p.text, p.x, p.y); birdCtx.globalAlpha = 1;
+            }
+
+            if (birdAim.active && !birdOver) {
+                const r = birdShotFlash > 0 ? 15 : 11;
+                birdCtx.strokeStyle = birdShotFlash > 0 ? '#fde047' : '#ef4444'; birdCtx.lineWidth = 1.8;
+                birdCtx.beginPath(); birdCtx.arc(birdAim.x, birdAim.y, r, 0, Math.PI * 2); birdCtx.stroke();
+            }
+
+            if (birdOver) {
+                birdCtx.fillStyle = 'rgba(9, 23, 46, 0.78)'; birdCtx.fillRect(0, 0, birdW, birdH);
+                birdCtx.fillStyle = '#fde047'; birdCtx.font = '800 17px Prompt, sans-serif'; birdCtx.textAlign = 'center';
+                birdCtx.fillText('หมดเวลา!', birdW / 2, birdH / 2 - 12);
+                birdCtx.fillStyle = '#fff'; birdCtx.font = '700 13px Prompt, sans-serif';
+                birdCtx.fillText(`ทำได้ ${birdScore} คะแนน`, birdW / 2, birdH / 2 + 12);
+            }
+        }
+
+        function birdLoop(now) {
+            const dt = Math.min(0.05, (now - birdLastFrame) / 1000);
+            birdLastFrame = now;
+            if (activeView === 'bird' && !birdPaused && !birdOver) {
+                birdTimerAcc += dt;
+                if (birdTimerAcc >= 1) {
+                    birdTimeLeft -= Math.floor(birdTimerAcc); birdTimerAcc %= 1; updateBirdHud();
+                    if (birdTimeLeft <= 0) { birdTimeLeft = 0; birdOver = true; }
+                }
+                for (const b of birds) {
+                    b.x += b.vx * (dt * 60); b.phase += dt * 2.4; b.y = b.baseY + Math.sin(b.phase) * 12; b.flap += dt * 11;
+                    if (b.vx > 0 && b.x > birdW + 32) b.x = -24;
+                    if (b.vx < 0 && b.x < -32) b.x = birdW + 24;
+                }
+                for (let i = birdPopups.length - 1; i >= 0; i--) {
+                    birdPopups[i].y -= dt * 26; birdPopups[i].life -= dt * 1.4;
+                    if (birdPopups[i].life <= 0) birdPopups.splice(i, 1);
+                }
+                if (birdShotFlash > 0) birdShotFlash = Math.max(0, birdShotFlash - dt * 5);
+                if (birds.length < 4) spawnBird(false);
+                birdDraw();
+            }
+            requestAnimationFrame(birdLoop);
+        }
+
+        /* ================= เกมโต๊ะสนุกเกอร์ 22 ลูก ================= */
+        const snCanvas = document.getElementById('snookerCanvas'), snCtx = snCanvas.getContext('2d');
+        const snW = snCanvas.width, snH = snCanvas.height, snPad = 11, snR = 5.0;
+        const snPockets = [
+            { x: snPad + 2, y: snPad + 2 }, { x: snW - snPad - 2, y: snPad + 2 },
+            { x: snPad + 1, y: snH / 2 }, { x: snW - snPad - 1, y: snH / 2 },
+            { x: snPad + 2, y: snH - snPad - 2 }, { x: snW - snPad - 2, y: snH - snPad - 2 }
+        ];
+        const snBaulkY = snH - 68, snDRadius = 28;
+        let snBalls = [], snAimAngle = -Math.PI / 2, snMoving = false, snRafId = null;
+
+        function snookerReset() {
+            snBalls = []; const cx = snW / 2;
+            snBalls.push({ x: cx - 14, y: snBaulkY + 8, vx: 0, vy: 0, color: '#ffffff', isCue: true, potted: false });
+            snBalls.push({ x: cx - snDRadius, y: snBaulkY, vx: 0, vy: 0, color: '#16a34a', isCue: false, potted: false });
+            snBalls.push({ x: cx, y: snBaulkY, vx: 0, vy: 0, color: '#92400e', isCue: false, potted: false });
+            snBalls.push({ x: cx + snDRadius, y: snBaulkY, vx: 0, vy: 0, color: '#eab308', isCue: false, potted: false });
+            snBalls.push({ x: cx, y: snH / 2, vx: 0, vy: 0, color: '#2563eb', isCue: false, potted: false });
+            snBalls.push({ x: cx, y: 96, vx: 0, vy: 0, color: '#ec4899', isCue: false, potted: false });
+            snBalls.push({ x: cx, y: 42, vx: 0, vy: 0, color: '#111827', isCue: false, potted: false });
+            const apexY = 82, dx = snR * 2 + 0.5, dy = snR * 1.72;
+            for (let row = 0; row < 5; row++) {
+                const count = row + 1, startX = cx - (row * dx) / 2, y = apexY - row * dy;
+                for (let i = 0; i < count; i++) snBalls.push({ x: startX + i * dx, y, vx: 0, vy: 0, color: '#dc2626', isCue: false, potted: false });
+            }
+            snMoving = false; snAimAngle = -Math.PI / 2; updateSnookerStatus(); snookerDraw();
+        }
+
+        function updateSnookerStatus() {
+            document.getElementById('snookerStatus').textContent = `${snBalls.filter(b => !b.potted).length}/22 Balls • Aim & Click`;
+            document.getElementById('snookerTurn').textContent = snMoving ? 'ROLLING...' : 'YOUR TURN';
+        }
+
+        function snookerDraw() {
+            snCtx.clearRect(0, 0, snW, snH);
+            snCtx.fillStyle = '#4a2511'; snCtx.fillRect(0, 0, snW, snH);
+            snCtx.fillStyle = '#15803d'; snCtx.fillRect(snPad, snPad, snW - snPad * 2, snH - snPad * 2);
+            snCtx.strokeStyle = 'rgba(255,255,255,0.45)'; snCtx.lineWidth = 1;
+            snCtx.beginPath(); snCtx.moveTo(snPad, snBaulkY); snCtx.lineTo(snW - snPad, snBaulkY); snCtx.stroke();
+            snCtx.beginPath(); snCtx.arc(snW / 2, snBaulkY, snDRadius, 0, Math.PI, false); snCtx.stroke();
+            snCtx.fillStyle = '#090d16';
+            for (const p of snPockets) { snCtx.beginPath(); snCtx.arc(p.x, p.y, 7.6, 0, Math.PI * 2); snCtx.fill(); }
+
+            const cue = snBalls[0];
+            if (!snMoving && cue && !cue.potted) {
+                snCtx.save(); snCtx.setLineDash([4, 4]); snCtx.strokeStyle = '#fde047'; snCtx.lineWidth = 1.6;
+                snCtx.beginPath(); snCtx.moveTo(cue.x, cue.y); snCtx.lineTo(cue.x + Math.cos(snAimAngle) * 90, cue.y + Math.sin(snAimAngle) * 90); snCtx.stroke(); snCtx.restore();
+                snCtx.strokeStyle = '#fde68a'; snCtx.lineWidth = 3;
+                snCtx.beginPath(); snCtx.moveTo(cue.x - Math.cos(snAimAngle) * 12, cue.y - Math.sin(snAimAngle) * 12);
+                snCtx.lineTo(cue.x - Math.cos(snAimAngle) * 44, cue.y - Math.sin(snAimAngle) * 44); snCtx.stroke();
+            }
+
+            for (const b of snBalls) {
+                if (b.potted) continue;
+                snCtx.beginPath(); snCtx.arc(b.x, b.y, snR, 0, Math.PI * 2); snCtx.fillStyle = b.color; snCtx.fill();
+            }
+        }
+
+        function snookerStep() {
+            let anyMoving = false;
+            for (const b of snBalls) {
+                if (b.potted) continue;
+                b.x += b.vx; b.y += b.vy; b.vx *= 0.985; b.vy *= 0.985;
+                if (Math.hypot(b.vx, b.vy) < 0.08) { b.vx = 0; b.vy = 0; } else anyMoving = true;
+                if (b.x - snR < snPad) { b.x = snPad + snR; b.vx = -b.vx * 0.88; }
+                if (b.x + snR > snW - snPad) { b.x = snW - snPad - snR; b.vx = -b.vx * 0.88; }
+                if (b.y - snR < snPad) { b.y = snPad + snR; b.vy = -b.vy * 0.88; }
+                if (b.y + snR > snH - snPad) { b.y = snH - snPad - snR; b.vy = -b.vy * 0.88; }
+                for (const p of snPockets) {
+                    if (Math.hypot(b.x - p.x, b.y - p.y) < 9.8) {
+                        if (b.isCue) { b.x = snW / 2 - 14; b.y = snBaulkY + 8; b.vx = 0; b.vy = 0; }
+                        else { b.potted = true; b.vx = 0; b.vy = 0; }
+                        break;
+                    }
+                }
+            }
+            for (let i = 0; i < snBalls.length; i++) {
+                const a = snBalls[i]; if (a.potted) continue;
+                for (let j = i + 1; j < snBalls.length; j++) {
+                    const b = snBalls[j]; if (b.potted) continue;
+                    const dx = b.x - a.x, dy = b.y - a.y, dist = Math.hypot(dx, dy);
+                    if (dist > 0 && dist < snR * 2) {
+                        const nx = dx / dist, ny = dy / dist, overlap = (snR * 2 - dist) / 2;
+                        a.x -= nx * overlap; a.y -= ny * overlap; b.x += nx * overlap; b.y += ny * overlap;
+                        const p = nx * (a.vx - b.vx) + ny * (a.vy - b.vy);
+                        if (p > 0) { a.vx -= p * nx * 0.96; a.vy -= p * ny * 0.96; b.vx += p * nx * 0.96; b.vy += p * ny * 0.96; anyMoving = true; }
+                    }
+                }
+            }
+            snMoving = anyMoving; updateSnookerStatus(); snookerDraw();
+            if (snMoving) snRafId = requestAnimationFrame(snookerStep);
+        }
+
+        function snookerShoot() {
+            const cue = snBalls[0]; if (snMoving || !cue || cue.potted) return;
+            const power = Number(document.getElementById('snookerPower').value) || 70;
+            cue.vx = Math.cos(snAimAngle) * (3.2 + (power / 100) * 10.5);
+            cue.vy = Math.sin(snAimAngle) * (3.2 + (power / 100) * 10.5);
+            snMoving = true; cancelAnimationFrame(snRafId); snookerStep();
+        }
+
+        snCanvas.addEventListener('pointermove', (e) => {
+            if (snMoving) return;
+            const r = snCanvas.getBoundingClientRect(), cue = snBalls[0];
+            if (cue && !cue.potted) {
+                snAimAngle = Math.atan2((e.clientY - r.top) * (snH / r.height) - cue.y, (e.clientX - r.left) * (snW / r.width) - cue.x);
+                snookerDraw();
+            }
+        });
+        snCanvas.addEventListener('pointerdown', (e) => {
+            if (snMoving) return;
+            const r = snCanvas.getBoundingClientRect(), cue = snBalls[0];
+            if (cue && !cue.potted) {
+                snAimAngle = Math.atan2((e.clientY - r.top) * (snH / r.height) - cue.y, (e.clientX - r.left) * (snW / r.width) - cue.x);
+                snookerShoot();
+            }
+        });
+
+        birdStartGame();
+        snookerReset();
+        requestAnimationFrame(birdLoop);
     </script>
 </body>
 </html>
+```[cite: 3, 6]
